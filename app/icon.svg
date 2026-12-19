@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>cops</title>
+  <style>path{fill:#2C1709}@media (prefers-color-scheme:dark){path{fill:#F8F4E6}}</style>
+  <path fill-rule="evenodd" d="M32 5.5L51.5 12.2Q53 12.7 53 14.3V30.5C53 43.5 44.7 53 33.2 57.9Q32 58.4 30.8 57.9C19.3 53 11 43.5 11 30.5V14.3Q11 12.7 12.5 12.2ZM23.2 23.6L25.6 21.2L36.6 32.2L25.6 43.2L23.2 40.8L31.8 32.2ZM38.2 38.5H45.8A1.2 1.2 0 0 1 47 39.7V40.9A1.2 1.2 0 0 1 45.8 42.1H38.2A1.2 1.2 0 0 1 37 40.9V39.7A1.2 1.2 0 0 1 38.2 38.5Z"/>
+</svg>

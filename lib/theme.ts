@@ -2,9 +2,9 @@
 export const THEME_STORAGE_KEY = "cops_theme"
 
 /**
- * Runs in <head> before the first paint and sets the theme the provider will set
- * after hydration: the stored choice, else the device's. Without it a device in
- * dark mode paints light first. The theme switch offers light and dark only, so
+ * Runs first in <body> (components/shared/root-document.tsx), before the first paint, and sets
+ * the theme the provider will set after hydration: the stored choice, else the device's.
+ * Without it a device in dark mode paints light first. The theme switch offers light and dark only, so
  * there is no "system" value to store. Storage can be blocked: the script then
  * falls back to the device's theme.
  */

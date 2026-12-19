@@ -40,7 +40,10 @@ const nextConfig = {
         value: [
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
-          "style-src 'self' 'unsafe-inline'",
+          // No inline event handler attribute (onclick="...") runs: React attaches its handlers itself.
+          "script-src-attr 'none'",
+          // Styles come from the page's own files only: no <style> element and no style attribute.
+          "style-src 'self'",
           "img-src 'self' data:",
           "connect-src 'self' https://cloudflareinsights.com",
           "font-src 'self'",

@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { join } from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 afterEach(() => {
@@ -65,11 +66,30 @@ describe("the response headers", () => {
     expect(directives["default-src"]).toEqual(["'self'"])
     expect(directives["script-src"]).toEqual(["'self'", "'unsafe-inline'", "https://static.cloudflareinsights.com"])
     expect(directives["connect-src"]).toEqual(["'self'", "https://cloudflareinsights.com"])
+    // No inline event handler, and styles from the page's own files only.
+    expect(directives["script-src-attr"]).toEqual(["'none'"])
+    expect(directives["style-src"]).toEqual(["'self'"])
     expect(directives["frame-ancestors"]).toEqual(["'none'"])
     expect(directives["object-src"]).toEqual(["'none'"])
     expect(directives["form-action"]).toEqual(["'self'"])
     // No scheme-wide source: the site is static and calls nothing else.
     expect(csp).not.toMatch(/(^|\s)(https:|wss:|http:|\*)(\s|;|$)/)
+  })
+
+  it("is kept by the code: no source of the page writes a style attribute or a style element", () => {
+    const files: string[] = []
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name)
+        if (statSync(path).isDirectory()) walk(path)
+        else if (/\.(tsx|ts)$/.test(name)) files.push(path)
+      }
+    }
+    for (const dir of ["app", "components", "lib"]) walk(dir)
+    // The social card is an image made on the server (next/og), not a page: its styles are not HTML.
+    const pages = files.filter((file) => !/og-card\.tsx$|\/og\//.test(file))
+    expect(pages.length).toBeGreaterThan(15)
+    for (const file of pages) expect(readFileSync(file, "utf8"), file).not.toMatch(/<style[ >]|style=\{\{|\bstyle=\{/)
   })
 
   it("denies framing, sniffing and device features, and sends HSTS in production only", async () => {

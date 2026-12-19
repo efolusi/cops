@@ -1,14 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
-import {
-  BUILD_COMMANDS,
-  GO_VERSION,
-  LOCKFILES,
-  RED_PORT_COUNT,
-  SAMPLE_OUTPUT,
-  SECRET_RULE_COUNT,
-} from "../lib/landing/copy"
+import { BUILD_COMMANDS, GO_VERSION, LOCKFILES, RED_PORT_COUNT, SECRET_RULE_COUNT } from "../lib/landing/copy"
+import { AGENT_BLUE, AGENT_RED, TERMINALS } from "../lib/landing/output"
 import { cliDir, haveCli, source } from "./cli-checkout"
 import { commandsIn } from "./support"
 
@@ -116,12 +110,43 @@ run("the numbers and the claims of the page are the command line's", () => {
     }
   })
 
-  it("read the five lockfiles, and fail instead of passing on the others", () => {
+  it("read the five lockfiles, and count the others as not read", () => {
     expect(source("internal/cli/check.go")).toContain(`it reads ${LOCKFILES.slice(0, -1).join(", ")} and ${LOCKFILES.at(-1)}`)
     const scan = source("internal/engine/dependency/scan.go")
     for (const name of ["poetry.lock", "cargo.lock", "bun.lock"]) expect(scan).toContain(`"${name}": true`)
-    expect(scan).toContain("if sum.Files == 0 && sum.Unsupported > 0 {\n\t\treturn nil, Summary{}, errUnsupported")
     expect(goSource("internal/engine/dependency")).toMatch(/"go\.mod"/)
+  })
+
+  // The page says what happens to a project whose lockfiles are all of another kind: with no
+  // advisory data the dependency check is skipped and the gate can still pass; with the data the
+  // engine fails and so does the gate; naming the kind fails it either way. Each step is read here.
+  it("skip the dependency check with no advisory data, which a plain run does not count as a failure", () => {
+    // No data: the engine says it needs the network (the data would have to be fetched) ...
+    expect(source("internal/engine/dependency/dependency.go")).toContain('Network: e.pack == ""')
+    // ... the blue team runs offline, and an offline run skips an engine that needs the network ...
+    expect(source("internal/cli/blue.go")).toContain("runCheck(TeamBlue, root, true,")
+    expect(source("internal/engine/runner.go")).toMatch(/if reg\.spec\.Network && opt\.Offline \{\s*ru\.status, ru\.reason = StatusSkipped, ReasonOffline/)
+    // ... a skipped kind is not a failed one (the report fails only when nothing at all was checked) ...
+    expect(source("internal/engine/report.go")).toMatch(/case StatusSkipped:\n\t\tdefault:\n\t\t\treturn true/)
+    // ... and the gate counts a skipped kind only when it was named with --only.
+    const gate = source("internal/gate/gate.go")
+    expect(gate).toContain("fail(RuleSkipped, slices.ContainsFunc(r.Skipped(), func(k finding.Kind) bool { return slices.Contains(named, k) }))")
+    expect(gate).toContain("fail(RuleFailed, r.Failed())")
+    expect(source("internal/cli/check.go")).toContain("if f.only != \"\" {\n\t\tnamed = kinds")
+  })
+
+  it("fail the gate on a project of other lockfiles once the advisory data is there", () => {
+    const scan = source("internal/engine/dependency/scan.go")
+    expect(scan).toContain("if sum.Files == 0 && sum.Unsupported > 0 {\n\t\treturn nil, Summary{}, errUnsupported")
+    expect(scan).toContain("errUnsupported   = errors.New(\"dependency engine: no lockfile was read, and the scan root has manifests or lockfiles the engine does not read\"")
+    // An engine that returns an error is a failed kind, and a failed kind fails the gate.
+    expect(source("internal/engine/report.go")).toContain("default:\n\t\t\treturn true")
+    expect(source("internal/gate/gate.go")).toContain('RuleFailed     = "kind-failed"')
+  })
+
+  it("write that no other scanner is run or wrapped: the source never starts a program", () => {
+    expect(goSource("internal")).not.toContain('"os/exec"')
+    expect(goSource("cmd")).not.toContain('"os/exec"')
   })
 
   it("fetch advisory data only when told to, from OSV, CISA and EPSS, and make no other network call", () => {
@@ -158,6 +183,34 @@ run("the numbers and the claims of the page are the command line's", () => {
     expect(source("cmd/cops/main.go")).toContain('os.Getenv("COPS_AGENT")')
   })
 
+  it("ask the person on the terminal, say what it will do, and take the host name typed", () => {
+    // The question: one connection to each port, maybe a second over TLS to a port with no clear
+    // answer, no login, no change, and only a host that is yours or allowed in writing.
+    expect(source("internal/cli/red.go")).toContain(
+      "The red team will open one connection to each of %d ports of %s and ask what answers, and may open a second one, over TLS, to a port that gives no clear answer. It sends no login and changes nothing.\\nGo on only when the host is yours, or its owner allowed this test in writing.",
+    )
+    const confirm = source("cmd/cops/confirm.go")
+    expect(confirm).toContain('"%s\\nType the host name to go on: "')
+    // It asks on the terminal itself, not on stdin, and the answer is the host name.
+    expect(confirm).toContain('os.OpenFile("/dev/tty", os.O_RDWR, 0)')
+    expect(confirm).toContain("strings.TrimSpace(line) == host")
+    // The count in the question is the number of ports in the list, which the page states.
+    expect(source("internal/engine/exposure/probe.go")).toMatch(/\{2375, docker, tlsAfter, askDocker\}/)
+    // A port that gives no clear answer is tried again over TLS: that is the second connection.
+    expect(source("internal/engine/exposure/probe.go")).toContain("tryTLS                 // no clear answer, so it may speak TLS")
+    expect(source("internal/engine/exposure/probe.go")).toContain("tlsAfter        // plain first; when that gives no clear answer, the same again over TLS")
+  })
+
+  it("print the finding of a red check the way the page shows it", () => {
+    const exposure = source("internal/engine/exposure/exposure.go")
+    expect(exposure).toContain('rule, title = svc.name+"-no-login", svc.title+" answers without a login"')
+    expect(exposure).toContain('fix = "close the port to everyone who does not need it, then turn on the login of the service; treat it as already visited and check it for changes"')
+    // A host on the internet is the farthest: the severity is the highest of its three levels, capped by the service's own.
+    expect(exposure).toContain("sev = [...]finding.Severity{finding.SeverityMedium, finding.SeverityHigh, finding.SeverityCritical}[n]")
+    expect(exposure).toMatch(/internet\s+\/\/ everything else/)
+    expect(source("internal/engine/exposure/probe.go")).toContain('service{name: "redis", title: "a Redis or Valkey store", most: finding.SeverityCritical}')
+  })
+
   it("end an answer with the exit code and the gate rules the page names", () => {
     expect(source("internal/out/out.go")).toContain("ExitGateFailed = 9")
     const gate = source("internal/gate/gate.go")
@@ -174,27 +227,60 @@ run("the numbers and the claims of the page are the command line's", () => {
   })
 })
 
-run("the sample on the page is the command line's own output", () => {
-  // Each line of the sample, and the words of it that a person did not choose: the command line wrote them.
+run("the output on the page is the command line's own", () => {
+  // Each line of output, and the words of it that a person did not choose: the command line wrote
+  // them. A line with no rule fails, so a line cannot be added by hand. The made-up advisory file is
+  // the one input that is the page's own: its summary is the title of the finding it gives.
+  const ADVISORY = { id: "EXAMPLE-0001", summary: "example-pkg builds a command from untrusted input", package: "example-pkg", version: "1.0.0", fixed: "1.0.1" }
+  const COUNT = /^(secret|dependency|iac|workflow) +(ok|skipped|failed)(: .+|(, [a-z_]+ \d+)*)$/
   const WORDS: [RegExp, string, string][] = [
-    [/^blue team: FAILED \(secret-found, severity-high\)$/, "internal/cli/check.go", '"%s team: FAILED (%s)\\n"'],
+    [/^blue team: FAILED \([a-z-]+(, [a-z-]+)*\)$/, "internal/cli/check.go", '"%s team: FAILED (%s)\\n"'],
+    [/^blue team: passed$/, "internal/cli/check.go", '"%s team: passed\\n"'],
+    [/^(critical|high) {1,6}workflow {2}a pull_request_target workflow checks out the code of the pull request$/, "internal/engine/config/rules.go", "a pull_request_target workflow checks out the code of the pull request"],
+    [/^ {9}at \.github\/workflows\/ci\.yml:\d+$/, "internal/cli/check.go", '"         at %s\\n"'],
+    [/^ {9}fix: use the pull_request event for untrusted code, or never build or run the checked-out head in pull_request_target$/, "internal/engine/config/rules.go", "use the pull_request event for untrusted code, or never build or run the checked-out head in pull_request_target"],
     [/^high {5}secret {2}secret found by rule aws-access-key-id$/, "internal/finding/id.go", "secret found by rule"],
-    [/^ {9}at settings\.ini:1$/, "internal/cli/check.go", '"         at %s\\n"'],
+    [/^ {9}at settings\.ini:1( in commit [0-9a-f]{40})?$/, "internal/cli/check.go", '" in commit " + l.Commit'],
     [/^ {9}fix: remove the secret from the file and from git history, then revoke it and issue a new one$/, "internal/finding/id.go", "remove the secret from the file and from git history, then revoke it and issue a new one"],
     [/^high {5}iac {2}a RUN instruction pipes a download straight into a shell$/, "internal/engine/config/rules.go", "a RUN instruction pipes a download straight into a shell"],
     [/^ {9}at Dockerfile:2$/, "internal/cli/check.go", '"         at %s\\n"'],
     [/^ {9}fix: download the script to a file, check its hash, then run it$/, "internal/engine/config/rules.go", "download the script to a file, check its hash, then run it"],
+    [new RegExp(`^high {5}dependency {2}${ADVISORY.summary}$`), "internal/engine/dependency/scan.go", "Title:      a.title,"],
+    [new RegExp(`^ {9}at package-lock\\.json ${ADVISORY.package} ${ADVISORY.version.replaceAll(".", "\\.")}$`), "internal/cli/check.go", "strings.TrimSpace(l.Package+\" \"+l.Version)"],
+    [new RegExp(`^ {9}fix: upgrade to ${ADVISORY.fixed.replaceAll(".", "\\.")} or later$`), "internal/engine/dependency/text.go", '"upgrade to " + fixed + " or later"'],
+    [/^critical service {2}a Redis or Valkey store answers without a login$/, "internal/engine/exposure/exposure.go", 'svc.title+" answers without a login"'],
+    [/^ {9}fix: close the port to everyone who does not need it, then turn on the login of the service; treat it as already visited and check it for changes$/, "internal/engine/exposure/exposure.go", "close the port to everyone who does not need it, then turn on the login of the service; treat it as already visited and check it for changes"],
+    [COUNT, "internal/cli/check.go", '"%-10s %s"'],
     [/^dependency skipped: the engine needs the network and the run is offline$/, "internal/engine/engine.go", "the engine needs the network and the run is offline"],
+    [/^dependency failed: the engine returned an error$/, "internal/engine/engine.go", "the engine returned an error"],
+    [/^note: secret: the git history was not checked, and a secret removed from a file is still in it; add --history$/, "internal/cli/blue.go", "secret: the git history was not checked, and a secret removed from a file is still in it; add --history"],
     [/^note: dependency: no package was checked; run cops update --data once to fetch the public advisory data, or give a folder of OSV files with --advisories$/, "internal/cli/check.go", "dependency: no package was checked; run cops update --data once to fetch the public advisory data, or give a folder of OSV files with --advisories"],
+    [/^note: dependency: packages were not checked; cops cannot read the lockfiles here \(it reads go\.mod, package-lock\.json, npm-shrinkwrap\.json, pnpm-lock\.yaml and yarn\.lock\), or the advisory data is missing or damaged \(cops update --data fetches it again\), or the time was up$/, "internal/cli/check.go", "dependency: packages were not checked; cops cannot read the lockfiles here (it reads go.mod, package-lock.json, npm-shrinkwrap.json, pnpm-lock.yaml and yarn.lock), or the advisory data is missing or damaged (cops update --data fetches it again), or the time was up"],
     [/^not checked, not built yet: code, package, license$/, "internal/cli/check.go", '"not checked, not built yet: %s\\n"'],
+    // What the red team's question and answer line say (red.go, confirm.go): the count is the page's own constant.
+    [new RegExp(`^The red team will open one connection to each of ${RED_PORT_COUNT} ports of staging\\.example\\.com and ask what answers, and may open a second one, over TLS, to a port that gives no clear answer\\. It sends no login and changes nothing\\.$`), "internal/cli/red.go", "The red team will open one connection to each of %d ports of %s and ask what answers, and may open a second one, over TLS, to a port that gives no clear answer. It sends no login and changes nothing."],
+    [/^Go on only when the host is yours, or its owner allowed this test in writing\.$/, "internal/cli/red.go", "Go on only when the host is yours, or its owner allowed this test in writing."],
+    [/^Type the host name to go on:$/, "cmd/cops/confirm.go", "Type the host name to go on: "],
   ]
 
   it("holds only lines that match what the command line prints, and its words are in the source", () => {
-    for (const line of SAMPLE_OUTPUT) {
-      if (line === "" || line === "...") continue
-      const rule = WORDS.find(([pattern]) => pattern.test(line))
-      expect(rule, `no rule for the sample line: ${line}`).toBeDefined()
-      expect(source(rule![1]), line).toContain(rule![2])
+    for (const terminal of TERMINALS) {
+      for (const line of terminal.lines) {
+        if (typeof line !== "string" || line === "" || line.startsWith("{")) continue
+        const rule = WORDS.find(([pattern]) => pattern.test(line))
+        expect(rule, `no rule for the line of ${terminal.id}: ${line}`).toBeDefined()
+        expect(source(rule![1]), `${terminal.id}: ${line}`).toContain(rule![2])
+      }
+    }
+  })
+
+  it("counts only what the command line counts", () => {
+    const engine = source("internal/engine/engine.go")
+    for (const terminal of TERMINALS) {
+      for (const line of terminal.lines) {
+        if (typeof line !== "string" || !COUNT.test(line)) continue
+        for (const m of line.matchAll(/, ([a-z_]+) \d+/g)) expect(engine, `${terminal.id}: ${m[1]}`).toContain(`Count = "${m[1]}"`)
+      }
     }
   })
 
@@ -207,7 +293,51 @@ run("the sample on the page is the command line's own output", () => {
   })
 
   it("says the finding lines the way the command line does: severity padded to 8, then kind, two spaces, title", () => {
-    expect(SAMPLE_OUTPUT.filter((line) => /^high /.test(line)).every((line) => /^high {5}\w+ {2}\S/.test(line))).toBe(true)
+    for (const terminal of TERMINALS) {
+      const heads = terminal.lines.filter((line): line is string => typeof line === "string" && /^(critical|high|medium|low|info) /.test(line))
+      for (const line of heads) expect(line, terminal.id).toMatch(/^(critical|high|medium|low|info) +\w+ {2}\S/)
+      for (const line of heads) expect(line, terminal.id).toMatch(/^.{8} \S/)
+    }
+  })
+
+  it("gives each block the exit code of its run: 9 for a failed gate, 0 for a passed one, 6 for a stop that needs a person", () => {
+    const out = source("internal/out/out.go")
+    expect(out).toContain("ExitPolicy     = 6")
+    expect(out).toContain("ExitGateFailed = 9")
+    for (const terminal of TERMINALS) {
+      const first = terminal.lines.find((line): line is string => typeof line === "string")
+      if (terminal.exit === 0) expect(first, terminal.id).toBe("blue team: passed")
+      if (terminal.exit === 9) expect(first, terminal.id).toMatch(/^(blue team: FAILED|\{"ok":true)/)
+    }
+    expect(AGENT_RED.exit).toBe(6)
+    expect(AGENT_BLUE.exit).toBe(9)
+  })
+
+  it("prints the answer to a program as the envelope and the check data of the source, in their order", () => {
+    // The keys of the envelope, of the data of a check and of the gate, in the order the source declares them.
+    const tags = (file: string, type: string) => {
+      const block = new RegExp(`type ${type} struct \\{([\\s\\S]*?)\\n\\}`).exec(source(file))?.[1] ?? ""
+      return [...block.matchAll(/json:"([a-z_]+)/g)].map((m) => m[1])
+    }
+    const envelope = tags("internal/out/out.go", "Envelope")
+    const check = tags("internal/cli/check.go", "checkData")
+    const gate = tags("internal/gate/gate.go", "Verdict")
+    expect(envelope).toEqual(["ok", "command", "data", "error", "meta"])
+    expect(check.slice(0, 3)).toEqual(["team", "gate", "kinds"])
+    expect(gate).toEqual(["passed", "policy", "failed_rules"])
+    const blue = String(AGENT_BLUE.lines[0])
+    const parsed = JSON.parse(blue + "]}}")
+    expect(Object.keys(parsed)).toEqual(envelope.slice(0, 3))
+    expect(Object.keys(parsed.data)).toEqual(check.slice(0, 3))
+    expect(Object.keys(parsed.data.gate)).toEqual(gate)
+    expect(parsed.data.gate).toEqual({ passed: false, policy: "default", failed_rules: ["secret-found", "severity-high"] })
+    // The stop for an agent: its code, its message and its hint are the source's own.
+    const red = JSON.parse(String(AGENT_RED.lines[0]))
+    expect(Object.keys(red)).toEqual(["ok", "command", "error", "meta"])
+    expect(red.error.code).toBe("NEEDS_PERSON")
+    expect(source("internal/cli/red.go")).toContain(`"${red.error.message}"`)
+    expect(source("internal/out/out.go")).toContain(`return "${red.error.hint}"`)
+    expect(Object.keys(red.meta)).toEqual(tags("internal/out/out.go", "Meta").slice(0, 3))
   })
 })
 

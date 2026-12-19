@@ -10,7 +10,7 @@ import { leaves } from "./support"
 const HOSTS = new Set([
   "cops.efolusi.com", // this site
   "efolusi.com", // the company, the terms and the privacy policy
-  "github.com", // the source, the issues, the licence, the security policy
+  "github.com", // the source, the issues, the license, the security policy
   "osv.dev", // the advisory data
   "www.cisa.gov", // the list of vulnerabilities known to be exploited
   "www.first.org", // the exploit scores

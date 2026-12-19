@@ -6,7 +6,8 @@ import ErrorEn from "../app/(en)/error"
 import ErrorId from "../app/(id)/error"
 import { LandingPage } from "../components/features/landing/landing-page"
 import { NotFoundPage } from "../components/features/landing/not-found-page"
-import { BUILD_COMMANDS, COPY, LANGS, SAMPLE_OUTPUT, type Lang } from "../lib/landing/copy"
+import { COPY, LANGS, type Lang } from "../lib/landing/copy"
+import { TERMINALS } from "../lib/landing/output"
 import { leaves } from "./support"
 
 const html = (lang: Lang) => renderToStaticMarkup(createElement(LandingPage, { lang }))
@@ -28,14 +29,14 @@ describe("the landing page", () => {
     const markup = html(lang)
     const ids = new Set(attrs(markup, "id"))
     const targets = attrs(markup, "href").filter((href) => href.startsWith("#"))
-    // The five header links, the four footer links, the hero and band buttons.
-    expect(targets.length).toBeGreaterThanOrEqual(11)
+    // The four header links, the four footer links, the hero button and the link to the limits.
+    expect(targets.length).toBeGreaterThanOrEqual(10)
     for (const target of targets) expect(ids.has(target.slice(1)), `${lang}: ${target}`).toBe(true)
   })
 
   it.each(LANGS)("has header items that jump to the sections of the page (%s)", (lang) => {
     const nav = new RegExp('<nav class="kl-nav"[^>]*>([\\s\\S]*?)</nav>').exec(html(lang))?.[1] ?? ""
-    expect(attrs(nav, "href")).toEqual(["#checks", "#teams", "#limits", "#build", "#faq"])
+    expect(attrs(nav, "href")).toEqual(["#checks", "#teams", "#limits", "#build"])
     const labels = Object.values(COPY[lang].header.nav)
     for (const label of labels) expect(nav).toContain(`>${label}</a>`)
   })
@@ -48,10 +49,7 @@ describe("the landing page", () => {
       c.header.navLabel,
       c.header.themeToLight,
       c.header.themeToDark,
-      c.hero.sampleLabel,
-      ...c.checks.rows.map((row) => row.label),
-      c.teams.programLabel,
-      c.build.label,
+      ...Object.values(c.terminals),
     ])
     const labels = attrs(markup, "aria-label").map(decode)
     expect(labels.length).toBeGreaterThan(8)
@@ -69,11 +67,8 @@ describe("the landing page", () => {
 
   it.each(LANGS)("hides the $ prompt from assistive technology and has one for every command line (%s)", (lang) => {
     const markup = html(lang)
-    const c = COPY[lang]
     const prompts = markup.match(/<span class="kl-prompt"[^>]*>/g) ?? []
-    const lines =
-      c.checks.rows.flatMap((row) => row.commands).length + c.teams.programCommands.length + BUILD_COMMANDS.length + 1 /* the sample */
-    expect(prompts).toHaveLength(lines)
+    expect(prompts).toHaveLength(TERMINALS.reduce((sum, terminal) => sum + terminal.commands.length, 0))
     for (const tag of prompts) expect(tag).toContain('aria-hidden="true"')
     // The prompt is not in the text of the command: the line starts with the command itself.
     expect(markup).toContain('$ </span><span class="kl-word">cops</span>')
@@ -86,11 +81,53 @@ describe("the landing page", () => {
     expect(markup).not.toMatch(/<span class="kl-word">[^<]*<(?!\/span>)/)
   })
 
-  it.each(LANGS)("shows the sample as its own lines, with a blank line kept as a line (%s)", (lang) => {
+  it.each(LANGS)("shows every block of output as its own lines, with a blank line kept as a line (%s)", (lang) => {
     const markup = html(lang)
-    const out = markup.match(/<span class="kl-out">/g) ?? []
-    expect(out).toHaveLength(SAMPLE_OUTPUT.length)
+    const out = markup.match(/<span class="kl-out[ "]/g) ?? []
+    expect(out).toHaveLength(TERMINALS.reduce((sum, terminal) => sum + terminal.lines.length, 0))
     expect(markup).toContain('<span class="kl-out"> </span>')
+  })
+
+  it.each(LANGS)("says in words what each cut left out, in the language of the page (%s)", (lang) => {
+    const markup = html(lang)
+    const t = COPY[lang].terminal
+    expect(markup).toContain(`>${t.cutFindings.replace("{n}", "5")}</span>`)
+    expect(markup).toContain(`>${t.cutLines.replace("{n}", "2")}</span>`)
+    expect(markup).toContain(`>${t.cutLine}</span>`)
+    expect(markup).toContain(`>${t.cutRest}</span>`)
+    expect(markup).not.toContain("{n}")
+  })
+
+  it.each(LANGS)("frames each block with what it is, its exit code and a copy button that is named (%s)", (lang) => {
+    const markup = html(lang)
+    const c = COPY[lang]
+    expect(markup.match(/<button type="button" class="kl-copybtn"/g)).toHaveLength(TERMINALS.length)
+    for (const terminal of TERMINALS) {
+      expect(markup, terminal.id).toContain(`<span class="kl-term__label">${c.terminals[terminal.id]}</span>`)
+      // The name of the button starts with its visible word and goes on with what is copied.
+      expect(markup, terminal.id).toContain(`<span class="kl-sr"> ${c.terminals[terminal.id]}</span>`)
+      if (terminal.exit !== undefined) expect(markup, terminal.id).toContain(`${c.terminal.exit} ${terminal.exit}</span>`)
+    }
+    // One status region for each button, on the page from the first render, so that "Copied" is spoken.
+    expect(markup.match(/role="status" aria-live="polite"/g)).toHaveLength(TERMINALS.length)
+    expect(markup.match(/>Copy<|>Salin</g)).toHaveLength(TERMINALS.length)
+  })
+
+  it.each(LANGS)("writes no style attribute, no style element and no inline handler, so the CSP holds (%s)", (lang) => {
+    const markup = html(lang)
+    expect(markup).not.toMatch(/\sstyle=/)
+    expect(markup).not.toMatch(/<style[ >]/)
+    expect(markup).not.toMatch(/\son[a-z]+=/i)
+    expect(markup).not.toMatch(/javascript:/i)
+  })
+
+  it.each(LANGS)("gives its sections different shapes, not one template (%s)", (lang) => {
+    const markup = html(lang)
+    const shapes = [...markup.matchAll(/<section[^>]*>\s*<div class="kl-wrap([^"]*)">\s*<(?:div|h2) class="([^"]*)"/g)].map((m) => `${m[1].trim()}|${m[2]}`)
+    expect(shapes.length).toBeGreaterThanOrEqual(5)
+    expect(new Set(shapes).size).toBeGreaterThanOrEqual(4)
+    // Only two sections open with a centred title and a lede: the others do not.
+    expect((markup.match(/class="kl-head"/g) ?? []).length).toBeLessThanOrEqual(2)
   })
 
   it.each(LANGS)("leaves no raw backtick on the page (%s)", (lang) => {
@@ -126,6 +163,16 @@ describe("the landing page", () => {
       // "login" is a word the page uses about the services it looks at ("tries no login"), so it is not banned.
       expect(markup).not.toMatch(/\bsign[ -]?(in|up)\b|\bpricing\b|\bprices?\b|\bharga\b|\bmasuk dengan\b|\bbuat akun\b|my\.efolusi\.com|sso\.efolusi\.com/i)
     }
+  })
+})
+
+describe("the page of a root-layout error", () => {
+  it("uses the site's own style files, not a style element, because the CSP allows no inline style", () => {
+    const source = readFileSync("app/global-error.tsx", "utf8")
+    expect(source).not.toMatch(/<style|style=\{/)
+    // The same files as the pages, so no stylesheet is loaded for this page alone and left unused.
+    expect(source).toContain('import "@/app/globals.css"')
+    expect(source).toContain('import "@/components/features/landing/landing.css"')
   })
 })
 

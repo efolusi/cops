@@ -4,8 +4,8 @@ import { useTheme } from "@/components/shared/theme-provider"
 
 /**
  * Light/dark switch. Two choices only, as in every Efolusi product: there is no
- * "system" option. A first visit starts in the device's theme (the script in
- * <head>, lib/theme.ts); after the person switches, their choice is kept.
+ * "system" option. A first visit starts in the device's theme (the script at the
+ * start of <body>, lib/theme.ts); after the person switches, their choice is kept.
  * The icon shows the theme the button switches to.
  */
 export function LandingThemeToggle({ labelToLight, labelToDark }: { labelToLight: string; labelToDark: string }) {

@@ -12,3 +12,6 @@ logs
 
 # The command line, checked out by CI (and by hand) for the tests that read its Go source
 cops-cli/
+
+# Scratch for real CLI runs and screenshots (never committed)
+.scratch/

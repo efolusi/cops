@@ -9,6 +9,8 @@
  *
  * Inked in var(--logo-mark), which follows the theme (app/globals.css).
  * Decorative: the wordmark text next to it carries the name, so it is aria-hidden.
+ * Its size is the width and height of the svg: no style attribute, because the page's CSP
+ * allows styles from its own files only (style-src 'self', next.config.mjs).
  */
 export const MARK_VIEWBOX = "0 0 64 64"
 export const MARK_PATH =
@@ -16,7 +18,7 @@ export const MARK_PATH =
 
 export function BrandMark({ size = 24 }: { size?: number }) {
   return (
-    <span aria-hidden="true" className="kl-mark" style={{ width: size, height: size }}>
+    <span aria-hidden="true" className="kl-mark">
       <svg viewBox={MARK_VIEWBOX} width={size} height={size} fill="currentColor" focusable="false">
         <path d={MARK_PATH} fillRule="evenodd" clipRule="evenodd" />
       </svg>

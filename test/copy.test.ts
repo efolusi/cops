@@ -7,10 +7,11 @@ import {
   LANGS,
   LOCKFILES,
   RED_PORT_COUNT,
-  SAMPLE_COMMAND,
-  SAMPLE_OUTPUT,
   SECRET_RULE_COUNT,
+  type Copy,
+  type Lang,
 } from "../lib/landing/copy"
+import { CONFIG_FINDINGS_TOTAL, SAMPLE, SAMPLE_COMMAND, SAMPLE_FINDINGS_TOTAL, SAMPLE_OUTPUT, TERMINALS, type OutLine } from "../lib/landing/output"
 import { commandsIn, leaves, shape } from "./support"
 
 // The commands that are built (internal/cli/builtin.go, `handlers`) and the flags of those commands
@@ -28,7 +29,6 @@ describe("copy", () => {
 
   it("keeps the commands the same in both languages", () => {
     expect(commandsIn("id")).toEqual(commandsIn("en"))
-    expect(COPY.id.checks.rows.map((row) => row.commands)).toEqual(COPY.en.checks.rows.map((row) => row.commands))
   })
 
   it.each(LANGS)("has no em dash or en dash (%s)", (lang) => {
@@ -64,12 +64,16 @@ describe("copy", () => {
       }
     }
   })
+
+  it("writes one spelling of license in English", () => {
+    for (const [path, value] of leaves(COPY.en)) expect(value, path).not.toMatch(/licence/i)
+  })
 })
 
 describe("the commands on the page", () => {
   it.each(LANGS)("exist in the command line and use only its flags (%s)", (lang) => {
     const lines = commandsIn(lang)
-    expect(lines.length).toBeGreaterThan(8)
+    expect(lines.length).toBeGreaterThan(10)
     for (const line of lines) {
       const after = line.slice(line.lastIndexOf("cops ") + "cops ".length)
       expect(COMMANDS.some((name) => after === name || after.startsWith(`${name} `)), `${lang}: ${line}`).toBe(true)
@@ -103,13 +107,51 @@ describe("the commands on the page", () => {
     expect(COPY.en.build.lede).toContain(`Go ${GO_VERSION}`)
     expect(COPY.id.build.lede).toContain(`Go ${GO_VERSION}`)
   })
+})
 
-  it("show a sample that is the command line's own words, shortened at the dots", () => {
+describe("the output on the page", () => {
+  const cuts = (lines: readonly OutLine[]) => lines.filter((line): line is Exclude<OutLine, string> => typeof line !== "string")
+  const findings = (lines: readonly OutLine[]) => lines.filter((line) => typeof line === "string" && /^(critical|high|medium|low|info) /.test(line))
+
+  it("shows a sample that is the command line's own words, with every cut marked", () => {
     expect(SAMPLE_COMMAND).toBe("cops blue check")
+    expect(SAMPLE.commands).toEqual([SAMPLE_COMMAND])
     expect(SAMPLE_OUTPUT[0]).toMatch(/^blue team: FAILED \(/)
-    expect(SAMPLE_OUTPUT).toContain("...")
-    // The page says the key is fake and its value never printed; the sample must not print a key.
-    expect(SAMPLE_OUTPUT.join("\n")).not.toMatch(/AKIA[0-9A-Z]{8,}/)
+    // The folder holds seven findings: the two shown and the cut add up to them.
+    const cut = cuts(SAMPLE_OUTPUT)
+    expect(cut).toHaveLength(1)
+    expect(cut[0]).toEqual({ cut: "findings", n: SAMPLE_FINDINGS_TOTAL - findings(SAMPLE_OUTPUT).length })
+    // The note that the git history was not checked is kept, and so is what was not checked.
+    expect(SAMPLE_OUTPUT.join("\n")).toContain("note: secret: the git history was not checked")
+    expect(SAMPLE_OUTPUT.at(-1)).toBe("not checked, not built yet: code, package, license")
+    // The page says the key is fake and its value never printed; no block may print a key.
+    for (const terminal of TERMINALS) expect(JSON.stringify(terminal.lines)).not.toMatch(/AKIA[0-9A-Z]{8,}/)
+  })
+
+  it("says what each cut leaves out, and the numbers add up", () => {
+    const config = TERMINALS.find((terminal) => terminal.id === "config")!
+    expect(cuts(config.lines)[0]).toEqual({ cut: "findings", n: CONFIG_FINDINGS_TOTAL - findings(config.lines).length })
+    // A block ends on what the command line ends on, or on a marker: no line is dropped unmarked.
+    for (const terminal of TERMINALS) {
+      if (terminal.origin === "source" || terminal.lines.length === 0) continue
+      const last = terminal.lines.at(-1)
+      const json = typeof last === "string" && last.startsWith("{")
+      const ends = last === "not checked, not built yet: code, package, license"
+      expect(ends || json || typeof last !== "string", `${terminal.id} ends on ${JSON.stringify(last)}`).toBe(true)
+    }
+  })
+
+  it("marks every block as a run or as read from the source, in words", () => {
+    for (const lang of LANGS) {
+      for (const terminal of TERMINALS) {
+        const label = COPY[lang].terminals[terminal.id]
+        expect(label.length, `${lang} ${terminal.id}`).toBeGreaterThan(8)
+        if (terminal.origin === "source") expect(label, `${lang} ${terminal.id}`).toMatch(lang === "en" ? /^From the source, not run/ : /^Dari kode sumber, tidak dijalankan/)
+      }
+    }
+    // No check is run against any host, so no block that needs one is a run.
+    expect(TERMINALS.filter((terminal) => terminal.origin === "run" && terminal.commands.some((c) => c.includes("red check") && !c.startsWith("COPS_AGENT=1"))))
+      .toEqual([])
   })
 })
 
@@ -147,11 +189,11 @@ describe("no sentence promises more than the command line does", () => {
     for (const [path, value] of plain(lang)) expect(value, `${lang} ${path}`).not.toMatch(BUZZ)
   })
 
-  it("keeps the plain sentence that a clean result is not proof, in both languages", () => {
-    expect(COPY.en.hero.proof).toContain("A clean result is not proof that a project is safe.")
-    expect(COPY.id.hero.proof).toContain("Hasil bersih bukan bukti bahwa sebuah proyek aman.")
-    expect(COPY.en.limits.items[0].title).toBe("A clean result is not proof")
-    expect(COPY.id.limits.items[0].title).toBe("Hasil bersih bukan bukti")
+  it("keeps the plain sentence that a clean result is not proof, in both languages, as the statement of the limits", () => {
+    expect(COPY.en.limits.statement.title).toBe("A clean result is not proof that a project is safe.")
+    expect(COPY.id.limits.statement.title).toBe("Hasil bersih bukan bukti bahwa sebuah proyek aman.")
+    // The hero points to it instead of saying it small.
+    for (const lang of LANGS) expect(COPY[lang].hero.proofLink.length).toBeGreaterThan(10)
   })
 
   it("names what is not built, and says that there is no release", () => {
@@ -161,6 +203,110 @@ describe("no sentence promises more than the command line does", () => {
     expect(COPY.id.limits.items.map((item) => item.title)).toContain("Belum ada rilis")
     expect(COPY.en.hero.sub).toContain("there is no release yet")
     expect(COPY.id.hero.sub).toContain("belum ada rilis")
+  })
+})
+
+// What the command line does is said in a few sentences, and a reworded one can say the opposite
+// and still pass every test above. These are pinned word for word, in both languages: changing one
+// means reading the source again (test/cli-source.test.ts is what that reading is checked against)
+// and changing the pin in the same commit.
+describe("the sentences that say what the command line does", () => {
+  type Claim = { name: string; read: (c: Copy) => string; en: string[]; id: string[] }
+  const CLAIMS: Claim[] = [
+    {
+      name: "the blue team makes no network call",
+      read: (c) => c.teams.blue.body,
+      en: ["It makes no network call."],
+      id: ["Tidak ada panggilan jaringan."],
+    },
+    {
+      name: "an AI agent gets NEEDS_PERSON and nothing is sent",
+      read: (c) => c.teams.red.body,
+      en: ["An AI agent gets `NEEDS_PERSON`, and nothing is sent."],
+      id: ["Agen AI mendapat `NEEDS_PERSON`, dan tidak ada yang dikirim."],
+    },
+    {
+      name: "the red team is for hosts you own or may test in writing, and a person types the host name",
+      read: (c) => c.teams.red.body,
+      en: [
+        "Use it only on hosts you own or may test in writing.",
+        "Your own machine needs no permission.",
+        "Before it sends anything to another host, it asks a person at a terminal to type the host name.",
+      ],
+      id: [
+        "Gunakan hanya pada host milik sendiri atau yang boleh diuji secara tertulis.",
+        "Komputer sendiri tidak memerlukan izin.",
+        "Sebelum mengirim apa pun ke host lain, ia meminta seseorang di terminal mengetik nama host.",
+      ],
+    },
+    {
+      name: "a red check opens one connection to each port, and may open a second over TLS",
+      read: (c) => c.checks.rows[3].body,
+      en: [`opens one connection to each of ${RED_PORT_COUNT} ports`, "It may open a second one, over TLS, to a port that gives no clear answer."],
+      id: [`membuka satu sambungan ke masing-masing dari ${RED_PORT_COUNT} port`, "Ia dapat membuka sambungan kedua, lewat TLS, ke port yang tidak memberi jawaban jelas."],
+    },
+    {
+      name: "with no advisory data the dependency check is skipped and the gate can pass; with data the project fails",
+      read: (c) => c.limits.lockfiles.body,
+      en: [
+        "such as Poetry, Cargo or Bun, is not checked.",
+        "With no advisory data on the machine, the dependency check is skipped and the gate can still pass",
+        "Once the data is fetched, the same project fails the gate with `kind-failed`",
+        "Naming the kind with `--only dependency` fails it in both cases.",
+      ],
+      id: [
+        "seperti Poetry, Cargo, atau Bun, tidak diperiksa.",
+        "Tanpa data peringatan di komputer, pemeriksaan dependensi dilewati dan gerbang masih bisa lolos",
+        "Setelah datanya diunduh, proyek yang sama gagal di gerbang dengan `kind-failed`",
+        "Menyebut jenisnya dengan `--only dependency` membuatnya gagal pada kedua keadaan.",
+      ],
+    },
+    {
+      name: "exit code 0 is a pass and 9 a fail, and a program gets JSON",
+      read: (c) => c.teams.program.body,
+      en: ["Run by a program, or with `COPS_AGENT=1`, it answers in JSON.", "Exit code 0 means the gate passed and 9 that it failed."],
+      id: ["Jika dijalankan program, atau dengan `COPS_AGENT=1`, jawabannya berupa JSON.", "Kode keluar 0 berarti gerbang lolos dan 9 berarti gagal."],
+    },
+    {
+      name: "the advisory data is fetched only when you run the command",
+      read: (c) => c.checks.rows[1].body,
+      en: ["`cops update --data` fetches the data, and only when you run it."],
+      id: ["`cops update --data` mengunduh datanya, dan hanya saat perintah itu dijalankan."],
+    },
+    {
+      name: "a clean result ends with what was not checked",
+      read: (c) => c.limits.statement.body,
+      en: ["Every answer ends with what was not checked."],
+      id: ["Setiap jawaban ditutup dengan apa yang tidak diperiksa."],
+    },
+    {
+      name: "it is one scanner and never runs or wraps another",
+      read: (c) => c.build.answers.items[0].a,
+      en: ["It never runs or wraps another scanner."],
+      id: ["tidak pernah menjalankan atau membungkus pemindai lain."],
+    },
+  ]
+
+  it.each(CLAIMS)("pins: $name", (claim) => {
+    for (const lang of LANGS) {
+      const text = claim.read(COPY[lang])
+      for (const part of claim[lang]) expect(text, `${lang}: ${part}`).toContain(part)
+    }
+  })
+
+  it("no longer says what the code does not do", () => {
+    // A project of other lockfiles does not "fail instead of passing as clean" with no data.
+    expect(COPY.en.limits.lockfiles.body).not.toMatch(/instead of passing as clean/)
+    expect(COPY.id.limits.lockfiles.body).not.toMatch(/bukan lolos sebagai bersih/)
+    // The tool cannot know what you own or may test, so it does not say that it tests only that.
+    for (const [path, value] of leaves(COPY.en)) expect(value, path).not.toMatch(/tests only what/i)
+    for (const [path, value] of leaves(COPY.id)) expect(value, path).not.toMatch(/yang diuji hanya apa yang/i)
+    // One connection is not the whole story: a second one over TLS is said wherever the first is.
+    for (const lang of LANGS) {
+      const sentences = leaves(COPY[lang]).filter(([, value]) => value.includes(String(RED_PORT_COUNT)))
+      expect(sentences.length).toBeGreaterThan(0)
+      for (const [path, value] of sentences) expect(value, `${lang} ${path}`).toMatch(/TLS/)
+    }
   })
 })
 
@@ -192,13 +338,23 @@ describe("the numbers on the page", () => {
     expect(COPY.en.checks.rows[0].body.startsWith("Seven built-in rules")).toBe(true)
     expect(COPY.id.checks.rows[0].body.startsWith("Tujuh aturan bawaan")).toBe(true)
     expect(LOCKFILES).toHaveLength(5)
-    expect(COPY.en.limits.items[2].body).toContain("the five files above")
-    expect(COPY.id.limits.items[2].body).toContain("lima berkas di atas")
+    expect(COPY.en.limits.lockfiles.body).toContain("the five files above")
+    expect(COPY.id.limits.lockfiles.body).toContain("lima berkas di atas")
   })
 
   it("lists the lockfiles the packages row names, in both languages", () => {
     for (const lang of LANGS) {
       for (const name of LOCKFILES) expect(COPY[lang].checks.rows[1].body, `${lang} ${name}`).toContain(`\`${name}\``)
     }
+  })
+
+  it("has one block of output for each kind of check, in the order of the rows", () => {
+    for (const lang of LANGS as readonly Lang[]) expect(COPY[lang].checks.rows).toHaveLength(4)
+    expect(TERMINALS.filter((terminal) => ["secret", "dependency", "config", "red"].includes(terminal.id)).map((terminal) => terminal.id)).toEqual([
+      "secret",
+      "dependency",
+      "config",
+      "red",
+    ])
   })
 })

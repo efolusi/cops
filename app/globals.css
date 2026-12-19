@@ -39,6 +39,19 @@ body {
   display: block;
 }
 
+/* Text for assistive technology only: out of sight, still read and still spoken (live regions). */
+.kl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Skip link: clipped until it has focus, then a visible button in the corner. */
 .kl-skip {
   position: absolute;

@@ -1,11 +1,18 @@
 /* cops public landing, Efolusi flagship conformance.
    Scoped to `.kl`. Canonical values: container 1200/24, header 64, CTAs 52, icon 36,
-   section padding clamp(64px,9vh,96px), Meridian tokens only.
-   Dials: ENERGY 1 (calm: a security tool must not shout), RHYTHM 2 (rows, a two-up, a tinted
-   section, a band), MOTION 1 (hover and press states only). */
+   Meridian tokens only (colour, radius, type, motion, and its code surface for the output).
+   Dials: ENERGY 2 (the output carries the colour, the page stays calm: a security tool must not
+   shout), RHYTHM 3 (each section has its own shape), MOTION 1 (hover and press states only).
+   Teams: the blue team is inside, so its panel is solid and in the ink of the brand; the red team
+   is outside, so its panel is dashed and in the danger tokens. No other colour is added. */
 
 .kl {
   --kl-nav-h: 64px;
+  --kl-blue: var(--brand-800);
+  --kl-blue-soft: var(--accent-subtle);
+  --kl-red: var(--danger-600);
+  --kl-red-ink: var(--danger-700);
+  --kl-red-soft: var(--danger-100);
   min-height: 100vh;
   background: var(--surface-page);
   color: var(--text-primary);
@@ -14,6 +21,7 @@
   line-height: 1.5;
   overflow-x: clip;
 }
+[data-theme="dark"] .kl { --kl-blue: var(--brand-300); }
 .kl *,
 .kl *::before,
 .kl *::after { box-sizing: border-box; }
@@ -35,6 +43,14 @@
 .kl :where(a, button, summary, [tabindex="0"]):focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--focus-ring-color);
+}
+/* On the dark code surface and on the brand band the ring is the light end of the brand ramp. */
+.kl-term :where(a, button):focus-visible {
+  box-shadow: 0 0 0 2px var(--surface-code), 0 0 0 4px var(--brand-300);
+}
+.kl-term .kl-code:focus-visible { box-shadow: inset 0 0 0 2px var(--brand-300); }
+.kl-band :where(a, button):focus-visible {
+  box-shadow: 0 0 0 2px var(--surface-brand), 0 0 0 4px var(--brand-300);
 }
 
 /* ── Buttons (explicit height, border inside) ──────────── */
@@ -94,23 +110,6 @@ a.kl-btn--cream, a.kl-btn--cream:hover {
 a.kl-btn--cream:hover { background: #ffffff; }
 a.kl-btn--cream .kl-btn__arrow { background: var(--brand-900); color: var(--brand-50); }
 
-/* Secondary CTA as a quiet text link. */
-.kl-textlink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 52px;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-}
-a.kl-textlink, a.kl-textlink:hover { color: var(--text-primary); }
-a.kl-textlink:hover { background: var(--surface-sunken); }
-.kl-band a.kl-textlink, .kl-band a.kl-textlink:hover { color: var(--brand-50); }
-.kl-band a.kl-textlink:hover { background: rgba(248, 244, 230, 0.1); }
-
 .kl-iconbtn {
   position: relative;
   display: inline-flex;
@@ -156,63 +155,133 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   letter-spacing: -0.02em;
   line-height: 30px;
 }
-.kl-nav { display: flex; align-items: center; gap: 8px; }
+/* The links are text, not chips: four words and an underline that draws on hover. */
+.kl-nav { display: flex; align-items: center; gap: 4px; }
 .kl-nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   box-sizing: border-box;
-  height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--border-default);
-  border-radius: 999px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
   line-height: 21px;
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 12px calc(50% + 11px);
+  background-size: 0 1.5px;
+  transition: background-size var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .kl-nav a, .kl-nav a:hover { color: var(--text-secondary); }
-.kl-nav a:hover { background: var(--surface-sunken); border-color: var(--border-strong); color: var(--text-primary); }
+.kl-nav a:hover { color: var(--text-primary); background-size: calc(100% - 24px) 1.5px; }
 .kl-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 /* ── Sections ──────────────────────────────────────────── */
-.kl-sec { padding-block: clamp(64px, 9vh, 96px); scroll-margin-top: var(--kl-nav-h); }
+.kl-sec { padding-block: clamp(40px, 5.5vh, 64px); scroll-margin-top: var(--kl-nav-h); }
 .kl-sec--rule { border-top: 1px solid var(--border-default); }
-.kl-sec--sunk { border-top: 1px solid var(--border-default); background: var(--surface-subtle); }
-.kl-head { max-width: 720px; margin: 0 auto; text-align: center; }
-.kl-head h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: var(--weight-display, 680); line-height: 1.25; }
-.kl-lede { max-width: 600px; margin: 14px auto 0; font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
+.kl-sec--sunk { border-top: 1px solid var(--border-default); background: var(--surface-sunken); }
+.kl-sec h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: var(--weight-display, 680); line-height: 1.2; }
+.kl-head { max-width: 720px; }
+.kl-lede { max-width: 600px; margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
 .kl-italic { font-family: "Figtree", sans-serif; font-style: italic; font-weight: 600; color: var(--brand-600); }
 [data-theme="dark"] .kl-italic { color: var(--brand-400); }
-
-/* ── Hero ──────────────────────────────────────────────── */
-.kl-hero { padding-top: clamp(48px, 7vh, 80px); padding-bottom: clamp(56px, 8vh, 88px); text-align: center; }
-.kl-hero h1 { max-width: 780px; margin: 0 auto; font-size: clamp(34px, 4.2vw, 56px); font-weight: 700; line-height: 1.12; }
-.kl-hero h1 .kl-italic { font-size: 0.96em; }
-.kl-hero__sub { max-width: 600px; margin: 22px auto 0; font-size: 18px; line-height: 1.65; color: var(--text-secondary); }
-.kl-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; }
-.kl-proof { max-width: 600px; margin: 24px auto 0; font-size: 13px; line-height: 19.5px; color: var(--text-muted); }
-.kl-sample { max-width: 880px; margin: 40px auto 0; text-align: left; }
-.kl-note { max-width: 640px; margin: 32px auto 0; text-align: center; font-size: 14px; line-height: 1.65; color: var(--text-muted); }
-.kl-note--left { margin: 12px 0 0; max-width: none; text-align: left; font-size: 13px; line-height: 19.5px; }
+.kl-note { max-width: 640px; margin-top: 20px; font-size: 14px; line-height: 1.65; color: var(--text-muted); }
 .kl-note a, .kl-note a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 
-/* ── Command lines ─────────────────────────────────────── */
-/* Real lines a person types. A line breaks only at a space (each word is a .kl-word that
-   cannot break, so a flag is never cut at its hyphen). A word wider than the box scrolls
-   inside the box and never widens the page. */
+/* ── Hero ──────────────────────────────────────────────── */
+.kl-hero { padding-top: clamp(32px, 5vh, 56px); padding-bottom: clamp(40px, 6vh, 72px); }
+.kl-hero__top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 24px 64px;
+}
+.kl-hero h1 { max-width: 13em; font-size: clamp(34px, 4.1vw, 56px); font-weight: 700; line-height: 1.1; }
+.kl-hero h1 .kl-italic { font-size: 0.96em; }
+.kl-hero__sub { max-width: 480px; font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
+.kl-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.kl-proof { max-width: 480px; margin-top: 16px; font-size: 13px; line-height: 19.5px; color: var(--text-muted); }
+.kl-proof a, .kl-proof a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.kl-hero .kl-term { margin-top: clamp(28px, 4vh, 40px); }
+
+/* ── Output: what the command line prints ──────────────── */
+/* The command line's own screen. The code surface is fixed dark in both themes (Meridian). A line
+   breaks only at a space (each word is a .kl-word that cannot break, so a flag is never cut at its
+   hyphen); a wrapped line hangs under its own text; a word wider than the box scrolls inside the
+   box and never widens the page. */
+.kl-term {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-code);
+  border-radius: 12px;
+  background: var(--surface-code);
+  color: var(--code-ink);
+}
+.kl-term--source { border-style: dashed; border-color: var(--code-edge); }
+.kl-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 44px;
+  padding: 6px 6px 6px 16px;
+  border-bottom: 1px solid var(--code-divider);
+  color: var(--code-ink-subtle);
+  font-size: 13px;
+  line-height: 19.5px;
+}
+.kl-term__label { flex: 1 1 0; min-width: 0; }
+.kl-term__exit {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid var(--code-edge);
+  border-radius: 6px;
+  color: var(--danger-on-dark);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 18px;
+}
+.kl-term__exit--ok { color: var(--success-on-dark); }
+
+.kl-copy { display: inline-flex; flex: none; align-items: center; gap: 8px; }
+.kl-copybtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--code-edge);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--code-ink-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19.5px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+/* A 44 px hit area around the 32 px control. */
+.kl-copybtn::after { content: ""; position: absolute; inset: -6px -4px; }
+.kl-copybtn:hover { border-color: var(--code-edge-hover); color: var(--code-ink-bright); }
+.kl-copybtn:active { background: var(--code-divider); }
+.kl-copybtn[data-state="done"] { color: var(--success-on-dark); border-color: var(--success-on-dark); }
+.kl-copyfail { color: var(--warning-on-dark); font-size: 12px; }
+
 .kl-cmd { min-width: 0; }
 .kl-word { white-space: nowrap; }
 .kl-code {
   margin: 0;
-  padding: 16px 20px;
+  padding: 12px 16px 14px;
   overflow-x: auto;
-  border: 1px solid var(--border-default);
-  border-radius: 16px;
-  background: var(--surface-sunken);
-  color: var(--text-primary);
+  background: transparent;
+  color: var(--code-ink);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.58;
   text-align: left;
   white-space: pre-wrap;
   overflow-wrap: normal;
@@ -220,10 +289,28 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-code code { font: inherit; }
 /* One command per line. The prompt is "$ " (2ch in the mono face): a wrapped line starts
    under the command, not under the prompt. */
-.kl-line { display: block; padding-left: 2ch; text-indent: -2ch; }
+.kl-line { display: block; padding-left: 2ch; text-indent: -2ch; color: var(--code-ink-bright); }
 .kl-out { display: block; }
+/* A finding hangs under its kind, so "high     secret  ..." keeps its columns when it wraps. */
+.kl-out--head { padding-left: 9ch; text-indent: -9ch; }
+.kl-out--in { padding-left: 9ch; }
+.kl-out--note { padding-left: 6ch; text-indent: -6ch; }
+.kl-out--cut { color: var(--code-ink-subtle); font-style: italic; }
+/* An answer in JSON is one long line with no space: it breaks anywhere, inside its own box. */
+.kl-out--json, .kl-out--json .kl-word { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kl-out--ask { color: var(--code-ink-bright); }
 /* The prompt is not part of the command: selecting and copying a command leaves it out. */
-.kl-prompt { color: var(--text-muted); user-select: none; -webkit-user-select: none; }
+.kl-prompt { color: var(--code-ink-muted); user-select: none; -webkit-user-select: none; }
+.kl-sev { font-weight: 600; }
+.kl-sev--critical, .kl-sev--high { color: var(--danger-on-dark); }
+.kl-sev--medium { color: var(--warning-on-dark); }
+.kl-sev--low, .kl-sev--info { color: var(--code-ink-subtle); }
+.kl-t-bad { color: var(--danger-on-dark); }
+.kl-t-ok { color: var(--success-on-dark); }
+.kl-t-warn { color: var(--warning-on-dark); }
+.kl-t-dim { color: var(--code-ink-subtle); }
+.kl-term--hero .kl-code { font-size: 12.5px; line-height: 1.6; }
+
 .kl-ic {
   padding: 1px 4px;
   border-radius: 6px;
@@ -233,59 +320,76 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   font-size: 0.92em;
   overflow-wrap: anywhere;
 }
+.kl-sec--sunk .kl-ic { background: var(--surface-card); }
 
-/* ── What it checks: rows of text and command ──────────── */
-.kl-rows { max-width: 1040px; margin: 48px auto 0; border-top: 1px solid var(--border-default); }
-.kl-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 20px 48px;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--border-default);
+/* ── What it checks: a title, then four checks, each with its own output ── */
+.kl-checks__intro { max-width: 720px; }
+.kl-checks__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 36px; }
+.kl-check { min-width: 0; padding-top: 20px; border-top: 1px solid var(--border-strong); }
+.kl-check h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.kl-check p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+.kl-check .kl-term { margin-top: 16px; }
+
+/* ── Teams: two kinds of panel ─────────────────────────── */
+.kl-teams { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; margin-top: 40px; }
+.kl-team { padding: 24px; border-radius: 16px; background: var(--surface-card); }
+.kl-team--blue { border: 1px solid var(--border-strong); }
+.kl-team--red { border: 1.5px dashed var(--kl-red); }
+.kl-team__top { display: flex; align-items: center; gap: 12px; }
+.kl-team h3, .kl-program h3, .kl-limits__text h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.kl-glyph { flex: none; }
+.kl-team--blue .kl-glyph { color: var(--kl-blue); }
+.kl-team--red .kl-glyph { color: var(--kl-red); }
+.kl-team p, .kl-program p, .kl-limits__text p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+.kl-team .kl-who {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
 }
-.kl-row > * { min-width: 0; }
-.kl-row h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
-.kl-row p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+.kl-team--blue .kl-who { background: var(--kl-blue-soft); color: var(--kl-blue); }
+.kl-team--red .kl-who { background: var(--kl-red-soft); color: var(--kl-red-ink); }
+.kl-team .kl-term { margin-top: 20px; }
+.kl-program { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; align-items: start; margin-top: 40px; }
+.kl-program__runs { display: grid; gap: 16px; }
 
-/* ── Teams ─────────────────────────────────────────────── */
-.kl-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 1040px; margin: 48px auto 0; }
-.kl-team { padding-top: 20px; border-top: 2px solid var(--text-primary); }
-.kl-team h3, .kl-program h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
-.kl-team p, .kl-program p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
-.kl-program {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 20px 48px;
-  max-width: 1040px;
-  margin: 48px auto 0;
-  padding-top: 32px;
-  border-top: 1px solid var(--border-default);
+/* ── Limits: one statement, set large, and the two runs that show it ── */
+.kl-limits__top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px 64px; align-items: start; margin-top: 32px; }
+.kl-limits__text .kl-statement {
+  margin-top: 0;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: clamp(28px, 3.3vw, 44px);
+  font-weight: var(--weight-display, 680);
+  letter-spacing: var(--tracking-display, -0.02em);
+  line-height: 1.14;
+  color: var(--text-primary);
+  text-wrap: balance;
 }
-.kl-program > * { min-width: 0; }
+.kl-limits__text .kl-statement + p { margin-top: 20px; }
+.kl-limits__text h3 { margin-top: 36px; }
+.kl-limits__runs { display: grid; gap: 16px; }
+.kl-limits__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 40px 0 0; }
+.kl-limits__list > div { padding: 20px 0 0; border-top: 1px solid var(--border-strong); }
+.kl-limits__list dt { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--text-primary); }
+.kl-limits__list dd { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
 
-/* ── Limits ────────────────────────────────────────────── */
-.kl-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; max-width: 1040px; margin: 48px auto 0; }
-.kl-limits > div { padding: 24px 0; border-top: 1px solid var(--border-strong); }
-.kl-limits dt { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--text-primary); }
-.kl-limits dd { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
-
-/* ── Build ─────────────────────────────────────────────── */
-.kl-install { max-width: 720px; margin: 40px auto 0; }
-.kl-install .kl-note { margin-top: 16px; }
-
-/* ── FAQ ───────────────────────────────────────────────── */
-.kl-faq { max-width: 760px; margin: 48px auto 0; border-top: 1px solid var(--border-default); }
-.kl-faq > div { padding: 24px 0; border-bottom: 1px solid var(--border-default); }
-.kl-faq dt { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--text-primary); }
-.kl-faq dd { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
-
-/* ── Closer band ───────────────────────────────────────── */
-.kl-band { background: var(--surface-brand); color: var(--brand-50); text-align: center; }
-.kl-band h2 { max-width: 620px; margin: 0 auto; font-size: clamp(30px, 4vw, 46px); font-weight: var(--weight-display, 680); line-height: 1.25; color: var(--brand-50); }
-.kl-band h2 .kl-italic { color: var(--brand-300); }
-.kl-band p { max-width: 480px; margin: 16px auto 0; font-size: 16px; line-height: 1.65; color: var(--text-on-brand-muted); }
+/* ── Build: a dark band with the commands and two answers ── */
+.kl-band { background: var(--surface-brand); color: var(--brand-50); }
+.kl-band h2 { color: var(--brand-50); }
+.kl-band__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 72px; align-items: start; }
+.kl-band__lede { max-width: 560px; margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--text-on-brand-muted); }
+.kl-band .kl-term { margin-top: 28px; }
+.kl-band__note { max-width: 560px; margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--text-on-brand-muted); }
+.kl-band .kl-ic { background: rgba(248, 244, 230, 0.12); color: var(--brand-50); }
+.kl-band__ctas { margin-top: 28px; }
+.kl-answers h3 { font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--brand-50); }
+.kl-answers dl { margin: 16px 0 0; }
+.kl-answers dl > div { padding: 20px 0; border-top: 1px solid rgba(248, 244, 230, 0.22); }
+.kl-answers dt { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--brand-50); }
+.kl-answers dd { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-on-brand-muted); }
 
 /* ── Footer ────────────────────────────────────────────── */
 .kl-footer { padding: 56px 0 32px; border-top: 1px solid var(--border-default); background: var(--surface-subtle); }
@@ -293,17 +397,16 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-footer__tag { max-width: 320px; margin-top: 12px; font-size: 14px; line-height: 21px; color: var(--text-secondary); }
 .kl-footer h3 {
   font-family: "Figtree", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 15px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  line-height: 21px;
+  color: var(--text-primary);
 }
-.kl-footer ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.kl-footer ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .kl-flink {
   display: inline-flex;
   align-items: center;
+  min-height: 32px;
   padding: 0;
   border: 0;
   background: none;
@@ -352,31 +455,35 @@ a.kl-lang:hover { background: var(--surface-sunken); border-color: var(--border-
 .kl-notice h1, .kl-notice h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: var(--weight-display, 680); line-height: 1.25; }
 .kl-notice p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
 .kl-notice + .kl-notice { padding-top: 0; }
-.kl-notice .kl-hero__ctas { margin-top: 28px; }
+.kl-notice .kl-hero__ctas { justify-content: center; margin-top: 28px; }
 
 /* ── Responsive ────────────────────────────────────────── */
 @media (max-width: 1020px) {
-  .kl-row, .kl-program { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .kl-teams, .kl-limits { grid-template-columns: minmax(0, 1fr); }
-  .kl-teams { gap: 32px; }
+  .kl-hero__top, .kl-checks__list, .kl-teams, .kl-program, .kl-limits__top, .kl-band__grid { grid-template-columns: minmax(0, 1fr); }
+  .kl-hero__top { gap: 20px; }
+  .kl-limits__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  /* The links stay on the page: they move to a row of their own under the brand and the
-     switches, and the header scrolls away with the page instead of keeping two rows on screen. */
-  .kl-header { position: static; height: auto; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .kl-header__row { flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; }
-  .kl-nav { order: 3; flex-wrap: wrap; width: 100%; gap: 8px; padding-bottom: 4px; }
-  .kl-nav a { height: 44px; }
   .kl-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kl-footer__brand { grid-column: 1 / -1; }
 }
+@media (max-width: 760px) {
+  /* One row for the brand and the switches, one for the four links; the header scrolls away
+     with the page instead of keeping two rows on screen. */
+  .kl-header { position: static; height: auto; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .kl-header__row { flex-wrap: wrap; gap: 0 12px; padding-block: 4px 0; }
+  .kl-nav { order: 3; flex-wrap: wrap; width: 100%; margin-inline: -12px; gap: 0; }
+  .kl-nav a { padding: 0 10px; }
+  .kl-nav a { background-position: 10px calc(50% + 11px); }
+  .kl-nav a:hover { background-size: calc(100% - 20px) 1.5px; }
+}
 @media (max-width: 640px) {
   .kl-hero__ctas { flex-direction: column; align-items: stretch; }
-  .kl-hero__ctas .kl-btn, .kl-hero__ctas .kl-textlink { justify-content: center; }
   /* A button is as wide as its column and the label wraps inside it: a longer label
      (the Indonesian one) must not push the arrow circle out of the column, where
      `.kl` clips it. The height is a minimum for the same reason. */
   .kl-hero__ctas .kl-btn {
+    justify-content: center;
     height: auto;
     min-height: 52px;
     padding-block: 8px;
@@ -384,14 +491,30 @@ a.kl-lang:hover { background: var(--surface-sunken); border-color: var(--border-
     text-align: center;
   }
   .kl-hero__ctas .kl-btn--arrow { padding-left: 52px; } /* keep the label optically centred */
+  .kl-notice .kl-hero__ctas { align-items: center; }
+  .kl-team { padding: 20px; }
+  .kl-check p, .kl-team p, .kl-program p, .kl-limits__text p { font-size: 14px; line-height: 1.6; }
+  .kl-check h3, .kl-team h3, .kl-program h3, .kl-limits__text h3, .kl-answers h3 { font-size: 19px; }
+  .kl-checks__list { gap: 32px; margin-top: 24px; }
+  .kl-term__bar { gap: 4px 8px; font-size: 12px; line-height: 18px; }
+  /* On a phone the button is its icon: the word stays for assistive technology, in the name. */
+  .kl-copybtn { padding: 0 11px; }
+  /* The output bleeds to the edges of the screen, so a line has more room; its controls stay inside. */
+  .kl-term { margin-inline: -24px; border-radius: 0; border-inline-width: 0; }
+  .kl-team { overflow: hidden; }
+  .kl-team .kl-term { margin-inline: -20px; }
+  .kl-copybtn__word { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .kl-limits__list { grid-template-columns: minmax(0, 1fr); }
+  .kl-limits__list > div { padding: 20px 0; }
   .kl-footer__top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .kl-footer ul { gap: 0; margin-top: 4px; }
-  /* Tap targets of 44 px on phones without changing the canonical 36/40 visual heights. */
+  /* Tap targets of 44 px on phones without changing the canonical heights. */
   .kl-flink { min-height: 44px; min-width: 44px; }
-  .kl-code { padding: 14px 16px; font-size: 12.5px; }
+  .kl-code, .kl-term--hero .kl-code { padding: 12px 14px 14px; font-size: 12px; }
+  .kl-term__bar { padding-left: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kl-btn, .kl-lang, .kl-iconbtn, .kl-nav a { transition: none; }
+  .kl-btn, .kl-lang, .kl-iconbtn, .kl-nav a, .kl-copybtn { transition: none; }
   .kl-btn:active { transform: none; }
 }

@@ -223,6 +223,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-term--source { border-style: dashed; border-color: var(--code-edge); }
 .kl-term__bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
   min-height: 44px;
@@ -232,7 +233,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   font-size: 13px;
   line-height: 19.5px;
 }
-.kl-term__label { flex: 1 1 0; min-width: 0; }
+.kl-term__label { flex: 1 1 12ch; min-width: 0; }
 .kl-term__exit {
   flex: none;
   padding: 1px 8px;
@@ -246,6 +247,8 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-term__exit--ok { color: var(--success-on-dark); }
 
 .kl-copy { display: inline-flex; flex: none; align-items: center; gap: 8px; }
+/* A failed copy says why on a row of its own, so the label and the message both keep their width on a phone. */
+.kl-copy:has(.kl-copyfail) { flex: 1 0 100%; flex-wrap: wrap; justify-content: flex-end; }
 .kl-copybtn {
   position: relative;
   display: inline-flex;
@@ -269,7 +272,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-copybtn:hover { border-color: var(--code-edge-hover); color: var(--code-ink-bright); }
 .kl-copybtn:active { background: var(--code-divider); }
 .kl-copybtn[data-state="done"] { color: var(--success-on-dark); border-color: var(--success-on-dark); }
-.kl-copyfail { color: var(--warning-on-dark); font-size: 12px; }
+.kl-copyfail { order: -1; flex: 1 1 16ch; min-width: 0; color: var(--warning-on-dark); font-size: 12px; }
 
 .kl-cmd { min-width: 0; }
 .kl-word { white-space: nowrap; }

@@ -105,7 +105,7 @@ export type Copy = {
   limits: { title: string; lede: string; statement: Item; lockfiles: Item; items: readonly Item[] }
   build: { title: string; lede: string; note: string; answers: { title: string; items: readonly Faq[] } }
   /** The frame of every block of output. `{n}` in a cut marker is a number of the run. */
-  terminal: { exit: string; copy: string; copied: string; copyFailed: string; cutFindings: string; cutLine: string; cutLines: string; cutRest: string }
+  terminal: { exit: string; copy: string; copyWhat: string; copied: string; copyFailed: string; cutFindings: string; cutLine: string; cutLines: string; cutRest: string }
   terminals: Record<TerminalId, string>
   errors: { title: string; body: string; retry: string; reload: string }
   notFound: { title: string; body: string; home: string }
@@ -241,6 +241,7 @@ const en: Copy = {
   terminal: {
     exit: "exit code",
     copy: "Copy",
+    copyWhat: "the command",
     copied: "Copied",
     copyFailed: "Could not copy. Select the text and copy it.",
     cutFindings: "... {n} more findings",
@@ -426,6 +427,7 @@ const id: Copy = {
   terminal: {
     exit: "kode keluar",
     copy: "Salin",
+    copyWhat: "perintahnya",
     copied: "Tersalin",
     copyFailed: "Gagal menyalin. Pilih teksnya lalu salin.",
     cutFindings: "... {n} temuan lainnya",

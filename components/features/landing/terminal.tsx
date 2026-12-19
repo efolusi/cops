@@ -85,7 +85,7 @@ export function Terminal({ data, lang, variant }: { data: TerminalData; lang: La
             {c.terminal.exit} {data.exit}
           </span>
         )}
-        <CopyButton text={data.commands.join("\n")} label={label} copy={c.terminal.copy} copied={c.terminal.copied} failed={c.terminal.copyFailed} />
+        <CopyButton text={data.commands.join("\n")} label={`${c.terminal.copyWhat}: ${label}`} copy={c.terminal.copy} copied={c.terminal.copied} failed={c.terminal.copyFailed} />
       </div>
       <pre className="kl-code" tabIndex={0}>
         <code>

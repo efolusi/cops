@@ -104,8 +104,8 @@ describe("the landing page", () => {
     expect(markup.match(/<button type="button" class="kl-copybtn"/g)).toHaveLength(TERMINALS.length)
     for (const terminal of TERMINALS) {
       expect(markup, terminal.id).toContain(`<span class="kl-term__label">${c.terminals[terminal.id]}</span>`)
-      // The name of the button starts with its visible word and goes on with what is copied.
-      expect(markup, terminal.id).toContain(`<span class="kl-sr"> ${c.terminals[terminal.id]}</span>`)
+      // The name of the button starts with its visible word, says that the command is what is copied, and of which block.
+      expect(markup, terminal.id).toContain(`<span class="kl-sr"> ${c.terminal.copyWhat}: ${c.terminals[terminal.id]}</span>`)
       if (terminal.exit !== undefined) expect(markup, terminal.id).toContain(`${c.terminal.exit} ${terminal.exit}</span>`)
     }
     // One status region for each button, on the page from the first render, so that "Copied" is spoken.

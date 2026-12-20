@@ -7,12 +7,14 @@ import { useTheme } from "@/components/shared/theme-provider"
  * "system" option. A first visit starts in the device's theme (the script at the
  * start of <body>, lib/theme.ts); after the person switches, their choice is kept.
  * The icon shows the theme the button switches to.
+ * Without JavaScript nothing sets data-theme and the button cannot switch: it stays out of sight
+ * (landing.css), so it never names a theme the page does not show.
  */
 export function LandingThemeToggle({ labelToLight, labelToDark }: { labelToLight: string; labelToDark: string }) {
   const { theme, toggleTheme } = useTheme()
   const dark = theme === "dark"
   return (
-    <button type="button" onClick={toggleTheme} aria-label={dark ? labelToLight : labelToDark} className="kl-iconbtn">
+    <button type="button" onClick={toggleTheme} aria-label={dark ? labelToLight : labelToDark} className="kl-iconbtn kl-themeswitch">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
         {dark ? (
           <>

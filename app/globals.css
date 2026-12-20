@@ -11,7 +11,9 @@
    its second text a step; the light theme keeps the 1.21 values through the sand scale, which still
    holds them. The dark 1.21 values of those have no token left, so the dark theme takes Meridian's.
    Meridian 2 also made the brand surface a light band and the accent copper: the build band and the
-   primary button keep their 1.21 colours in both themes; a 1.21 value no token holds is written out. */
+   primary button keep their 1.21 colours in both themes; a 1.21 value no token holds is written out.
+   The copies are the --kl-* names set in this file; the --kl-* names landing.css sets are the page's
+   own and stay. */
 :root {
   --logo-mark: var(--brand-800);
   --kl-page: var(--sand-50);
@@ -59,7 +61,7 @@
 }
 
 /* The corner of the ring on a link with no radius of its own, as in 1.21 (Meridian 2 draws 10 px). */
-:where(a):focus-visible {
+:where(a:focus-visible) {
   border-radius: var(--radius-sm-minus);
 }
 

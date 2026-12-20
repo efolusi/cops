@@ -131,6 +131,9 @@ a.kl-btn--cream .kl-btn__arrow { background: var(--brand-900); color: var(--bran
 .kl-iconbtn svg { width: 16px; height: 16px; }
 /* A 44 px hit area around the 36 px control. */
 .kl-iconbtn::after { content: ""; position: absolute; inset: -4px; }
+/* The theme switch works only with JavaScript; until the theme script has set data-theme it keeps
+   its place and stays out of sight. */
+html:not([data-theme]) .kl-themeswitch { visibility: hidden; }
 
 /* ── Header ────────────────────────────────────────────── */
 .kl-header {

@@ -1,6 +1,7 @@
 /* cops public landing, Efolusi flagship conformance.
    Scoped to `.kl`. Canonical values: container 1200/24, header 64, CTAs 52, icon 36,
-   Meridian tokens only (colour, radius, type, motion, and its code surface for the output).
+   Meridian tokens (colour, type, motion, and its code surface for the output) and the --kl-* colours
+   of app/globals.css, which keep the look of Meridian 1.21 until the page is rebuilt.
    Dials: ENERGY 2 (the output carries the colour, the page stays calm: a security tool must not
    shout), RHYTHM 3 (each section has its own shape), MOTION 1 (hover and press states only).
    Teams: the blue team is inside, so its panel is solid and in the ink of the brand; the red team
@@ -9,19 +10,19 @@
 .kl {
   --kl-nav-h: 64px;
   --kl-blue: var(--brand-800);
-  --kl-blue-soft: var(--accent-subtle);
+  --kl-blue-soft: var(--brand-50);
   --kl-red: var(--danger-600);
   --kl-red-ink: var(--danger-700);
   --kl-red-soft: var(--danger-100);
   min-height: 100vh;
-  background: var(--surface-page);
+  background: var(--kl-page);
   color: var(--text-primary);
   font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   overflow-x: clip;
 }
-[data-theme="dark"] .kl { --kl-blue: var(--brand-300); }
+[data-theme="dark"] .kl { --kl-blue: var(--brand-300); --kl-blue-soft: var(--accent-subtle); }
 .kl *,
 .kl *::before,
 .kl *::after { box-sizing: border-box; }
@@ -30,7 +31,7 @@
 :where(.kl) :where(h1, h2, h3) {
   margin: 0;
   font-family: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: var(--tracking-display, -0.02em);
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   text-wrap: balance;
 }
@@ -50,7 +51,7 @@
 }
 .kl-term .kl-code:focus-visible { box-shadow: inset 0 0 0 2px var(--brand-300); }
 .kl-band :where(a, button):focus-visible {
-  box-shadow: 0 0 0 2px var(--surface-brand), 0 0 0 4px var(--brand-300);
+  box-shadow: 0 0 0 2px var(--kl-band), 0 0 0 4px var(--brand-300);
 }
 
 /* ── Buttons (explicit height, border inside) ──────────── */
@@ -71,9 +72,9 @@
   line-height: 24px;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-enter),
+    border-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter),
+    transform var(--dur-fast) var(--ease-enter);
 }
 .kl-btn:active { transform: scale(0.985); }
 .kl-btn--arrow { padding: 0 8px 0 24px; }
@@ -90,17 +91,17 @@
 .kl-btn__arrow svg { width: 16px; height: 16px; display: block; }
 
 a.kl-btn--primary, a.kl-btn--primary:hover, .kl-btn--primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--kl-accent);
+  color: var(--kl-on-accent);
 }
-a.kl-btn--primary:hover, .kl-btn--primary:hover { background: var(--accent-hover); }
+a.kl-btn--primary:hover, .kl-btn--primary:hover { background: var(--kl-accent-hover); }
 
 a.kl-btn--outline, a.kl-btn--outline:hover, .kl-btn--outline {
   background: transparent;
   border-color: var(--border-strong);
   color: var(--text-primary);
 }
-a.kl-btn--outline:hover, .kl-btn--outline:hover { background: var(--surface-sunken); }
+a.kl-btn--outline:hover, .kl-btn--outline:hover { background: var(--kl-sunken); }
 
 /* Cream pill on the brown band: stays cream in both themes. */
 a.kl-btn--cream, a.kl-btn--cream:hover {
@@ -122,11 +123,11 @@ a.kl-btn--cream .kl-btn__arrow { background: var(--brand-900); color: var(--bran
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--kl-text-2);
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter);
 }
-.kl-iconbtn:hover { background: var(--surface-sunken); color: var(--text-primary); }
+.kl-iconbtn:hover { background: var(--kl-sunken); color: var(--text-primary); }
 .kl-iconbtn svg { width: 16px; height: 16px; }
 /* A 44 px hit area around the 36 px control. */
 .kl-iconbtn::after { content: ""; position: absolute; inset: -4px; }
@@ -137,11 +138,11 @@ a.kl-btn--cream .kl-btn__arrow { background: var(--brand-900); color: var(--bran
   top: 0;
   z-index: 30;
   height: var(--kl-nav-h);
-  background: color-mix(in srgb, var(--surface-page) 85%, transparent);
+  background: color-mix(in srgb, var(--kl-page) 85%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   /* Hairline drawn inside the 64px box. */
-  box-shadow: inset 0 -1px 0 var(--border-default);
+  box-shadow: inset 0 -1px 0 var(--kl-edge);
 }
 .kl-header__row { display: flex; align-items: center; gap: 24px; height: 100%; }
 .kl-brand { display: inline-flex; align-items: center; gap: 10px; }
@@ -151,7 +152,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-brand__word {
   font-family: "Bricolage Grotesque", "Figtree", sans-serif;
   font-size: 20px;
-  font-weight: var(--weight-display, 680);
+  font-weight: 680;
   letter-spacing: -0.02em;
   line-height: 30px;
 }
@@ -173,19 +174,19 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   background-repeat: no-repeat;
   background-position: 12px calc(50% + 11px);
   background-size: 0 1.5px;
-  transition: background-size var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-size var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter);
 }
-.kl-nav a, .kl-nav a:hover { color: var(--text-secondary); }
+.kl-nav a, .kl-nav a:hover { color: var(--kl-text-2); }
 .kl-nav a:hover { color: var(--text-primary); background-size: calc(100% - 24px) 1.5px; }
 .kl-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 /* ── Sections ──────────────────────────────────────────── */
 .kl-sec { padding-block: clamp(40px, 5.5vh, 64px); scroll-margin-top: var(--kl-nav-h); }
-.kl-sec--rule { border-top: 1px solid var(--border-default); }
-.kl-sec--sunk { border-top: 1px solid var(--border-default); background: var(--surface-sunken); }
-.kl-sec h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: var(--weight-display, 680); line-height: 1.2; }
+.kl-sec--rule { border-top: 1px solid var(--kl-edge); }
+.kl-sec--sunk { border-top: 1px solid var(--kl-edge); background: var(--kl-sunken); }
+.kl-sec h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 680; line-height: 1.2; }
 .kl-head { max-width: 720px; }
-.kl-lede { max-width: 600px; margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
+.kl-lede { max-width: 600px; margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--kl-text-2); }
 .kl-italic { font-family: "Figtree", sans-serif; font-style: italic; font-weight: 600; color: var(--brand-600); }
 [data-theme="dark"] .kl-italic { color: var(--brand-400); }
 .kl-note { max-width: 640px; margin-top: 20px; font-size: 14px; line-height: 1.65; color: var(--text-muted); }
@@ -201,7 +202,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 }
 .kl-hero h1 { max-width: 13em; font-size: clamp(34px, 4.1vw, 56px); font-weight: 700; line-height: 1.1; }
 .kl-hero h1 .kl-italic { font-size: 0.96em; }
-.kl-hero__sub { max-width: 480px; font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
+.kl-hero__sub { max-width: 480px; font-size: 17px; line-height: 1.6; color: var(--kl-text-2); }
 .kl-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .kl-proof { max-width: 480px; margin-top: 16px; font-size: 13px; line-height: 19.5px; color: var(--text-muted); }
 .kl-proof a, .kl-proof a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
@@ -265,7 +266,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   font-weight: 500;
   line-height: 19.5px;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter), color var(--dur-fast) var(--ease-enter);
 }
 /* A 44 px hit area around the 32 px control. */
 .kl-copybtn::after { content: ""; position: absolute; inset: -6px -4px; }
@@ -317,7 +318,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-ic {
   padding: 1px 4px;
   border-radius: 6px;
-  background: var(--surface-sunken);
+  background: var(--kl-sunken);
   color: var(--text-primary);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.92em;
@@ -330,7 +331,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-checks__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 36px; }
 .kl-check { min-width: 0; padding-top: 20px; border-top: 1px solid var(--border-strong); }
 .kl-check h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
-.kl-check p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+.kl-check p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--kl-text-2); }
 .kl-check .kl-term { margin-top: 16px; }
 
 /* ── Teams: two kinds of panel ─────────────────────────── */
@@ -343,7 +344,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-glyph { flex: none; }
 .kl-team--blue .kl-glyph { color: var(--kl-blue); }
 .kl-team--red .kl-glyph { color: var(--kl-red); }
-.kl-team p, .kl-program p, .kl-limits__text p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+.kl-team p, .kl-program p, .kl-limits__text p { margin-top: 12px; font-size: 15px; line-height: 1.65; color: var(--kl-text-2); }
 .kl-team .kl-who {
   display: inline-block;
   margin-top: 16px;
@@ -365,8 +366,8 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   margin-top: 0;
   font-family: "Bricolage Grotesque", "Figtree", sans-serif;
   font-size: clamp(28px, 3.3vw, 44px);
-  font-weight: var(--weight-display, 680);
-  letter-spacing: var(--tracking-display, -0.02em);
+  font-weight: 680;
+  letter-spacing: -0.02em;
   line-height: 1.14;
   color: var(--text-primary);
   text-wrap: balance;
@@ -377,27 +378,27 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
 .kl-limits__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 40px 0 0; }
 .kl-limits__list > div { padding: 20px 0 0; border-top: 1px solid var(--border-strong); }
 .kl-limits__list dt { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--text-primary); }
-.kl-limits__list dd { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+.kl-limits__list dd { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--kl-text-2); }
 
 /* ── Build: a dark band with the commands and two answers ── */
-.kl-band { background: var(--surface-brand); color: var(--brand-50); }
+.kl-band { background: var(--kl-band); color: var(--brand-50); }
 .kl-band h2 { color: var(--brand-50); }
 .kl-band__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 72px; align-items: start; }
-.kl-band__lede { max-width: 560px; margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--text-on-brand-muted); }
+.kl-band__lede { max-width: 560px; margin-top: 14px; font-size: 16px; line-height: 1.65; color: var(--kl-on-band-muted); }
 .kl-band .kl-term { margin-top: 28px; }
-.kl-band__note { max-width: 560px; margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--text-on-brand-muted); }
+.kl-band__note { max-width: 560px; margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--kl-on-band-muted); }
 .kl-band .kl-ic { background: rgba(248, 244, 230, 0.12); color: var(--brand-50); }
 .kl-band__ctas { margin-top: 28px; }
 .kl-answers h3 { font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--brand-50); }
 .kl-answers dl { margin: 16px 0 0; }
 .kl-answers dl > div { padding: 20px 0; border-top: 1px solid rgba(248, 244, 230, 0.22); }
 .kl-answers dt { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--brand-50); }
-.kl-answers dd { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-on-brand-muted); }
+.kl-answers dd { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: var(--kl-on-band-muted); }
 
 /* ── Footer ────────────────────────────────────────────── */
-.kl-footer { padding: 56px 0 32px; border-top: 1px solid var(--border-default); background: var(--surface-subtle); }
+.kl-footer { padding: 56px 0 32px; border-top: 1px solid var(--kl-edge); background: var(--kl-subtle); }
 .kl-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 24px clamp(40px, 6vw, 88px); }
-.kl-footer__tag { max-width: 320px; margin-top: 12px; font-size: 14px; line-height: 21px; color: var(--text-secondary); }
+.kl-footer__tag { max-width: 320px; margin-top: 12px; font-size: 14px; line-height: 21px; color: var(--kl-text-2); }
 .kl-footer h3 {
   font-family: "Figtree", sans-serif;
   font-size: 14px;
@@ -419,7 +420,7 @@ a.kl-brand, a.kl-brand:hover { color: var(--text-primary); }
   cursor: pointer;
   border-radius: 4px;
 }
-a.kl-flink, .kl-flink { color: var(--text-secondary); }
+a.kl-flink, .kl-flink { color: var(--kl-text-2); }
 a.kl-flink:hover, .kl-flink:hover { color: var(--text-primary); }
 .kl-footer__bottom {
   display: flex;
@@ -428,7 +429,7 @@ a.kl-flink:hover, .kl-flink:hover { color: var(--text-primary); }
   gap: 8px 24px;
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid var(--border-default);
+  border-top: 1px solid var(--kl-edge);
   font-size: 13px;
   line-height: 19.5px;
   color: var(--text-muted);
@@ -442,21 +443,21 @@ a.kl-flink:hover, .kl-flink:hover { color: var(--text-primary); }
   box-sizing: border-box;
   height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--kl-edge);
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
   line-height: 19.5px;
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-enter), border-color var(--dur-fast) var(--ease-enter);
 }
-a.kl-lang, a.kl-lang:hover { color: var(--text-secondary); }
-a.kl-lang:hover { background: var(--surface-sunken); border-color: var(--border-strong); color: var(--text-primary); }
+a.kl-lang, a.kl-lang:hover { color: var(--kl-text-2); }
+a.kl-lang:hover { background: var(--kl-sunken); border-color: var(--border-strong); color: var(--text-primary); }
 .kl-lang::after { content: ""; position: absolute; inset: -4px; }
 
 /* ── Error and 404 ─────────────────────────────────────── */
 .kl-notice { max-width: 560px; margin: 0 auto; padding: 96px 24px; text-align: center; }
-.kl-notice h1, .kl-notice h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: var(--weight-display, 680); line-height: 1.25; }
-.kl-notice p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
+.kl-notice h1, .kl-notice h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 680; line-height: 1.25; }
+.kl-notice p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--kl-text-2); }
 .kl-notice + .kl-notice { padding-top: 0; }
 .kl-notice .kl-hero__ctas { justify-content: center; margin-top: 28px; }
 
@@ -515,6 +516,12 @@ a.kl-lang:hover { background: var(--surface-sunken); border-color: var(--border-
   .kl-flink { min-height: 44px; min-width: 44px; }
   .kl-code, .kl-term--hero .kl-code { padding: 12px 14px 14px; font-size: 12px; }
   .kl-term__bar { padding-left: 14px; }
+}
+
+/* Without JavaScript nothing sets data-theme and Meridian follows the device: the dark rules above, again. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kl { --kl-blue: var(--brand-300); --kl-blue-soft: var(--accent-subtle); }
+  :root:not([data-theme="light"]) .kl-italic { color: var(--brand-400); }
 }
 
 @media (prefers-reduced-motion: reduce) {

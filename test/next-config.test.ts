@@ -10,7 +10,7 @@ afterEach(() => {
 async function loadConfig() {
   vi.resetModules()
   return (await import("../next.config.mjs")).default as unknown as {
-    experimental?: { globalNotFound?: boolean }
+    experimental?: { globalNotFound?: boolean; optimizePackageImports?: string[] }
     env?: Record<string, string>
     headers: () => Promise<{ source: string; headers: { key: string; value: string }[] }[]>
     poweredByHeader?: boolean
@@ -29,6 +29,16 @@ describe("the global 404", () => {
 
   it("is on a Next release that has it: the version is pinned exactly, so a change is a decision", () => {
     expect(JSON.parse(readFileSync("package.json", "utf8")).dependencies.next).toMatch(/^\d+\.\d+\.\d+$/)
+  })
+})
+
+describe("Meridian in the build", () => {
+  it("is in optimizePackageImports, as Meridian asks of a Next.js site", async () => {
+    expect((await loadConfig()).experimental?.optimizePackageImports).toEqual(["@efolusi/meridian"])
+  })
+
+  it("is pinned to an exact version, so a new design system is a decision", () => {
+    expect(JSON.parse(readFileSync("package.json", "utf8")).dependencies["@efolusi/meridian"]).toMatch(/^\d+\.\d+\.\d+$/)
   })
 })
 

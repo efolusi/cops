@@ -4,12 +4,63 @@
 @import "@efolusi/meridian/styles.css";
 
 /* Ink of the mark: brand-800 in light, brand-300 in dark. The theme provider sets
-   data-theme on <html> (components/shared/theme-provider.tsx). */
+   data-theme on <html> (components/shared/theme-provider.tsx).
+
+   The --kl-* colours keep the look the page had on Meridian 1.21 until the page is rebuilt from
+   Meridian's parts. Meridian 2 moved the light page, its hairlines, its sunken and subtle grounds and
+   its second text a step; the light theme keeps the 1.21 values through the sand scale, which still
+   holds them. The dark 1.21 values of those have no token left, so the dark theme takes Meridian's.
+   Meridian 2 also made the brand surface a light band and the accent copper: the build band and the
+   primary button keep their 1.21 colours in both themes; a 1.21 value no token holds is written out. */
 :root {
   --logo-mark: var(--brand-800);
+  --kl-page: var(--sand-50);
+  --kl-text-2: var(--sand-700);
+  --kl-edge: var(--sand-200);
+  --kl-sunken: var(--sand-100);
+  --kl-subtle: var(--sand-25);
+  --kl-band: var(--brand-900);
+  --kl-on-band-muted: rgba(248, 244, 230, 0.75);
+  --kl-accent: var(--brand-950);
+  --kl-accent-hover: #1d0e04;
+  --kl-on-accent: #ffffff;
 }
 [data-theme="dark"] {
   --logo-mark: var(--brand-300);
+  --kl-page: var(--surface-page);
+  --kl-text-2: var(--text-secondary);
+  --kl-edge: var(--border-default);
+  --kl-sunken: var(--surface-sunken);
+  --kl-subtle: var(--surface-subtle);
+  --kl-band: var(--brand-950);
+  --kl-accent: #f3efe7;
+  --kl-accent-hover: #ffffff;
+  --kl-on-accent: var(--sand-950);
+  /* The ring in the colour it had before the copper accent. */
+  --focus-ring-color: var(--brand-400);
+}
+/* Without JavaScript nothing sets data-theme, and Meridian follows the device; the site's own dark
+   values follow it too, or a device in dark gets Meridian's dark page with the site's light colours. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --logo-mark: var(--brand-300);
+    --kl-page: var(--surface-page);
+    --kl-text-2: var(--text-secondary);
+    --kl-edge: var(--border-default);
+    --kl-sunken: var(--surface-sunken);
+    --kl-subtle: var(--surface-subtle);
+    --kl-band: var(--brand-950);
+    --kl-accent: #f3efe7;
+    --kl-accent-hover: #ffffff;
+    --kl-on-accent: var(--sand-950);
+    /* The ring in the colour it had before the copper accent. */
+    --focus-ring-color: var(--brand-400);
+  }
+}
+
+/* The corner of the ring on a link with no radius of its own, as in 1.21 (Meridian 2 draws 10 px). */
+:where(a):focus-visible {
+  border-radius: var(--radius-sm-minus);
 }
 
 html {
@@ -23,7 +74,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--surface-page);
+  background: var(--kl-page);
   color: var(--text-primary);
   font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;

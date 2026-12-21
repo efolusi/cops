@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import EnglishLayout, { metadata as englishMetadata } from "../app/(en)/layout"
 import IndonesianLayout, { metadata as indonesianMetadata } from "../app/(id)/layout"
+import GlobalError from "../app/global-error"
 import GlobalNotFound from "../app/global-not-found"
 import { COPY } from "../lib/landing/copy"
 import { THEME_SCRIPT, THEME_STORAGE_KEY } from "../lib/theme"
@@ -40,6 +41,18 @@ describe("the root layouts", () => {
     expect(markup).toMatch(/^<html lang="en"[ >]/)
     expect(markup).toContain(COPY.en.header.skipLabel)
     expect(markup).toContain('<main id="main"')
+  })
+
+  it("turn off the cross-fade Meridian puts on a page change, on every whole document", () => {
+    // Meridian 2.x fades every same-origin page change through its stylesheet alone; the site never
+    // faded, and data-page-transition="off" on <html> is Meridian's way to keep it so.
+    const documents = [
+      render(EnglishLayout),
+      render(IndonesianLayout),
+      renderToStaticMarkup(createElement(GlobalNotFound)),
+      renderToStaticMarkup(createElement(GlobalError, { error: new Error("x"), reset: () => {} })),
+    ]
+    for (const markup of documents) expect(markup).toMatch(/^<html [^>]*data-page-transition="off"/)
   })
 
   it("set the theme before the first paint, with the script of lib/theme.ts, first in the body", () => {

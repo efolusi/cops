@@ -47,10 +47,11 @@ export function siteMetadata(lang: Lang): Metadata {
   }
 }
 
+/** The browser bar takes the colour of the page: --kl-page of app/globals.css (test/meridian.test.ts). */
 export const siteViewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#191512" },
+    { media: "(prefers-color-scheme: dark)", color: "#1C1814" },
   ],
 }
 

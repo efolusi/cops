@@ -2,9 +2,9 @@
  * First focusable element on every page: one Tab and Enter moves a keyboard
  * user past the header and navigation into the page content.
  *
- * Same contract as Meridian's SkipLink (added in @efolusi/meridian 1.21.9; this
- * site is locked to 1.21.7). Swap it for the Meridian component once the
- * dependency is bumped.
+ * Same contract as Meridian's SkipLink. The page uses none of Meridian's
+ * components yet; the rebuild of the page from Meridian's parts swaps it for
+ * the Meridian component.
  *
  * The target is `<main id="main" tabIndex={-1}>` on every surface. Without
  * tabIndex={-1} Safari and Firefox scroll to the landmark but leave focus in the

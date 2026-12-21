@@ -20,6 +20,9 @@ const nextConfig = {
   // flag once Next ships it as stable.
   experimental: {
     globalNotFound: true,
+    // Meridian asks this of a Next.js site (2.13.0). The site imports Meridian's stylesheet only, so
+    // today it changes nothing in the build; it is there for the first component the page imports.
+    optimizePackageImports: ["@efolusi/meridian"],
   },
   async headers() {
     const securityHeaders = [

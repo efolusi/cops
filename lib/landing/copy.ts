@@ -204,7 +204,7 @@ const en: Copy = {
     items: [
       {
         title: "Coming soon: more checks",
-        body: "Source code analysis for insecure patterns, checks for malicious or typosquatted packages, license checks, and the web and TLS checks of the red team are coming soon. Name one of them with `--only` today and the run fails.",
+        body: "Source code analysis for insecure patterns, checks for malicious or typosquatted packages, license checks, and the web and TLS checks of the red team are coming soon. Name one of them with `--only` and the run fails.",
       },
       {
         title: "Other tools' rule formats",
@@ -212,7 +212,7 @@ const en: Copy = {
       },
       {
         title: "The red team today",
-        body: "It looks at the usual port of each service; a console behind a web server on port 443 is found once the web checks arrive, coming soon. The permission check stops an agent that runs cops as a program. It does not stop one that opens a terminal of its own and types the host name.",
+        body: "It looks at the usual port of each service, so a console behind a web server on port 443 is not looked for today; the web checks are coming soon. The permission check stops an agent that runs cops as a program. It does not stop one that opens a terminal of its own and types the host name.",
       },
       {
         title: "Release: coming soon",
@@ -390,7 +390,7 @@ const id: Copy = {
     items: [
       {
         title: "Segera hadir: pemeriksaan lain",
-        body: "Analisis kode sumber untuk pola yang tidak aman, pemeriksaan paket berbahaya atau paket peniru nama, pemeriksaan lisensi, serta pemeriksaan web dan TLS oleh tim merah segera hadir. Sebutkan salah satunya dengan `--only` hari ini dan prosesnya gagal.",
+        body: "Analisis kode sumber untuk pola yang tidak aman, pemeriksaan paket berbahaya atau paket peniru nama, pemeriksaan lisensi, serta pemeriksaan web dan TLS oleh tim merah segera hadir. Sebutkan salah satunya dengan `--only` dan prosesnya gagal.",
       },
       {
         title: "Format aturan alat lain",
@@ -398,7 +398,7 @@ const id: Copy = {
       },
       {
         title: "Tim merah hari ini",
-        body: "Ia melihat port yang lazim untuk tiap layanan; konsol di balik peladen web pada port 443 ditemukan begitu pemeriksaan web hadir, segera. Pemeriksaan izin menghentikan agen yang menjalankan cops sebagai program. Pemeriksaan itu tidak menghentikan agen yang membuka terminalnya sendiri dan mengetik nama host.",
+        body: "Ia melihat port yang lazim untuk tiap layanan, sehingga konsol di balik peladen web pada port 443 tidak dicari hari ini; pemeriksaan web segera hadir. Pemeriksaan izin menghentikan agen yang menjalankan cops sebagai program. Pemeriksaan itu tidak menghentikan agen yang membuka terminalnya sendiri dan mengetik nama host.",
       },
       {
         title: "Rilis: segera hadir",

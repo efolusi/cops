@@ -30,7 +30,7 @@ import "./landing.css"
  *
  * POSITIONING: cops is an open-source command line that checks a project from the
  * inside (the blue team) and a host from the outside (the red team). There is no
- * release, so the page says how to build it and that it is early. All text is in
+ * release, so the page says how to build it and that release archives are coming soon. All text is in
  * lib/landing/copy.ts and all output in lib/landing/output.ts; the copy rule is
  * stated there. The page has no sign-in, no price and no cloud, because none exists.
  *

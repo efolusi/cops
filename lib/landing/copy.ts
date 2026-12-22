@@ -191,7 +191,7 @@ const en: Copy = {
     },
   },
   limits: {
-    title: "What it does not do yet",
+    title: "Coming soon, and the limits of today",
     lede: `These are the limits at commit ${CHECKED_COMMIT}.`,
     statement: {
       title: "A clean result is not proof that a project is safe.",
@@ -203,20 +203,20 @@ const en: Copy = {
     },
     items: [
       {
-        title: "Not built yet",
-        body: "Source code analysis for insecure patterns, checks for malicious or typosquatted packages, license checks, and the web and TLS checks of the red team. Name one of them with `--only` and the run fails.",
+        title: "Coming soon: more checks",
+        body: "Source code analysis for insecure patterns, checks for malicious or typosquatted packages, license checks, and the web and TLS checks of the red team are coming soon. Name one of them with `--only` and the run fails.",
       },
       {
         title: "Other tools' rule formats",
-        body: "The aim is to read the rule formats that security teams already use. Today only OSV advisory files are read. Gitleaks, Semgrep, Nuclei and Rego rules are planned and not read yet.",
+        body: "Today it reads OSV advisory files, a format security teams already use. Coming soon: Gitleaks, Semgrep, Nuclei and Rego rules.",
       },
       {
-        title: "The red team is shallow",
-        body: "It looks only at the usual port of each service, so a console behind a web server on port 443 is not found. The permission check stops an agent that runs cops as a program. It does not stop one that opens a terminal of its own and types the host name.",
+        title: "The red team today",
+        body: "It looks at the usual port of each service, so a console behind a web server on port 443 is not looked for today; the web checks are coming soon. The permission check stops an agent that runs cops as a program. It does not stop one that opens a terminal of its own and types the host name.",
       },
       {
         title: "Release: coming soon",
-        body: "Release archives and the installer are coming soon. Until then you build cops from source. A command that is not built answers `NOT_BUILT`.",
+        body: "Release archives and the installer are coming soon. Until then you build cops from source. A command that is coming soon answers `NOT_BUILT`.",
       },
     ],
   },
@@ -377,7 +377,7 @@ const id: Copy = {
     },
   },
   limits: {
-    title: "Yang belum bisa dilakukan",
+    title: "Segera hadir, dan batas hari ini",
     lede: `Berikut batasannya pada commit ${CHECKED_COMMIT}.`,
     statement: {
       title: "Hasil bersih bukan bukti bahwa sebuah proyek aman.",
@@ -389,20 +389,20 @@ const id: Copy = {
     },
     items: [
       {
-        title: "Belum dibangun",
-        body: "Analisis kode sumber untuk pola yang tidak aman, pemeriksaan paket berbahaya atau paket peniru nama, pemeriksaan lisensi, serta pemeriksaan web dan TLS oleh tim merah. Sebutkan salah satunya dengan `--only` dan prosesnya gagal.",
+        title: "Segera hadir: pemeriksaan lain",
+        body: "Analisis kode sumber untuk pola yang tidak aman, pemeriksaan paket berbahaya atau paket peniru nama, pemeriksaan lisensi, serta pemeriksaan web dan TLS oleh tim merah segera hadir. Sebutkan salah satunya dengan `--only` dan prosesnya gagal.",
       },
       {
         title: "Format aturan alat lain",
-        body: "Tujuannya membaca format aturan yang sudah dipakai tim keamanan. Saat ini yang dibaca baru berkas peringatan OSV. Aturan Gitleaks, Semgrep, Nuclei, dan Rego direncanakan dan belum dibaca.",
+        body: "Saat ini yang dibaca adalah berkas peringatan OSV, format yang sudah dipakai tim keamanan. Segera hadir: aturan Gitleaks, Semgrep, Nuclei, dan Rego.",
       },
       {
-        title: "Tim merah masih dangkal",
-        body: "Ia hanya melihat port yang lazim untuk tiap layanan, sehingga konsol di balik peladen web pada port 443 tidak ditemukan. Pemeriksaan izin menghentikan agen yang menjalankan cops sebagai program. Pemeriksaan itu tidak menghentikan agen yang membuka terminalnya sendiri dan mengetik nama host.",
+        title: "Tim merah hari ini",
+        body: "Ia melihat port yang lazim untuk tiap layanan, sehingga konsol di balik peladen web pada port 443 tidak dicari hari ini; pemeriksaan web segera hadir. Pemeriksaan izin menghentikan agen yang menjalankan cops sebagai program. Pemeriksaan itu tidak menghentikan agen yang membuka terminalnya sendiri dan mengetik nama host.",
       },
       {
         title: "Rilis: segera hadir",
-        body: "Arsip rilis dan pemasang segera hadir. Sampai saat itu, cops dibangun dari kode sumber. Perintah yang belum dibangun menjawab `NOT_BUILT`.",
+        body: "Arsip rilis dan pemasang segera hadir. Sampai saat itu, cops dibangun dari kode sumber. Perintah yang segera hadir menjawab `NOT_BUILT`.",
       },
     ],
   },

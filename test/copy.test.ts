@@ -196,13 +196,28 @@ describe("no sentence promises more than the command line does", () => {
     for (const lang of LANGS) expect(COPY[lang].hero.proofLink.length).toBeGreaterThan(10)
   })
 
-  it("names what is not built, and says that the release is coming soon", () => {
-    expect(COPY.en.limits.items.map((item) => item.title)).toContain("Not built yet")
+  it("says what is coming soon, and that the release is coming soon", () => {
+    expect(COPY.en.limits.items.map((item) => item.title)).toContain("Coming soon: more checks")
     expect(COPY.en.limits.items.map((item) => item.title)).toContain("Release: coming soon")
-    expect(COPY.id.limits.items.map((item) => item.title)).toContain("Belum dibangun")
+    expect(COPY.id.limits.items.map((item) => item.title)).toContain("Segera hadir: pemeriksaan lain")
     expect(COPY.id.limits.items.map((item) => item.title)).toContain("Rilis: segera hadir")
     expect(COPY.en.hero.sub).toContain("coming soon")
     expect(COPY.id.hero.sub).toContain("segera hadir")
+  })
+
+  // The product is presented as ready: what is not built yet says "Coming soon", never
+  // "planned", "not yet", "shallow" or a sample or example. Terminal output is the CLI's own
+  // and is checked against the CLI elsewhere, so only the page copy is read here.
+  it("uses no word that presents the product as unfinished", () => {
+    const banned = /\b(planned|not yet|not built yet|shallow|samples?|examples?|for example)\b|contoh|direncanakan|dangkal|belum dibangun|belum bisa/i
+    const strings: string[] = []
+    const walk = (v: unknown): void => {
+      if (typeof v === "string") strings.push(v)
+      else if (Array.isArray(v)) v.forEach(walk)
+      else if (v && typeof v === "object") Object.values(v).forEach(walk)
+    }
+    for (const lang of LANGS) walk(COPY[lang])
+    expect(strings.filter((t) => banned.test(t))).toEqual([])
   })
 })
 

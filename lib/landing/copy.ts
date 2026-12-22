@@ -54,7 +54,7 @@ export const SECRET_RULE_COUNT = 7
 export const GO_VERSION = "1.27"
 export const LOCKFILES = ["go.mod", "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock"] as const
 
-/** How a person gets cops today: there is no release, so it is built from source. */
+/** How a person gets cops today: release archives are coming soon, so it is built from source. */
 export const BUILD_COMMANDS = ["git clone https://github.com/sgnd/cops.git", "cd cops && make build", "./bin/cops version"] as const
 
 /** The blocks of output on the page (lib/landing/output.ts). Each has a label in `terminals`. */
@@ -127,7 +127,7 @@ const en: Copy = {
   meta: {
     title: "cops · DevSecOps checks from one command line",
     description:
-      "Open-source command line that finds leaked secrets, vulnerable packages and risky Dockerfile and CI settings in your project. Early: no release yet.",
+      "Open-source command line that finds leaked secrets, vulnerable packages and risky Dockerfile and CI settings in your project. Release archives: coming soon.",
     card: "Find leaked secrets, vulnerable packages and risky CI settings",
   },
   header: {
@@ -143,7 +143,7 @@ const en: Copy = {
     before: "Find ",
     accent: "leaked secrets",
     after: ", vulnerable packages and risky CI settings.",
-    sub: "An open-source command line for people and AI agents. It reads your project on your own machine, with no account and no upload. It is early: there is no release yet.",
+    sub: "An open-source command line for people and AI agents. It reads your project on your own machine, with no account and no upload. Release archives and the installer are coming soon.",
     build: "Build it from source",
     github: "View source on GitHub",
     proof: `Checked against commit ${CHECKED_COMMIT} of the command line.`,
@@ -215,14 +215,14 @@ const en: Copy = {
         body: "It looks only at the usual port of each service, so a console behind a web server on port 443 is not found. The permission check stops an agent that runs cops as a program. It does not stop one that opens a terminal of its own and types the host name.",
       },
       {
-        title: "No release yet",
-        body: "There is no release, no installer and no fixed set of commands. A command that is not built answers `NOT_BUILT`.",
+        title: "Release: coming soon",
+        body: "Release archives and the installer are coming soon. Until then you build cops from source. A command that is not built answers `NOT_BUILT`.",
       },
     ],
   },
   build: {
     title: "Build it from source",
-    lede: `There is no release and no installer yet. You need git and Go ${GO_VERSION}.`,
+    lede: `Release archives and the installer are coming soon. To build it today you need git and Go ${GO_VERSION}.`,
     note: "Then check a folder you own with `./bin/cops blue check`. The key for found secrets and the advisory data are kept in `~/.cops`, or in the folder that `COPS_HOME` names.",
     answers: {
       title: "Two short answers",
@@ -313,7 +313,7 @@ const id: Copy = {
   meta: {
     title: "cops · Pemeriksaan DevSecOps dari satu baris perintah",
     description:
-      "Baris perintah sumber terbuka yang menemukan rahasia bocor, paket rentan, dan pengaturan Dockerfile dan CI yang berisiko. Masih awal: belum ada rilis.",
+      "Baris perintah sumber terbuka yang menemukan rahasia bocor, paket rentan, dan pengaturan Dockerfile dan CI yang berisiko. Arsip rilis: segera hadir.",
     card: "Temukan rahasia bocor, paket rentan, dan pengaturan CI berisiko",
   },
   header: {
@@ -329,7 +329,7 @@ const id: Copy = {
     before: "Temukan ",
     accent: "rahasia yang bocor",
     after: ", paket rentan, dan pengaturan CI yang berisiko.",
-    sub: "Baris perintah sumber terbuka untuk orang dan agen AI. Ia membaca proyek di komputer sendiri, tanpa akun dan tanpa unggahan. Masih tahap awal: belum ada rilis.",
+    sub: "Baris perintah sumber terbuka untuk orang dan agen AI. Ia membaca proyek di komputer sendiri, tanpa akun dan tanpa unggahan. Arsip rilis dan pemasang segera hadir.",
     build: "Bangun dari kode sumber",
     github: "Lihat kode sumber di GitHub",
     proof: `Diperiksa terhadap commit ${CHECKED_COMMIT} dari baris perintahnya.`,
@@ -401,14 +401,14 @@ const id: Copy = {
         body: "Ia hanya melihat port yang lazim untuk tiap layanan, sehingga konsol di balik peladen web pada port 443 tidak ditemukan. Pemeriksaan izin menghentikan agen yang menjalankan cops sebagai program. Pemeriksaan itu tidak menghentikan agen yang membuka terminalnya sendiri dan mengetik nama host.",
       },
       {
-        title: "Belum ada rilis",
-        body: "Belum ada rilis, belum ada pemasang, dan kumpulan perintahnya belum tetap. Perintah yang belum dibangun menjawab `NOT_BUILT`.",
+        title: "Rilis: segera hadir",
+        body: "Arsip rilis dan pemasang segera hadir. Sampai saat itu, cops dibangun dari kode sumber. Perintah yang belum dibangun menjawab `NOT_BUILT`.",
       },
     ],
   },
   build: {
     title: "Bangun dari kode sumber",
-    lede: `Belum ada rilis dan belum ada pemasang. Yang diperlukan: git dan Go ${GO_VERSION}.`,
+    lede: `Arsip rilis dan pemasang segera hadir. Untuk membangunnya hari ini diperlukan git dan Go ${GO_VERSION}.`,
     note: "Setelah itu periksa sebuah map milik sendiri dengan `./bin/cops blue check`. Kunci untuk rahasia yang ditemukan dan data peringatan disimpan di `~/.cops`, atau di map yang disebut `COPS_HOME`.",
     answers: {
       title: "Dua jawaban singkat",

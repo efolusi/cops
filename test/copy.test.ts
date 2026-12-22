@@ -196,13 +196,13 @@ describe("no sentence promises more than the command line does", () => {
     for (const lang of LANGS) expect(COPY[lang].hero.proofLink.length).toBeGreaterThan(10)
   })
 
-  it("names what is not built, and says that there is no release", () => {
+  it("names what is not built, and says that the release is coming soon", () => {
     expect(COPY.en.limits.items.map((item) => item.title)).toContain("Not built yet")
-    expect(COPY.en.limits.items.map((item) => item.title)).toContain("No release yet")
+    expect(COPY.en.limits.items.map((item) => item.title)).toContain("Release: coming soon")
     expect(COPY.id.limits.items.map((item) => item.title)).toContain("Belum dibangun")
-    expect(COPY.id.limits.items.map((item) => item.title)).toContain("Belum ada rilis")
-    expect(COPY.en.hero.sub).toContain("there is no release yet")
-    expect(COPY.id.hero.sub).toContain("belum ada rilis")
+    expect(COPY.id.limits.items.map((item) => item.title)).toContain("Rilis: segera hadir")
+    expect(COPY.en.hero.sub).toContain("coming soon")
+    expect(COPY.id.hero.sub).toContain("segera hadir")
   })
 })
 

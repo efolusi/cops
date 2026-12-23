@@ -1,4 +1,3 @@
-import { PauseButton } from "../pause-button"
 import { R } from "../rich"
 import { Scene } from "../scene"
 import { SitePage } from "../site-page"
@@ -69,7 +68,7 @@ export function IndexPage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          <div className="r stage" data-motion-root="">
+          <div className="r stage">
             <Scene name="hero" lang={lang} className="world" />
             <div className="float f-agent">
               <div className="who">
@@ -99,7 +98,6 @@ export function IndexPage({ lang }: { lang: Lang }) {
                 ))}
               </ul>
             </div>
-            <PauseButton lang={lang} />
           </div>
         </div>
       </section>

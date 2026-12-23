@@ -57,7 +57,6 @@ const EN = {
     copiedStatus: "Copied to the clipboard",
     copyFailed: "Could not copy. Select the command and copy it by hand.",
     notCopied: "Not copied",
-    pause: "Pause motion",
     soon: "Coming soon",
     footer: {
       tagline: "One command line for the security of what you build and run, for you and your AI agent.",
@@ -98,7 +97,6 @@ const ID: typeof EN = {
     copiedStatus: "Tersalin ke papan klip",
     copyFailed: "Tidak bisa menyalin. Pilih perintahnya, lalu salin sendiri.",
     notCopied: "Tidak tersalin",
-    pause: "Jeda gerakan",
     soon: "Segera hadir",
     footer: {
       tagline: "Satu baris perintah untuk keamanan apa yang Anda bangun dan jalankan, untuk Anda dan agen AI Anda.",

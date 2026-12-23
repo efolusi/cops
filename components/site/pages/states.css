@@ -87,11 +87,6 @@
   color: var(--text-primary);
   border-color: var(--border-hover);
 }
-/* a specimen: shown under reduced motion too, where the real one is hidden because nothing moves */
-.pg-board .pause {
-  position: static;
-  display: inline-flex;
-}
 .pg-board .motion td,
 .pg-board .motion th {
   vertical-align: top;

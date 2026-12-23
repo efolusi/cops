@@ -17,7 +17,7 @@ function Glyph({ name, size = 16 }: { name: string; size?: 16 | 20 }) {
 
 /**
  * The header of every page: the skip link first, the name, the five pages, then the actions in one order on
- * every page — the other language, the theme switch, GitHub and Download. On a phone the pages and the actions
+ * every page: the other language, the theme switch, GitHub and Download. On a phone the pages and the actions
  * move into a menu: a real button that says whether it is open, closed again by Escape, which gives the focus
  * back to the button. Plain anchors, so a click to another page or the other language is a full page load.
  */

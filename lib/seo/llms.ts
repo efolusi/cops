@@ -23,7 +23,7 @@ export function buildLlms(): string {
     "",
     `> ${t.meta.card}.`,
     "",
-    "cops is a free, open-source command line that checks what you build and run for leaked keys, vulnerable packages, risky CI jobs, Dockerfile mistakes and services anyone can reach. It gives one list of findings and one pass or fail, on your own machine, with no account and no upload — for you and your AI agent.",
+    "cops is a free, open-source command line that checks what you build and run for leaked keys, vulnerable packages, risky CI jobs, Dockerfile mistakes and services anyone can reach. It gives one list of findings and one pass or fail, on your own machine, with no account and no upload, for you and your AI agent.",
     "",
     "## Facts",
     "- Licence: AGPL-3.0 (a commercial licence is available)",

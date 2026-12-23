@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { pageMetadata, siteMetadata, RELEASE_SHA } from "../lib/site/metadata"
+import { pageMetadata, siteMetadata, RELEASE_SHA, ICON_VERSION } from "../lib/site/metadata"
+import { CONTENT_MODIFIED } from "../lib/seo/content-dates"
 import { INDEX } from "../lib/site/copy/index"
 import { SECURITY } from "../lib/site/copy/security"
 import { COMPARE } from "../lib/site/copy/compare"
@@ -37,16 +38,30 @@ describe("the metadata of every page", () => {
       const titles = PAGES.map((p) => metaOf(p, lang).title)
       expect(new Set(titles).size).toBe(titles.length)
       for (const page of PAGES) {
-        // the approved copy of the home page is the longest, at 201 characters
         expect(metaOf(page, lang).description.length, `${page}/${lang}`).toBeLessThanOrEqual(210)
         expect(metaOf(page, lang).title.length, `${page}/${lang}`).toBeLessThanOrEqual(80)
       }
     }
   })
 
-  it("sets the icons, the Apple icon included, which a file convention alone would lose", () => {
+  it("keeps the home meta description in the 110-160 range a search result shows, in both languages", () => {
+    for (const lang of LANGS) {
+      const len = INDEX[lang].meta.description.length
+      expect(len, `${lang}: ${len}`).toBeGreaterThanOrEqual(110)
+      expect(len, `${lang}: ${len}`).toBeLessThanOrEqual(160)
+    }
+  })
+
+  it("sets the favicon set built from the box logo and the manifest, with a version on every icon address", () => {
     const meta = siteMetadata("id")
-    expect(meta.icons).toEqual({ icon: "/icon.svg", apple: "/apple-icon.png" })
+    expect(meta.manifest).toBe("/manifest.webmanifest")
+    expect(meta.icons).toEqual({
+      icon: [
+        { url: `/favicon.ico?v=${ICON_VERSION}`, sizes: "32x32" },
+        { url: `/icon.svg?v=${ICON_VERSION}`, type: "image/svg+xml" },
+      ],
+      apple: `/apple-touch-icon.png?v=${ICON_VERSION}`,
+    })
     expect(String(meta.metadataBase)).toBe("https://cops.efolusi.com/")
   })
 
@@ -74,6 +89,19 @@ describe("robots.txt and the sitemap", () => {
     expect(sitemap.map((e) => e.url)).not.toContain("https://cops.efolusi.com/states")
     const home = sitemap.find((e) => e.url === "https://cops.efolusi.com/")!
     expect(home.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/", id: "https://cops.efolusi.com/id" })
+    // every entry carries a lastmod from the content's date, not the build day
+    expect(home.lastModified).toBe(CONTENT_MODIFIED.index)
+    for (const e of sitemap) expect(e.lastModified, e.url).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  it("keeps a real, past content date for every page", () => {
+    const n = new Date()
+    const today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`
+    for (const page of PAGES) {
+      const d = CONTENT_MODIFIED[page as Exclude<Page, "states">]
+      expect(d, page).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(d <= today, `${page}: ${d} is in the future`).toBe(true)
+    }
   })
 
   it("close every other host to crawlers, and advertise no page there", async () => {

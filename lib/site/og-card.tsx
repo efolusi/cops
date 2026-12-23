@@ -3,7 +3,7 @@ import { INDEX } from "./copy/index"
 import type { Lang } from "./i18n"
 import { OG_SIZE } from "./og"
 import { BLUE_CHECK, CUT, textOf } from "./output"
-import { MARK_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
+import { BOX_BG, BOX_FG, BOX_MARK_PATH, BOX_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
 
 /**
  * The social card of one language, 1200 x 630: the mark and the name, the headline of the home page, and the
@@ -45,8 +45,9 @@ export function OgCard({ lang }: { lang: Lang }) {
     <div style={{ width: "100%", height: "100%", display: "flex", background: `linear-gradient(135deg, ${PAGE} 40%, ${STAGE})`, padding: 72, gap: 56 }}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 600 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18, color: INK }}>
-          <svg viewBox={MARK_VIEWBOX} width={72} height={72} fill={INK}>
-            <path d={MARK_PATH} fillRule="evenodd" clipRule="evenodd" />
+          <svg viewBox={MARK_VIEWBOX} width={72} height={72}>
+            <path d={BOX_PATH} fill={BOX_BG} />
+            <path d={BOX_MARK_PATH} fill={BOX_FG} fillRule="evenodd" clipRule="evenodd" />
           </svg>
           <div style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2, color: TEXT }}>cops</div>
         </div>

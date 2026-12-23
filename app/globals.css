@@ -54,6 +54,10 @@
   --iso-soon: color-mix(in srgb, var(--surface-card) 45%, transparent);
   --flag-ink: var(--code-ink-bright);
   --stage: color-mix(in srgb, var(--info-100) 80%, var(--surface-page));
+  /* the box mark (the blue container with the cap cut out): the brand's own fixed values, written out so the
+     header mark matches public/icon.svg byte for byte in each theme (brand/logos/cops-box-*.svg). */
+  --cops-box-bg: #1f5fa8;
+  --cops-box-fg: #fcfbf9;
   /* rhythm */
   --sec: 128px;
   --head-gap: 48px;
@@ -77,6 +81,8 @@
   --iso-scan-l: color-mix(in srgb, var(--info-300), var(--info-100));
   --iso-scan-r: var(--info-100);
   --iso-glass: color-mix(in srgb, var(--info-600) 16%, transparent);
+  --cops-box-bg: #6fa8e6;
+  --cops-box-fg: #14202c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -94,6 +100,8 @@
     --iso-scan-l: color-mix(in srgb, var(--info-300), var(--info-100));
     --iso-scan-r: var(--info-100);
     --iso-glass: color-mix(in srgb, var(--info-600) 16%, transparent);
+    --cops-box-bg: #6fa8e6;
+    --cops-box-fg: #14202c;
   }
   :root:not([data-theme="light"]) .ink-mark {
     filter: invert(1) hue-rotate(180deg);
@@ -695,6 +703,14 @@ summary:focus-visible,
   width: 28px;
   height: 28px;
 }
+/* The box mark's two colours, through classes so no inline style is needed (CSP style-src 'self'). They follow
+   the theme with the --cops-box-* tokens above (brand/logos/cops-box-*.svg). */
+.cops-box {
+  fill: var(--cops-box-bg);
+}
+.cops-fg {
+  fill: var(--cops-box-fg);
+}
 .nav-links {
   display: flex;
   gap: 4px;
@@ -742,6 +758,10 @@ summary:focus-visible,
 }
 .icon-btn:active {
   transform: scale(0.96);
+}
+/* The language button is an anchor in the icon-btn shape: a full page load to the other language. */
+.lang-btn {
+  text-decoration: none;
 }
 .icon-btn .i {
   width: 18px;

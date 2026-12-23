@@ -16,13 +16,22 @@ function card(lang: Lang) {
   return { url: OG_PATHS[lang], width, height, alt: INDEX[lang].meta.card }
 }
 
-/** Metadata every page of one root layout starts from (title template, icons, the social card). */
+/**
+ * The release marker every page carries in its head: `<meta name="release" content="<commit>">`, the commit this
+ * build ran on (GITHUB_SHA, inlined by next.config.mjs as RELEASE_SHA), or "dev" outside CI. It is the same commit
+ * /healthz reports, in the shared form komando, zoyya and efolusi.com send, so one check after a deploy
+ * (scripts/check-live-pages.mjs) reads it off every page and off /healthz and sees the whole site is of this build.
+ */
+export const RELEASE_SHA = process.env.RELEASE_SHA || "dev"
+
+/** Metadata every page of one root layout starts from (title template, icons, the social card, the release marker). */
 export function siteMetadata(lang: Lang): Metadata {
   const { description } = INDEX[lang].meta
   return {
     metadataBase: new URL(siteOrigin()),
     title: { default: "cops", template: "%s | cops" },
     description,
+    other: { release: RELEASE_SHA },
     icons: {
       icon: "/icon.svg",
       // Setting `icons` replaces the file-convention tags, so app/apple-icon.png has to be listed here or iOS never sees it.

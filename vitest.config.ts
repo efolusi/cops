@@ -4,8 +4,8 @@ import { defineConfig } from "vitest/config"
 export default defineConfig({
   test: {
     include: ["**/*.test.ts"],
-    // cops-cli is the command line, checked out by CI at the commit the page names; the site
-    // tests read its Go source and must never run anything that is in it.
+    // cops-cli is the release of the command line that CI downloads; test/cli-contract.test.ts runs the
+    // program in it, and no test file is looked for there.
     exclude: ["**/node_modules/**", "**/.next/**", "**/.open-next/**", "cops-cli/**", ".scratch/**"],
     environment: "node",
   },

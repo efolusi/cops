@@ -1,0 +1,132 @@
+/* The 404 and the error page: the inner-page hero alone, in both languages on the 404. */
+.pg-state .page-hero {
+  min-height: 56vh;
+  display: flex;
+  align-items: center;
+}
+.pg-state .state {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.pg-state .state + .state {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-default);
+}
+.pg-state .state .disc {
+  margin-bottom: 24px;
+}
+.pg-state .state .t-h2 {
+  font-size: var(--text-4xl);
+}
+
+/* the board of states and motion (/states): every control shown in each state, side by side */
+.pg-board .board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-board .board .card {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-board .board .card.wide {
+  grid-column: span 12;
+}
+.pg-board .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.pg-board .st {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.pg-board .st .t-label {
+  font-weight: 500;
+}
+.pg-board .btn.is-hover.btn-primary {
+  background: var(--ink-hover);
+}
+.pg-board .btn.is-hover.btn-secondary {
+  border-color: var(--border-hover);
+  background: var(--surface-subtle);
+}
+.pg-board .btn.is-press {
+  transform: scale(0.96);
+}
+.pg-board .btn.is-focus {
+  outline: 2px solid var(--scan-600);
+  outline-offset: 2px;
+}
+.pg-board .demo-card {
+  width: 220px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+.pg-board .demo-card.is-hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+.pg-board .quiet {
+  width: 100%;
+}
+.pg-board .cpy.is-hover {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+/* a specimen: shown under reduced motion too, where the real one is hidden because nothing moves */
+.pg-board .pause {
+  position: static;
+  display: inline-flex;
+}
+.pg-board .motion td,
+.pg-board .motion th {
+  vertical-align: top;
+}
+/* the columns as the approved board measured them at 1440 px, so the rows wrap where they did */
+@media (min-width: 761px) {
+  .pg-board .motion .table {
+    table-layout: fixed;
+  }
+  .pg-board .motion thead th:nth-child(1) {
+    width: 15.84%;
+  }
+  .pg-board .motion thead th:nth-child(2) {
+    width: 44.81%;
+  }
+  .pg-board .motion thead th:nth-child(3) {
+    width: 28.41%;
+  }
+  .pg-board .motion thead th:nth-child(4) {
+    width: 10.95%;
+  }
+}
+.pg-board .faq {
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .pg-board .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-board .board .card,
+  .pg-board .board .card.wide {
+    grid-column: 1;
+  }
+  .pg-board .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}

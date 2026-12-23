@@ -3,9 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { GET as cardEn } from "../app/og/en.png/route"
 import { GET as cardId } from "../app/og/id.png/route"
-import { COPY, LANGS } from "../lib/landing/copy"
-import { landingMetadata, siteMetadata } from "../lib/landing/metadata"
-import { OgCard, ogCardResponse } from "../lib/landing/og-card"
+import { INDEX } from "../lib/site/copy/index"
+import { LANGS } from "../lib/site/i18n"
+import { pageMetadata, siteMetadata } from "../lib/site/metadata"
+import { OgCard, ogCardResponse } from "../lib/site/og-card"
 
 // The address of each card is written out here on purpose: a crawler reads it from
 // the page, so a rename must be a decision and not a side effect.
@@ -14,13 +15,13 @@ const CARD = { en: "/og/en.png", id: "/og/id.png" } as const
 const bytes = async (res: Response) => Buffer.from(await res.arrayBuffer())
 
 describe("the social card of a page", () => {
-  it.each(LANGS)("is set for Open Graph and for Twitter on the landing page (%s)", (lang) => {
-    const meta = landingMetadata(lang)
+  it.each(LANGS)("is set for Open Graph and for Twitter on the home page (%s)", (lang) => {
+    const meta = pageMetadata(lang, "index", INDEX[lang].meta)
     const open = [meta.openGraph?.images].flat()
     const twitter = [meta.twitter?.images].flat()
     expect(open).toHaveLength(1)
     expect(twitter).toHaveLength(1)
-    expect(open[0]).toMatchObject({ url: CARD[lang], width: 1200, height: 630, alt: COPY[lang].meta.card })
+    expect(open[0]).toMatchObject({ url: CARD[lang], width: 1200, height: 630, alt: INDEX[lang].meta.card })
     expect(String((twitter[0] as { url?: string })?.url ?? twitter[0])).toBe(CARD[lang])
   })
 
@@ -32,12 +33,12 @@ describe("the social card of a page", () => {
 
   it.each(LANGS)("says the tagline of its own language, under the name (%s)", (lang) => {
     const markup = renderToStaticMarkup(createElement(OgCard, { lang }))
-    expect(markup).toContain(COPY[lang].meta.card)
+    expect(markup).toContain(INDEX[lang].meta.card)
     expect(markup).toContain(">cops<")
   })
 
   it("is not the same text in both languages", () => {
-    expect(COPY.id.meta.card).not.toBe(COPY.en.meta.card)
+    expect(INDEX.id.meta.card).not.toBe(INDEX.en.meta.card)
   })
 
   it.each([

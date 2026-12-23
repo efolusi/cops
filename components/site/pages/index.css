@@ -1,0 +1,692 @@
+/* The home page. Every split: text on columns 1-5, the picture on 6-12 (one shared line at column 6), tops aligned. */
+.pg-index .split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+.pg-index .split > .l {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pg-index .split > .r {
+  grid-column: 6 / span 7;
+  min-width: 0;
+}
+.pg-index .split > .l .t-lead {
+  margin-top: -8px;
+}
+
+/* hero */
+.pg-index .hero {
+  min-height: calc(100vh - 72px);
+  padding-block: 72px;
+  background: radial-gradient(1200px 560px at 78% 40%, var(--stage), transparent 70%);
+}
+.pg-index .hero .t-display {
+  font-size: var(--text-6xl);
+  line-height: 1.04;
+}
+.pg-index .hero .l {
+  gap: 0;
+}
+.pg-index .hero .l .t-lead {
+  margin-top: 24px;
+}
+.pg-index .hero .actions {
+  margin-top: 32px;
+}
+.pg-index .hero .quiet {
+  margin-top: 24px;
+}
+.pg-index .facts {
+  margin-top: 24px;
+}
+.pg-index .stage {
+  position: relative;
+  height: 664px;
+}
+.pg-index .stage .world {
+  position: absolute;
+  inset: 0;
+}
+.pg-index .stage .world svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 24px 32px rgba(44, 23, 9, 0.1));
+}
+.pg-index .float {
+  position: absolute;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+}
+.pg-index .float .who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 var(--text-md) / 1.4 var(--font-sans);
+}
+.pg-index .float .who img,
+.pg-index .float .who .i {
+  width: 20px;
+  height: 20px;
+}
+.pg-index .float p {
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.pg-index .float code {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-code);
+  color: var(--code-ink-bright);
+  font: var(--text-sm) / 1.5 var(--font-mono);
+}
+.pg-index .f-agent {
+  left: 0;
+  top: 24px;
+  width: 256px;
+}
+.pg-index .f-gate {
+  right: 0;
+  top: 24px;
+  width: 272px;
+}
+.pg-index .f-gate .res {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 var(--text-lg) / 1.3 var(--font-display);
+  color: var(--red-600);
+}
+.pg-index .f-gate .res .i {
+  width: 18px;
+  height: 18px;
+}
+.pg-index .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+/* the findings of the run, each on the file it names: no tick under FAILED */
+.pg-index .f-gate ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-default);
+  font: var(--text-sm) / 1.4 var(--font-mono);
+  color: var(--text-secondary);
+}
+.pg-index .f-gate li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+}
+.pg-index .f-gate li b {
+  font-weight: 600;
+}
+.pg-index .f-gate .sev-critical {
+  color: var(--red-600);
+}
+.pg-index .f-gate .sev-high {
+  color: var(--warn-600);
+}
+.pg-index .f-gate .res .code {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--red-50);
+  font: 600 var(--text-sm) / 1.3 var(--font-mono);
+}
+.pg-index .stage .pause {
+  right: 24px;
+  bottom: 24px;
+}
+
+/* reads */
+.pg-index .reads-art {
+  height: 360px;
+}
+.pg-index .reads-art svg {
+  width: 100%;
+  height: 100%;
+}
+.pg-index .reads {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+  margin-top: 48px;
+}
+.pg-index .reads .group {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+.pg-index .reads .gh {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pg-index .reads .gh .badge {
+  margin-left: auto;
+}
+.pg-index .tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pg-index .reads .sub {
+  font: 600 var(--text-sm) / 1.4 var(--font-sans);
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* the real check, on the dark band */
+.pg-index .notes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-index .note {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: #1e1a14;
+  border: 1px solid var(--border-code);
+}
+.pg-index .note .disc {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(111, 168, 230, 0.14);
+  color: #9cc3ee;
+}
+.pg-index .note .disc .i {
+  width: 20px;
+  height: 20px;
+}
+.pg-index .note .disc.r {
+  background: rgba(244, 119, 101, 0.14);
+  color: #f7a194;
+}
+.pg-index .note h3 {
+  color: var(--code-ink-bright);
+}
+.pg-index .note p {
+  margin-top: 4px;
+}
+
+/* teams */
+.pg-index .teams {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-index .team {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.pg-index .team .pic {
+  position: relative;
+  height: 300px;
+  border-bottom: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+}
+.pg-index .team .pic > [data-motion] {
+  width: 100%;
+  height: 100%;
+}
+.pg-index .team .pic svg {
+  width: 100%;
+  height: 100%;
+}
+.pg-index .team.blue .pic {
+  background: linear-gradient(to bottom, var(--scan-50), var(--surface-subtle));
+}
+.pg-index .team.red .pic {
+  background: linear-gradient(to bottom, var(--red-50), var(--surface-subtle));
+}
+/* the person who says yes to a red check, moved here from the hero */
+.pg-index .team .f-person {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 272px;
+  padding: 12px;
+}
+.pg-index .f-person code .m {
+  color: var(--code-muted);
+}
+.pg-index .team .in {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+.pg-index .team .th {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pg-index .team .cmd {
+  margin-top: auto;
+}
+.pg-index .team dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+}
+.pg-index .team dt {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pg-index .team dd {
+  color: var(--text-secondary);
+}
+
+/* agents */
+.pg-index .agent-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pg-index .works {
+  margin-bottom: 12px;
+}
+.pg-index .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* gate */
+.pg-index .gate-art {
+  height: 440px;
+}
+.pg-index .gate-art svg {
+  width: 100%;
+  height: 100%;
+}
+.pg-index .rule-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border-default);
+}
+.pg-index .rule-list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border-default);
+}
+.pg-index .rule-list li .i {
+  width: 20px;
+  height: 20px;
+  color: var(--red-600);
+}
+.pg-index .rule-list li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pg-index .rule-list code {
+  font: 600 var(--text-md) / 1.4 var(--font-mono);
+  color: var(--text-primary);
+}
+.pg-index .rule-list li > span > span {
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.pg-index .exits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pg-index .exits span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  font: 500 var(--text-md) / 1 var(--font-sans);
+  color: var(--text-secondary);
+}
+.pg-index .exits b {
+  font: 700 var(--text-md) / 1 var(--font-mono);
+  color: var(--text-primary);
+}
+
+/* the whole product */
+.pg-index .suite-art {
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--scan-50), var(--surface-subtle));
+  border: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.pg-index .suite-art > [data-motion] {
+  width: 100%;
+  height: 100%;
+}
+.pg-index .suite-art svg {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+}
+.pg-index .split.stretch {
+  align-items: stretch;
+}
+.pg-index .part {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pg-index .part .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.pg-index .cli-card .ticks {
+  margin-top: 8px;
+}
+.pg-index .parts {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+  margin-top: 24px;
+}
+.pg-index .parts .part {
+  grid-column: span 3;
+}
+/* roadmap */
+.pg-index .next {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+  margin-top: 48px;
+}
+.pg-index .lane {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ink);
+  padding-top: 24px;
+}
+.pg-index .lane h3 {
+  margin-bottom: 8px;
+}
+.pg-index .lane ul {
+  list-style: none;
+  display: grid;
+}
+.pg-index .lane li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border-default);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.pg-index .lane li .i {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+.pg-index .lane li b {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.pg-index .lane li .badge {
+  display: flex;
+  margin-top: 8px;
+  width: max-content;
+}
+
+/* the dealt moment: the statement of what cops will not do */
+.pg-index .statement {
+  padding-block: 160px;
+}
+.pg-index .statement .t-label {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pg-index .statement .t-label .i {
+  width: 16px;
+  height: 16px;
+  color: var(--red-600);
+}
+.pg-index .mo-wh__text {
+  font: 700 var(--text-5xl) / 1.2 var(--font-display);
+  letter-spacing: -0.025em;
+  max-width: 960px;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+.pg-index .mo-wh__text strong {
+  font-weight: inherit;
+  color: var(--scan-fg);
+}
+.pg-index .mo-live .mo-w {
+  color: color-mix(in oklab, var(--ink) 50%, var(--surface-page));
+  transition: color 160ms ease;
+}
+.pg-index .mo-live .mo-w.is-on {
+  color: var(--ink);
+}
+.pg-index .mo-live strong .mo-w.is-on {
+  color: var(--scan-fg);
+}
+
+/* faq */
+.pg-index .faq-head .disc {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+.pg-index .faq-head .disc .i {
+  width: 26px;
+  height: 26px;
+}
+
+/* closing call */
+.pg-index .close-art {
+  height: 280px;
+}
+.pg-index .close-art svg {
+  width: 100%;
+  height: 100%;
+}
+.pg-index .start-cmds {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pg-index .plats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1023px) {
+  .pg-index .parts .part {
+    grid-column: span 6;
+  }
+}
+/* below 900 px the text column of a split gets too narrow: text first, the picture under it */
+@media (max-width: 900px) {
+  .pg-index .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-index .split > .l,
+  .pg-index .split > .r {
+    grid-column: 1;
+  }
+  .pg-index .split > .r {
+    margin-top: 32px;
+  }
+  .pg-index .hero {
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .pg-index .split,
+  .pg-index .reads,
+  .pg-index .teams,
+  .pg-index .parts,
+  .pg-index .next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-index .split > .l,
+  .pg-index .split > .r {
+    grid-column: 1;
+  }
+  .pg-index .split > .r {
+    margin-top: 32px;
+  }
+  .pg-index .hero {
+    min-height: 0;
+    padding-block: 40px 56px;
+    background: radial-gradient(600px 400px at 50% 70%, var(--stage), transparent 70%);
+  }
+  .pg-index .hero .t-display {
+    font-size: var(--text-5xl);
+    line-height: 1.08;
+  }
+  .pg-index .stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pg-index .stage .world {
+    position: relative;
+    inset: auto;
+    height: 310px;
+  }
+  .pg-index .float {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+  }
+  .pg-index .stage .pause {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-start;
+  }
+  .pg-index .reads-art {
+    height: 240px;
+  }
+  .pg-index .reads {
+    margin-top: 32px;
+  }
+  .pg-index .reads .group {
+    grid-column: 1;
+    padding: 24px;
+  }
+  .pg-index .team {
+    grid-column: 1;
+  }
+  .pg-index .team .pic {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  /* the design's picture box is 240 px with its 16 px padding and 1 px edge: the drawing is 207 px */
+  .pg-index .team .pic > [data-motion] {
+    height: 207px;
+  }
+  .pg-index .team .pic .art-words {
+    margin-top: 0;
+  }
+  .pg-index .team .f-person {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+  }
+  .pg-index .team .in {
+    padding: 24px;
+  }
+  .pg-index .gate-art {
+    height: 280px;
+  }
+  .pg-index .suite-art {
+    min-height: 0;
+    height: 300px;
+  }
+  .pg-index .parts {
+    gap: 16px;
+  }
+  .pg-index .parts .part {
+    grid-column: 1;
+  }
+  .pg-index .lane {
+    grid-column: 1;
+  }
+  .pg-index .statement {
+    padding-block: 96px;
+  }
+  .pg-index .mo-wh__text {
+    font-size: var(--text-4xl);
+  }
+  .pg-index .close-art {
+    height: 220px;
+  }
+}

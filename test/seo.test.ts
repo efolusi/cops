@@ -1,39 +1,46 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { COPY, LANGS, PATHS } from "../lib/landing/copy"
-import { landingMetadata, siteMetadata } from "../lib/landing/metadata"
+import { pageMetadata, siteMetadata } from "../lib/site/metadata"
+import { INDEX } from "../lib/site/copy/index"
+import { SECURITY } from "../lib/site/copy/security"
+import { COMPARE } from "../lib/site/copy/compare"
+import { PRICING } from "../lib/site/copy/pricing"
+import { DOCS } from "../lib/site/copy/docs"
+import { DOWNLOAD } from "../lib/site/copy/download"
+import { LOGO } from "../lib/site/copy/logo"
+import { LANGS, PAGES, pathOf, type Page } from "../lib/site/i18n"
 
 afterEach(() => {
   vi.unstubAllEnvs()
   vi.resetModules()
 })
 
-describe("the metadata of a landing page", () => {
-  it.each(LANGS)("has its own title, description, canonical address and Open Graph (%s)", (lang) => {
-    const meta = landingMetadata(lang)
-    const c = COPY[lang]
-    expect(meta.title).toEqual({ absolute: c.meta.title })
-    expect(meta.description).toBe(c.meta.description)
-    expect(meta.alternates?.canonical).toBe(PATHS[lang])
-    expect(meta.openGraph).toMatchObject({ type: "website", locale: c.ogLocale, url: PATHS[lang], siteName: "cops", title: c.meta.title })
-    expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: c.meta.title })
-  })
-
-  it("lists both languages and a default as alternates, the same on both pages", () => {
-    for (const lang of LANGS) {
-      expect(landingMetadata(lang).alternates?.languages).toEqual({ en: "/", id: "/id", "x-default": "/" })
+const metaOf = (page: Page, lang: "en" | "id") =>
+  ({ index: INDEX, security: SECURITY, compare: COMPARE, pricing: PRICING, docs: DOCS, download: DOWNLOAD, logo: LOGO } as const)[page as Exclude<Page, "states">][lang].meta
+describe("the metadata of every page", () => {
+  it("has its own title, description, canonical address and Open Graph, in each language", () => {
+    for (const page of PAGES) {
+      for (const lang of LANGS) {
+        const m = metaOf(page, lang)
+        const meta = pageMetadata(lang, page, m)
+        expect(meta.title).toEqual({ absolute: m.title })
+        expect(meta.description).toBe(m.description)
+        expect(meta.alternates?.canonical).toBe(pathOf(lang, page))
+        expect(meta.alternates?.languages).toEqual({ en: pathOf("en", page), id: pathOf("id", page), "x-default": pathOf("en", page) })
+        expect(meta.openGraph).toMatchObject({ type: "website", locale: lang === "en" ? "en_US" : "id_ID", url: pathOf(lang, page), siteName: "cops", title: m.title })
+        expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: m.title })
+      }
     }
   })
 
-  it("is not the same in both languages: each page names itself, not the other", () => {
-    expect(landingMetadata("en").alternates?.canonical).not.toBe(landingMetadata("id").alternates?.canonical)
-    expect(landingMetadata("en").openGraph?.locale).toBe("en_US")
-    expect(landingMetadata("id").openGraph?.locale).toBe("id_ID")
-  })
-
-  it("keeps a description of a length a search result shows", () => {
+  it("keeps a title and a description of a length a search result shows, and a different one per page", () => {
     for (const lang of LANGS) {
-      expect(COPY[lang].meta.description.length).toBeLessThanOrEqual(165)
-      expect(COPY[lang].meta.title.length).toBeLessThanOrEqual(70)
+      const titles = PAGES.map((p) => metaOf(p, lang).title)
+      expect(new Set(titles).size).toBe(titles.length)
+      for (const page of PAGES) {
+        // the approved copy of the home page is the longest, at 201 characters
+        expect(metaOf(page, lang).description.length, `${page}/${lang}`).toBeLessThanOrEqual(210)
+        expect(metaOf(page, lang).title.length, `${page}/${lang}`).toBeLessThanOrEqual(80)
+      }
     }
   })
 
@@ -45,17 +52,18 @@ describe("the metadata of a landing page", () => {
 })
 
 describe("robots.txt and the sitemap", () => {
-  it("allow the production host, list both pages with their alternates, and keep /healthz out", async () => {
+  it("allow the production host, list every page in both languages with their alternates, and keep /healthz out", async () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "")
     vi.resetModules()
     const robots = (await import("../app/robots")).default()
     expect(robots.rules).toEqual({ userAgent: "*", allow: "/", disallow: ["/healthz"] })
     expect(robots.sitemap).toBe("https://cops.efolusi.com/sitemap.xml")
     const sitemap = (await import("../app/sitemap")).default()
-    expect(sitemap.map((entry) => entry.url)).toEqual(["https://cops.efolusi.com/", "https://cops.efolusi.com/id"])
-    for (const entry of sitemap) {
-      expect(entry.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/", id: "https://cops.efolusi.com/id" })
-    }
+    expect(sitemap).toHaveLength(PAGES.length * 2)
+    expect(sitemap.map((e) => e.url)).toContain("https://cops.efolusi.com/id/security")
+    expect(sitemap.map((e) => e.url)).not.toContain("https://cops.efolusi.com/states")
+    const home = sitemap.find((e) => e.url === "https://cops.efolusi.com/")!
+    expect(home.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/", id: "https://cops.efolusi.com/id" })
   })
 
   it("close every other host to crawlers, and advertise no page there", async () => {

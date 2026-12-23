@@ -1,24 +1,26 @@
 # cops site
 
-The website of cops: the landing page of the open-source command line (https://github.com/sgnd/cops).
-It is a Next.js site built with OpenNext and served by the Cloudflare Worker `cops` (`wrangler.jsonc`) on `cops.efolusi.com`.
+The website of cops, the open-source command line (https://github.com/sgnd/cops). It is a Next.js site built with
+OpenNext and served by the Cloudflare Worker `cops` (`wrangler.jsonc`) on `cops.efolusi.com`.
 
-The landing page is English at `/` and Indonesian at `/id`. All its text is in `lib/landing/copy.ts`, and the output of the command line that it shows is in
-`lib/landing/output.ts`. There is no
-release of the command line yet, so the page names the commit it was checked against (`CHECKED_COMMIT`) and says how to
-build the command line from source. Every command, flag, number and line of output on the page is read from the Go source of that
-commit by `test/cli-source.test.ts`; a run shown on the page was made on a made-up folder, and a block that was not run says so.
+Every page is in English and Indonesian: `/`, `/security`, `/compare`, `/pricing`, `/docs`, `/download`, `/logo`, and
+the same under `/id`. `/states` (and `/id/states`) is the board of every control's states and every movement, for the
+people who build the site; it is not indexed. Each language has its own root layout, `app/(en)` and `app/(id)`, so
+`<html lang>` is right on both and every page is prerendered at build time. The one route that is not is `/healthz`.
 
-Each language has its own root layout, `app/(en)` and `app/(id)`, so `<html lang>` is right on both and every page is
-prerendered at build time. The one route that is not is `/healthz` (see below).
+- `lib/site/version.ts`: the release of the command line the pages describe and install, `COPS_VERSION`. The one
+  place it is written.
+- `lib/site/i18n.ts`: the languages, the pages and their addresses, the words every page shares.
+- `lib/site/copy/<page>.ts`: the text of each page, in both languages.
+- `lib/site/output.ts`: what the command line prints, as the pages show it, word for word.
+- `lib/site/art.ts`: the isometric pictures, drawn at build time from Meridian's tokens, with one sentence each for a
+  screen reader.
+- `components/site/`: the header, the footer, the parts, and one component and one stylesheet per page group in `pages/`.
+- `lib/addresses.ts`: every address the site shows. No other file spells a host out.
+- `app/`: the routes, the social cards (`app/og/<lang>.png`), `robots.txt`, the sitemap and `/healthz`.
 
-- `app/`: the pages, the social cards (`app/og/<lang>.png`), `robots.txt`, the sitemap and `/healthz`.
-- `components/features/landing/`: the landing page, its stylesheet, the 404 and the error body.
-- `lib/addresses.ts`: every address the site shows. No other file spells a host out; `test/addresses.test.ts` keeps each link on a host that answers.
-- `lib/landing/copy.ts`: the text and the pinned numbers.
-- `lib/landing/output.ts`: what the command line prints, as shown on the page, with every cut marked.
-
-Pages that do not exist yet: the docs of the command line, and anything with an account, a price or a cloud.
+The look is Meridian 2.17.0 (`@efolusi/meridian`, pinned exactly): its tokens, its icons and its fonts. Where the
+approved design differs from a Meridian default, the design wins, and the reason is a comment beside the rule.
 
 ## Develop
 
@@ -33,22 +35,33 @@ pnpm typecheck
 pnpm preview    # builds with OpenNext and serves it with wrangler, the way Cloudflare runs it
 ```
 
-`pnpm test` skips the tests that read the Go source of the command line unless `COPS_CLI_DIR` names a checkout of
-`sgnd/cops` at the commit that `CHECKED_COMMIT` starts. CI does that. To run them by hand:
+`test/cli-contract.test.ts` runs the release of the command line the pages describe, and fails on a command, a flag
+or a printed line a page shows that the release does not have. It reads the command table from the program itself
+(`cops schema` and `--help` as JSON). CI downloads the release named by `COPS_VERSION`, checks it against the
+release's `checksums.txt`, and sets `COPS_BIN`. By hand, point `COPS_BIN` at a cops you built; without it the test is
+skipped:
 
 ```bash
-git clone https://github.com/sgnd/cops.git cops-cli && git -C cops-cli checkout <commit of ci.yml>
-COPS_CLI_DIR=$PWD/cops-cli pnpm test
+COPS_BIN=$HOME/.local/bin/cops pnpm test
 ```
 
-The folder `cops-cli/` is ignored by git, the tests, the linter and the type check. So is `.scratch/`, for screenshots
-and runs of the command line on made-up folders.
+When cops is released again: move `COPS_VERSION`, run the test, and change what it says is no longer true.
 
-The page loads styles from its own files only and runs no inline handler (`style-src 'self'` and `script-src-attr
-'none'` in `next.config.mjs`): write no `style` attribute and no `<style>` element; `test/next-config.test.ts` reads the sources for both.
+`test/browser/` reads what headless Chrome computed on the built pages, every page in both languages and both themes:
+no shadow on the primary button, every icon at 3:1 or more against its tile, the design's focus ring at every Tab
+stop, no control drawn by the browser, and the look of a control only on a control. It needs the production build
+running; CI starts it after the build. Chrome is found at its usual place, or at `CHROME_PATH`:
 
-When the command line moves on, read the page against the new source, change the text that is no longer true, then move
-`CHECKED_COMMIT` in `lib/landing/copy.ts` and `ref:` in `.github/workflows/ci.yml` together.
+```bash
+pnpm run build && pnpm exec next start -p 3000 &
+SITE_URL=http://127.0.0.1:3000 pnpm test:browser
+```
+
+The folder `cops-cli/` (the download) is ignored by git, the tests, the linter and the type check. So is `.scratch/`.
+
+The pages load styles from their own files only and run no inline handler (`style-src 'self'` and `script-src-attr
+'none'` in `next.config.mjs`): write no `style` attribute and no `<style>` element; `test/next-config.test.ts` reads
+the sources for both.
 
 ## `/healthz`
 

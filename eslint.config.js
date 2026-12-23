@@ -5,7 +5,7 @@ import importPlugin from "eslint-plugin-import"
 
 export default [
   {
-    // cops-cli is the command line, checked out by CI; it is not part of this site.
+    // cops-cli is the release of the command line that CI downloads; it is not part of this site.
     ignores: ["node_modules/*", ".next/*", "out/*", ".open-next/*", ".wrangler/*", "cops-cli/**", ".scratch/**"],
   },
   {

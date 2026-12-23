@@ -2,7 +2,7 @@
  * The cops mark: a shield with a command prompt (`>_`) cut out of it. One colour,
  * 64 x 64, drawn in the family of the other product marks of efolusi/efolusi
  * (public/<product>.svg). The same path is in app/icon.svg and in the social
- * card (lib/landing/og-card.tsx); test/brand-mark.test.ts keeps the three equal.
+ * card (lib/site/og-card.tsx); test/brand-mark.test.ts keeps the three equal.
  *
  * The mark has no file in efolusi/efolusi yet. Until it is added there, this is
  * the only copy of it.

@@ -244,7 +244,7 @@ describe("a label in a picture, at its edges", () => {
             if (!inside(p, poly)) { worst = -1; why = 'runs off its face'; break; }
             for (let i = 0; i < poly.length; i++) { const q = near(p, poly[i], poly[(i + 1) % poly.length]); const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < worst) { worst = d; why = 'near the edge of its face'; } }
           }
-        }
+        } else { out.push(t.textContent.trim() + ': no face under it'); continue; }
         for (const { p: line, s } of lines) for (let i = 1; i < s.length; i++) for (const p of probe) {
           const q = near(p, s[i - 1], s[i]); const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
           if (d >= M || d >= worst) continue;
@@ -266,6 +266,32 @@ describe("a label in a picture, at its edges", () => {
       expect(r.out, `${at}: a label too close to an edge`).toEqual([])
     })
     expect(labels).toBeGreaterThan(100)
+  })
+})
+
+describe("the page at phone width", () => {
+  // Seen on other sites: one wide element (a table, a code block, a picture, a long unbroken word) pushes the page
+  // past the screen, so the reader has to scroll sideways. At 390 px nothing is wider than the viewport, on any
+  // page, in either language and theme. The widest offending element is named so the fix is quick.
+  it("never scrolls sideways at 390 px", async () => {
+    await onEach([390], async (tab, at) => {
+      const r = await tab.ev<{ over: number; worst: string }>(`(() => {
+        const doc = document.documentElement;
+        const over = Math.round(doc.scrollWidth - doc.clientWidth);
+        let worst = '';
+        if (over > 1) {
+          const w = doc.clientWidth;
+          let most = 1;
+          for (const el of document.body.querySelectorAll('*')) {
+            const b = el.getBoundingClientRect();
+            const past = Math.round(b.right - w);
+            if (past > most) { most = past; worst = el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '') + ' +' + past + 'px'; }
+          }
+        }
+        return { over, worst };
+      })()`)
+      expect(r.over, `${at}: ${r.over}px wider than the screen (${r.worst})`).toBeLessThanOrEqual(1)
+    })
   })
 })
 

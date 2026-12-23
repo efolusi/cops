@@ -19,7 +19,7 @@ people who build the site; it is not indexed. Each language has its own root lay
 - `lib/addresses.ts`: every address the site shows. No other file spells a host out.
 - `app/`: the routes, the social cards (`app/og/<lang>.png`), `robots.txt`, the sitemap and `/healthz`.
 
-The look is Meridian 2.17.0 (`@efolusi/meridian`, pinned exactly): its tokens, its icons and its fonts. Where the
+The look is Meridian 2.18.0 (`@efolusi/meridian`, pinned exactly): its tokens, its icons and its fonts. Where the
 approved design differs from a Meridian default, the design wins, and the reason is a comment beside the rule.
 
 ## Develop

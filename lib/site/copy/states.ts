@@ -15,7 +15,7 @@ const en = {
   board: {
     meta: { title: "cops states and motion", description: "Every state of the cops site's controls, and the values of its motion." },
     title: "States and motion",
-    lead: "Each control of the cops site in every state it can be in, and the exact values of every movement. Meridian 2.17.0 tokens; two button sizes.",
+    lead: "Each control of the cops site in every state it can be in, and the exact values of every movement. Meridian 2.18.0 tokens; two button sizes.",
     controls: "Control states",
     buttons: "Buttons: L 48 px and M 40 px (44 px on a phone)",
     rest: "Rest",
@@ -72,7 +72,7 @@ const id: StatesCopy = {
   board: {
     meta: { title: "Keadaan dan gerakan cops", description: "Setiap keadaan kontrol di situs cops, dan nilai gerakannya." },
     title: "Keadaan dan gerakan",
-    lead: "Setiap kontrol situs cops dalam setiap keadaannya, dan nilai pasti setiap gerakan. Token Meridian 2.17.0; dua ukuran tombol.",
+    lead: "Setiap kontrol situs cops dalam setiap keadaannya, dan nilai pasti setiap gerakan. Token Meridian 2.18.0; dua ukuran tombol.",
     controls: "Keadaan kontrol",
     buttons: "Tombol: L 48 px dan M 40 px (44 px di ponsel)",
     rest: "Diam",

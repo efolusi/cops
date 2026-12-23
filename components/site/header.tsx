@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Icon } from "@efolusi/meridian/icons/Icon"
+import { Icon, type IconName } from "@efolusi/meridian/icons/Icon"
 import { COPY_STATUS_ID } from "./copy-button"
 import { useTheme } from "@/components/shared/theme-provider"
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
@@ -11,7 +11,8 @@ import { COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
 const NAV: Page[] = ["index", "pricing", "compare", "security", "docs"]
 
 function Glyph({ name, size = 16 }: { name: string; size?: 16 | 20 }) {
-  return <Icon name={name} size={size} strokeWidth={2} className="i" />
+  // The header passes Meridian glyph names; the cast is to Meridian's IconName (every page's render is tested).
+  return <Icon name={name as IconName} size={size} strokeWidth={2} className="i" />
 }
 
 /**

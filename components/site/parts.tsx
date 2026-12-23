@@ -1,12 +1,12 @@
 import type { ReactNode } from "react"
-import { Icon } from "@efolusi/meridian/icons/Icon"
+import { Icon, type IconName } from "@efolusi/meridian/icons/Icon"
 import { CopyButton } from "./copy-button"
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
 import { COMMON, type Lang } from "@/lib/site/i18n"
 
 /**
  * The small parts every page is built from: an icon, the mark, a brand logo, a command line to copy, a badge.
- * Icons are Meridian's (2.17.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
+ * Icons are Meridian's (2.18.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
  * own sheet through the class `i`; the size given to Meridian is always on its scale, so it never sets a
  * size through the CSSOM.
  */
@@ -18,11 +18,12 @@ export function I({ name, size = 16 }: { name: string; size?: 8 | 12 | 16 | 20 |
         <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" focusable="false" dangerouslySetInnerHTML={{ __html: extra }} />
       </span>
     )
-  return <Icon name={name} size={size} strokeWidth={2} className="i" />
+  // Past EXTRA, the name is a Meridian glyph name; the cast is to Meridian's IconName (every page's render is tested).
+  return <Icon name={name as IconName} size={size} strokeWidth={2} className="i" />
 }
 
 /**
- * Glyphs the design uses that Meridian 2.17.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
+ * Glyphs the design uses that Meridian 2.18.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
  * shapes, as Meridian's own). A Meridian gap: they move into Meridian, and out of here, in its next release.
  */
 const EXTRA: Record<string, string> = {

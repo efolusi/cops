@@ -13,7 +13,7 @@ const en = {
   guides: {
     title: "Guides in the cops repository",
     open: "Open the guide",
-    openRoadmap: "Open the roadmap",
+    openRoadmap: "Open what's coming soon",
     items: [
       ["first-steps", "First steps", "Why the first check fails the gate, and the one command that fixes it."],
       ["what-works-today", "What each check reads", "Secrets, the git history, the package files of eight package managers, Dockerfiles and CI files."],
@@ -21,7 +21,7 @@ const en = {
       ["what-cops-reads-beside-the-manifest-and-when-it-says-unresolved", "When a package is unresolved", "The settings files cops reads beside a lockfile, and when it refuses to guess."],
       ["what-v100-keeps-stable", "What v1.0.0 keeps stable", "The commands, fields, names and exit codes that change only by adding until 2.0.0."],
     ],
-    roadmap: ["Roadmap", "The checks that come next, in the order they come, and what cops will not do."],
+    roadmap: ["Coming soon", "The checks that come next, in the order they come, and what cops will not do."],
   },
   ref: {
     title: "The commands and their tiers",
@@ -68,7 +68,7 @@ const id: DocsCopy = {
   guides: {
     title: "Panduan di repositori cops",
     open: "Buka panduan",
-    openRoadmap: "Buka peta jalan",
+    openRoadmap: "Buka yang segera hadir",
     items: [
       ["first-steps", "Langkah pertama", "Mengapa pemeriksaan pertama membuat gerbang gagal, dan satu perintah yang memperbaikinya."],
       ["what-works-today", "Yang dibaca setiap pemeriksaan", "Rahasia, riwayat git, berkas paket delapan pengelola paket, Dockerfile, dan berkas CI."],
@@ -76,7 +76,7 @@ const id: DocsCopy = {
       ["what-cops-reads-beside-the-manifest-and-when-it-says-unresolved", "Saat paket tidak bisa dipastikan", "Berkas pengaturan yang dibaca cops di samping lockfile, dan kapan cops menolak menebak."],
       ["what-v100-keeps-stable", "Yang dijaga tetap oleh v1.0.0", "Perintah, field, nama, dan kode keluar yang hanya bertambah sampai 2.0.0."],
     ],
-    roadmap: ["Peta jalan", "Pemeriksaan yang datang berikutnya, sesuai urutannya, dan yang tidak akan dilakukan cops."],
+    roadmap: ["Segera hadir", "Pemeriksaan yang datang berikutnya, sesuai urutannya, dan yang tidak akan dilakukan cops."],
   },
   ref: {
     title: "Perintah dan tingkatnya",

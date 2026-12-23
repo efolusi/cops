@@ -55,7 +55,11 @@ export function MotionReplay() {
       figure.addEventListener("focusin", onPoint)
     }
 
+    // Mark the controller ready so a test knows the listeners are attached before it dispatches an event.
+    document.documentElement.dataset.motionReplay = "ready"
+
     return () => {
+      delete document.documentElement.dataset.motionReplay
       io.disconnect()
       for (const figure of figures) {
         figure.removeEventListener("pointerenter", onPoint)

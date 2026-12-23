@@ -370,6 +370,15 @@ describe("the picture motion", () => {
     await onMotion(async (tab, at) => {
       const has = await tab.ev<boolean>(`!!document.querySelector('[data-motion] .scan-beam, [data-motion] .probe, [data-motion] .flag')`)
       if (!has) return
+      // Wait until the replay controller has hydrated and attached its listeners, so the dispatch below is not lost.
+      const ready = await tab.ev<boolean>(`(async () => {
+        for (let i = 0; i < 100; i++) {
+          if (document.documentElement.dataset.motionReplay === 'ready') return true;
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        return false;
+      })()`)
+      expect(ready, `${at}: the motion-replay controller did not become ready`).toBe(true)
       for (const how of ["pointerenter", "focusin"]) {
         const running = await tab.ev<boolean>(`(async () => {
           const fig = [...document.querySelectorAll('[data-motion]')].find((f) => f.querySelector('.scan-beam, .probe, .flag'));

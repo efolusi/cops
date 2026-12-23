@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { pageMetadata, siteMetadata } from "../lib/site/metadata"
+import { pageMetadata, siteMetadata, RELEASE_SHA } from "../lib/site/metadata"
 import { INDEX } from "../lib/site/copy/index"
 import { SECURITY } from "../lib/site/copy/security"
 import { COMPARE } from "../lib/site/copy/compare"
@@ -48,6 +48,16 @@ describe("the metadata of every page", () => {
     const meta = siteMetadata("id")
     expect(meta.icons).toEqual({ icon: "/icon.svg", apple: "/apple-icon.png" })
     expect(String(meta.metadataBase)).toBe("https://cops.efolusi.com/")
+  })
+
+  it("carries the release marker, the same commit /healthz reports, on every page of both languages", () => {
+    // next.config.mjs inlines RELEASE_SHA from GITHUB_SHA (a 40-hex commit) or "dev" outside CI; Next renders
+    // `other` as `<meta name="release" content="...">` in the head. scripts/check-live-pages.mjs reads it off
+    // each page after a deploy. Outside CI, with no GITHUB_SHA, the marker is "dev".
+    expect(RELEASE_SHA).toMatch(/^([0-9a-f]{40}|dev)$/)
+    for (const lang of ["en", "id"] as const) {
+      expect(siteMetadata(lang).other).toEqual({ release: RELEASE_SHA })
+    }
   })
 })
 

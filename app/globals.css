@@ -389,11 +389,11 @@ summary:focus-visible,
   color: var(--warn-600);
   background: var(--warn-50);
 }
-.badge-sample {
+.badge-accent {
   border: 1px dashed var(--text-muted);
   color: var(--text-muted);
 }
-.badge-sample.solid {
+.badge-accent.solid {
   border-style: solid;
 }
 
@@ -1399,8 +1399,9 @@ html:not([data-theme]) .menu-btn {
   html.m-enter [data-enter] .enter:nth-child(5) {
     animation-delay: 400ms;
   }
-  /* the heading is the largest paint of the page: it rises but is never hidden, so it counts from the first frame */
-  html.m-enter [data-enter] h1.enter {
+  /* the heading and the hero lead are the largest paint of a page: they rise but are never hidden, so they count from the first frame */
+  html.m-enter [data-enter] h1.enter,
+  html.m-enter [data-enter] p.t-lead.enter {
     animation-name: enter-rise;
   }
   .scan-beam {

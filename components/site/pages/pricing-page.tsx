@@ -41,7 +41,7 @@ export function PricingPage({ lang }: { lang: Lang }) {
         <Soon lang={lang} />
       </div>
       <div className="price">
-        {p.price} <span className="badge badge-sample">{c.sample}</span>
+        {p.price} <span className="badge badge-accent">{c.sample}</span>
       </div>
       <p className="per">{p.per}</p>
       <Ticks small items={p.points.map((x, k) => [icons[k], x])} />

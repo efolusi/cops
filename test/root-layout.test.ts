@@ -5,14 +5,15 @@ import EnglishLayout, { metadata as englishMetadata } from "../app/(en)/layout"
 import IndonesianLayout, { metadata as indonesianMetadata } from "../app/(id)/layout"
 import GlobalError from "../app/global-error"
 import GlobalNotFound from "../app/global-not-found"
-import { COPY } from "../lib/landing/copy"
+import { ENTER_SCRIPT } from "../components/shared/root-document"
+import { INDEX } from "../lib/site/copy/index"
+import { COMMON } from "../lib/site/i18n"
 import { THEME_SCRIPT, THEME_STORAGE_KEY } from "../lib/theme"
+import { renderPage } from "./pages"
 
-// The site has two root layouts, one per language, so every page is prerendered with
-// the right <html lang> and none needs a request to find it out. A page belongs to a
-// layout by its folder: app/(en) and app/(id).
-const render = (Layout: typeof EnglishLayout) =>
-  renderToStaticMarkup(createElement(Layout, null, createElement("main", { id: "main" }, "x")))
+// The site has two root layouts, one per language, so every page is prerendered with the right <html lang> and
+// none needs a request to find it out. A page belongs to a layout by its folder: app/(en) and app/(id).
+const render = (Layout: typeof EnglishLayout) => renderToStaticMarkup(createElement(Layout, null, createElement("main", { id: "main" }, "x")))
 
 describe("the root layouts", () => {
   it("write lang=en for the English layout", () => {
@@ -23,29 +24,30 @@ describe("the root layouts", () => {
     expect(render(IndonesianLayout)).toMatch(/^<html lang="id"[ >]/)
   })
 
-  it("give the skip link in the language of the page, as the first link", () => {
-    for (const [Layout, lang] of [[EnglishLayout, "en"], [IndonesianLayout, "id"]] as const) {
-      const markup = render(Layout)
-      expect(markup).toContain(`<a href="#main" class="kl-skip">${COPY[lang].header.skipLabel}</a>`)
-      expect(markup.indexOf("kl-skip")).toBeLessThan(markup.indexOf('<main id="main"'))
+  it("give the skip link in the language of the page, as the first link of every page", () => {
+    for (const lang of ["en", "id"] as const) {
+      const markup = renderPage("security", lang)
+      expect(markup.indexOf("<a")).toBe(markup.indexOf(`<a class="skip" href="#main">${COMMON[lang].skip}</a>`))
+      expect(markup).toContain('<main id="main" tabindex="-1"')
     }
   })
 
   it("describe the site in the language of the layout", () => {
-    expect(englishMetadata.description).toBe(COPY.en.meta.description)
-    expect(indonesianMetadata.description).toBe(COPY.id.meta.description)
+    expect(englishMetadata.description).toBe(INDEX.en.meta.description)
+    expect(indonesianMetadata.description).toBe(INDEX.id.meta.description)
   })
 
-  it("write the 404 as a whole English document with the same skip link", () => {
+  it("write the 404 as a whole English document with the skip link and a way to the Indonesian home page", () => {
     const markup = renderToStaticMarkup(createElement(GlobalNotFound))
     expect(markup).toMatch(/^<html lang="en"[ >]/)
-    expect(markup).toContain(COPY.en.header.skipLabel)
+    expect(markup).toContain(COMMON.en.skip)
     expect(markup).toContain('<main id="main"')
+    expect(markup).toMatch(/<div class="state" lang="id">[\s\S]*href="\/id"/)
   })
 
   it("turn off the cross-fade Meridian puts on a page change, on every whole document", () => {
-    // Meridian 2.x fades every same-origin page change through its stylesheet alone; the site never
-    // faded, and data-page-transition="off" on <html> is Meridian's way to keep it so.
+    // Meridian 2.x fades every same-origin page change through its stylesheet alone; the site never faded, and
+    // data-page-transition="off" on <html> is Meridian's way to keep it so.
     const documents = [
       render(EnglishLayout),
       render(IndonesianLayout),
@@ -55,13 +57,24 @@ describe("the root layouts", () => {
     for (const markup of documents) expect(markup).toMatch(/^<html [^>]*data-page-transition="off"/)
   })
 
-  it("set the theme before the first paint, with the script of lib/theme.ts, first in the body", () => {
+  it("set the theme and the entrance before the first paint, first in the body", () => {
     for (const Layout of [EnglishLayout, IndonesianLayout]) {
       const markup = render(Layout)
       expect(markup).toMatch(/<body[^>]*><script>/)
-      expect(markup.indexOf("<script>")).toBeLessThan(markup.indexOf("kl-skip"))
       expect(markup).toContain(THEME_SCRIPT.slice(0, 40))
+      expect(markup).toContain(ENTER_SCRIPT.slice(0, 40))
     }
+  })
+})
+
+describe("the entrance script", () => {
+  it("plays the entrance only for a person who has not asked for less motion", () => {
+    const classes: string[] = []
+    const doc = { documentElement: { classList: { add: (c: string) => classes.push(c) } } }
+    new Function("window", "document", ENTER_SCRIPT)({ matchMedia: () => ({ matches: false }) }, doc)
+    expect(classes).toEqual([])
+    new Function("window", "document", ENTER_SCRIPT)({ matchMedia: () => ({ matches: true }) }, doc)
+    expect(classes).toEqual(["m-enter"])
   })
 })
 

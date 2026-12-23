@@ -1,21 +1,22 @@
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import * as addresses from "../lib/addresses"
-import { COPY } from "../lib/landing/copy"
-import { leaves } from "./support"
+import { ALL_PAGES } from "./pages"
 
-// Every link of the page goes to a host that exists. A host is on this list only after it was asked
-// for and answered (200) on 2026-12-19. A new host is a decision: add it here with the check.
+// Every link of the pages goes to a host that exists. A host is on this list only after it was asked for and
+// answered (200): on 2026-12-19, and the last three on 2026-12-22. A new host is a decision: add it here with the check.
 const HOSTS = new Set([
   "cops.efolusi.com", // this site
-  "efolusi.com", // the company, the terms and the privacy policy
-  "github.com", // the source, the issues, the license, the security policy
+  "efolusi.com", // the company
+  "github.com", // the source, the releases, the license, the security policy
   "osv.dev", // the advisory data
   "www.cisa.gov", // the list of vulnerabilities known to be exploited
   "www.first.org", // the exploit scores
   "static.cloudflareinsights.com", // Cloudflare Web Analytics beacon, allowed by the CSP
   "cloudflareinsights.com", // where the beacon posts, allowed by the CSP
+  "komando.efolusi.com", // a sibling product, in the footer
+  "zoyya.efolusi.com", // a sibling product, in the footer
+  "raw.githubusercontent.com", // the install script of the README
 ])
 // Hosts the product no longer has, or never had, that lead a visitor nowhere: an app host and a
 // sign-in host (cops has no app and no account), and an old domain.
@@ -40,10 +41,10 @@ describe("addresses", () => {
     vi.resetModules()
   })
 
-  it("sends every link of the copy to a host that answers", () => {
-    for (const lang of ["en", "id"] as const) {
-      for (const [path, value] of leaves(COPY[lang])) {
-        for (const host of hostsIn(value)) expect(HOSTS.has(host), `${lang} ${path}: ${host}`).toBe(true)
+  it("sends every link of every page to a host that answers", () => {
+    for (const [page, lang, html] of ALL_PAGES) {
+      for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+        for (const host of hostsIn(href)) expect(HOSTS.has(host), `${page}/${lang}: ${href}`).toBe(true)
       }
     }
   })
@@ -68,23 +69,14 @@ describe("addresses", () => {
   it("keeps every address in one file: the other files read from lib/addresses.ts", () => {
     const spelled = scanned()
       .filter((file) => !file.startsWith("lib/addresses.ts") && file !== "next.config.mjs" && file !== "wrangler.jsonc" && !file.endsWith(".svg"))
-      .filter((file) => /https?:\/\/(github\.com|efolusi\.com|osv\.dev)/.test(readFileSync(file, "utf8")))
-    // copy.ts spells the build commands (a clone address a person types), the sample and nothing else.
-    expect(spelled).toEqual(["lib/landing/copy.ts"])
-    expect(readFileSync("lib/landing/copy.ts", "utf8").match(/https?:\/\/[^\s"`]+/g)).toEqual(["https://github.com/sgnd/cops.git"])
+      .filter((file) => /https?:\/\/(github\.com|[a-z.]*efolusi\.com|osv\.dev|raw\.githubusercontent\.com)/.test(readFileSync(file, "utf8")))
+    expect(spelled).toEqual([])
   })
 
-  it("shows hi@efolusi.com as the one contact address", () => {
-    const text = scanned()
-      .map((file) => readFileSync(file, "utf8"))
-      .join("\n")
-    expect([...new Set(text.match(/[\w.-]+@efolusi\.com/g))]).toEqual(["hi@efolusi.com"])
-    expect(addresses.CONTACT_EMAIL).toBe("hi@efolusi.com")
-  })
-
-  it("links the Efolusi terms and privacy policy in the language of the page", () => {
-    expect(COPY.en.footer.legal.links.map((l) => l.href)).toEqual([addresses.PLATFORM_TERMS_URL.en, addresses.PLATFORM_PRIVACY_URL.en])
-    expect(COPY.id.footer.legal.links.map((l) => l.href)).toEqual([addresses.PLATFORM_TERMS_URL.id, addresses.PLATFORM_PRIVACY_URL.id])
+  it("links each page to its twin in the other language", () => {
+    for (const [, lang, html] of ALL_PAGES) {
+      expect(html).toContain(`hrefLang="${lang === "en" ? "id" : "en"}"`.toLowerCase().replace("hreflang", "hrefLang"))
+    }
   })
 
   it("keeps the site address on cops.efolusi.com when no override is set", async () => {

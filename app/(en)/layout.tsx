@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { RootDocument } from "@/components/shared/root-document"
-import { siteMetadata, siteViewport } from "@/lib/landing/metadata"
+import { siteMetadata, siteViewport } from "@/lib/site/metadata"
 
 // Root layout of the English page: "/".
 export const metadata = siteMetadata("en")

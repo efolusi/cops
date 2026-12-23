@@ -1,142 +1,1529 @@
-/* Meridian owns the tokens (colour, radius, type, motion) and the three font faces.
-   The site adds only what a page needs around them. There is no Tailwind here:
-   the landing page is its own scoped sheet (components/features/landing/landing.css). */
+/* The cops site: one system for every page, on Meridian 2.17.0.
+   Meridian owns the tokens (colour, type, radius, shadow, motion) and the three font faces. This file names
+   the roles of the cops look in those tokens and holds the parts every page shares.
+   Grid: 1200px container, 12 columns of 78px, 24px gutters. Phone: 16px side margins, one column.
+   Vertical rhythm: multiples of 8px (4px only inside small controls).
+   cops's own look on the shared system: the cocoa ink of the brand as the primary, the scan blue (Meridian's
+   info ramp) as its one accent; red only for the red team and for critical.
+   Styles come from the site's own files only (CSP style-src 'self'): no style attribute, no style element. */
 @import "@efolusi/meridian/styles.css";
 
-/* Ink of the mark: brand-800 in light, brand-300 in dark. The theme provider sets
-   data-theme on <html> (components/shared/theme-provider.tsx).
-
-   The --kl-* colours keep the look the page had on Meridian 1.21 until the page is rebuilt from
-   Meridian's parts. Meridian 2 moved the light page, its hairlines, its sunken and subtle grounds and
-   its second text a step; the light theme keeps the 1.21 values through the sand scale, which still
-   holds them. The dark 1.21 values of those have no token left, so the dark theme takes Meridian's.
-   Meridian 2 also made the brand surface a light band and the accent copper: the build band and the
-   primary button keep their 1.21 colours in both themes; a 1.21 value no token holds is written out.
-   The copies are the --kl-* names set in this file; the --kl-* names landing.css sets are the page's
-   own and stay. */
 :root {
-  --logo-mark: var(--brand-800);
-  --kl-page: var(--sand-50);
-  --kl-text-2: var(--sand-700);
-  --kl-edge: var(--sand-200);
-  --kl-sunken: var(--sand-100);
-  --kl-subtle: var(--sand-25);
-  --kl-band: var(--brand-900);
-  --kl-on-band-muted: rgba(248, 244, 230, 0.75);
-  --kl-accent: var(--brand-950);
-  --kl-accent-hover: #1d0e04;
-  --kl-on-accent: #ffffff;
+  /* the ink of the buttons and the mark: brand-950, white on it */
+  --ink: var(--brand-950);
+  --on-ink: var(--code-ink-bright);
+  --ink-hover: var(--brand-900);
+  /* scan blue: Meridian info */
+  --scan-50: var(--info-100);
+  --scan-300: var(--info-300);
+  --scan-600: var(--info-600);
+  --scan-fg: var(--info-600);
+  /* red team and critical: Meridian danger */
+  --red-50: var(--danger-100);
+  --red-300: var(--danger-300);
+  --red-600: var(--danger-700);
+  --warn-50: var(--warning-100);
+  --warn-600: var(--warning-600);
+  --ok: var(--success-600);
+  --ok-bg: var(--success-100);
+  --med: var(--category-3);
+  /* the inks of the code surface, which is dark in both themes. The approved design's values; Meridian 2.17.0
+     has no token with them (a Meridian gap: its *-on-dark inks are lighter), so they are written out here. */
+  --code-muted: #b8b0a2;
+  --term-fail: #f88e80;
+  --term-high: #e9a23b;
+  --term-med: #d4c766;
+  --term-pass: #7bc98a;
+  --term-exit: #f7a194;
+  --term-exit-ok: #9ed8a9;
+  --term-focus: #9cc3ee;
+  /* the isometric world: sand faces, cocoa edges */
+  --iso-top: var(--illustration-face-top);
+  --iso-left: var(--sand-150);
+  --iso-right: var(--illustration-face-right);
+  --iso-edge: var(--sand-800);
+  --iso-floor: var(--sand-100);
+  --iso-floor-l: var(--sand-200);
+  --iso-floor-r: var(--sand-300);
+  --iso-scan-top: var(--info-100);
+  --iso-scan-l: color-mix(in srgb, var(--info-100), var(--info-300));
+  --iso-scan-r: var(--info-300);
+  --iso-glass: color-mix(in srgb, var(--info-600) 14%, transparent);
+  --iso-code-top: color-mix(in srgb, var(--sand-800) 45%, var(--surface-code));
+  --iso-code-r: var(--sand-950);
+  --iso-soon: color-mix(in srgb, var(--surface-card) 45%, transparent);
+  --flag-ink: var(--code-ink-bright);
+  --stage: color-mix(in srgb, var(--info-100) 80%, var(--surface-page));
+  /* rhythm */
+  --sec: 128px;
+  --head-gap: 48px;
+  --card-pad: 32px;
+  --gap: 24px;
 }
+/* The dark roles. Meridian's own dark tokens switch with data-theme and, without JavaScript, with the device;
+   the roles that are not a Meridian token follow both ways too. */
 [data-theme="dark"] {
-  --logo-mark: var(--brand-300);
-  --kl-page: var(--surface-page);
-  --kl-text-2: var(--text-secondary);
-  --kl-edge: var(--border-default);
-  --kl-sunken: var(--surface-sunken);
-  --kl-subtle: var(--surface-subtle);
-  --kl-band: var(--brand-950);
-  --kl-accent: #f3efe7;
-  --kl-accent-hover: #ffffff;
-  --kl-on-accent: var(--sand-950);
-  /* The ring in the colour it had before the copper accent. */
-  --focus-ring-color: var(--brand-400);
+  --ink: var(--text-primary);
+  --on-ink: var(--sand-950);
+  --ink-hover: var(--code-ink-bright);
+  --iso-top: var(--illustration-face-left);
+  --iso-left: var(--surface-sunken);
+  --iso-right: var(--illustration-face-top);
+  --iso-edge: var(--sand-400);
+  --iso-floor: color-mix(in srgb, var(--surface-card) 60%, var(--surface-sunken));
+  --iso-floor-l: var(--surface-subtle);
+  --iso-floor-r: var(--surface-page);
+  --iso-scan-top: var(--info-300);
+  --iso-scan-l: color-mix(in srgb, var(--info-300), var(--info-100));
+  --iso-scan-r: var(--info-100);
+  --iso-glass: color-mix(in srgb, var(--info-600) 16%, transparent);
 }
-/* Without JavaScript nothing sets data-theme, and Meridian follows the device; the site's own dark
-   values follow it too, or a device in dark gets Meridian's dark page with the site's light colours. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --logo-mark: var(--brand-300);
-    --kl-page: var(--surface-page);
-    --kl-text-2: var(--text-secondary);
-    --kl-edge: var(--border-default);
-    --kl-sunken: var(--surface-sunken);
-    --kl-subtle: var(--surface-subtle);
-    --kl-band: var(--brand-950);
-    --kl-accent: #f3efe7;
-    --kl-accent-hover: #ffffff;
-    --kl-on-accent: var(--sand-950);
-    /* The ring in the colour it had before the copper accent. */
-    --focus-ring-color: var(--brand-400);
+    --ink: var(--text-primary);
+    --on-ink: var(--sand-950);
+    --ink-hover: var(--code-ink-bright);
+    --iso-top: var(--illustration-face-left);
+    --iso-left: var(--surface-sunken);
+    --iso-right: var(--illustration-face-top);
+    --iso-edge: var(--sand-400);
+    --iso-floor: color-mix(in srgb, var(--surface-card) 60%, var(--surface-sunken));
+    --iso-floor-l: var(--surface-subtle);
+    --iso-floor-r: var(--surface-page);
+    --iso-scan-top: var(--info-300);
+    --iso-scan-l: color-mix(in srgb, var(--info-300), var(--info-100));
+    --iso-scan-r: var(--info-100);
+    --iso-glass: color-mix(in srgb, var(--info-600) 16%, transparent);
+  }
+  :root:not([data-theme="light"]) .ink-mark {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  :root:not([data-theme="light"]) .plate {
+    background: var(--text-primary);
+    border-radius: 6px;
+    padding: 2px;
+  }
+  :root:not([data-theme="light"]) .shade {
+    background: none;
+    padding: 0;
   }
 }
 
-/* The corner of the ring on a link with no radius of its own, as in 1.21 (Meridian 2 draws 10 px). */
-:where(a:focus-visible) {
-  border-radius: var(--radius-sm-minus);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+figure {
+  margin: 0;
+  padding: 0;
+}
 html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block-start: 88px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
-
+html,
 body {
-  margin: 0;
-  background: var(--kl-page);
+  overflow-x: clip;
+}
+body {
+  background: var(--surface-page);
   color: var(--text-primary);
-  font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font: 400 var(--text-lg) / 1.5 var(--font-sans);
+  /* the approved design sets text with the browser's default; Meridian's optimizeLegibility kerns it wider */
+  text-rendering: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.i {
+  flex-shrink: 0;
+  display: block;
+}
+.i > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+code,
+.mono {
+  font-family: var(--font-mono);
+}
+:where(a, button, summary, [tabindex="0"]) {
+  cursor: pointer;
+  /* every control draws its own pressed state: no blue flash from the phone's browser over it */
+  -webkit-tap-highlight-color: transparent;
+}
+/* a button's face is the site's, never the browser's */
+button {
+  appearance: none;
+}
+/* the page's scrollbar in the design's colours, in both themes */
+html {
+  scrollbar-color: var(--border-strong) var(--surface-page);
+}
+.wrap {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+main:focus {
+  outline: none;
 }
 
-.kl-mark {
-  display: inline-flex;
-  flex: none;
-  color: var(--logo-mark);
+/* skip link: clipped above the header until it has focus */
+.site-header .wrap {
+  position: relative;
 }
-.kl-mark svg {
+.skip {
+  position: absolute;
+  left: 0;
+  top: -80px;
+  z-index: 50;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 14px;
+}
+
+/* type roles */
+.t-display {
+  font: 700 var(--text-7xl) / 1.04 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-h2 {
+  font: 700 var(--text-5xl) / 1.1 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.t-h3 {
+  font: 600 var(--text-2xl) / 1.25 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.t-h4 {
+  font: 600 var(--text-xl) / 1.3 var(--font-display);
+  letter-spacing: -0.005em;
+}
+.t-lead {
+  font-size: var(--text-xl);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+.t-body {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+.t-small {
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.t-label {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+h2 + .t-lead,
+h1 + .t-lead {
+  margin-top: 16px;
+}
+
+/* buttons: two sizes (L 48, M 40), two looks, one shape */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font: 600 var(--text-lg) / 1 var(--font-sans);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-enter),
+    background-color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+.btn .i {
+  width: 18px;
+  height: 18px;
+}
+.btn-m {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: var(--text-md);
+}
+.btn-m .i {
+  width: 16px;
+  height: 16px;
+}
+/* the primary button is flat: no shadow in any state or size */
+.btn-primary {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: none;
+}
+.btn-secondary {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.btn:not([aria-disabled]):active {
+  transform: scale(0.96);
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--scan-600);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.term :focus-visible,
+.band :focus-visible {
+  outline-color: var(--term-focus);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--ink-hover);
+  }
+  .btn-secondary:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-subtle);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+/* badges: "soon" is the outline mark of every part not built yet */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: 600 var(--text-xs) / 1 var(--font-sans);
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.badge .i {
+  width: 12px;
+  height: 12px;
+}
+.badge-soon {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: transparent;
+}
+.badge-ready {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+.badge-blue {
+  color: var(--scan-fg);
+  background: var(--scan-50);
+}
+.badge-red {
+  color: var(--red-600);
+  background: var(--red-50);
+}
+.badge-warn {
+  color: var(--warn-600);
+  background: var(--warn-50);
+}
+.badge-sample {
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+}
+.badge-sample.solid {
+  border-style: solid;
+}
+
+/* surfaces */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--card-pad);
+}
+.disc {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--scan-50);
+  color: var(--scan-fg);
+  flex-shrink: 0;
+}
+.disc .i {
+  width: 22px;
+  height: 22px;
+}
+.disc.red {
+  background: var(--red-50);
+  color: var(--red-600);
+}
+.disc.ink {
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+}
+
+/* terminal: the dark code surface in both themes */
+.term {
+  background: var(--surface-code);
+  color: var(--text-code);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-code);
+}
+.term .bar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--border-code);
+  font: 500 var(--text-sm) / 1 var(--font-sans);
+  color: var(--code-muted);
+}
+.term .bar .who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.term .bar .who img,
+.term .bar .who .i {
+  width: 16px;
+  height: 16px;
+}
+.term .tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font: 600 12px / 1 var(--font-sans);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--code-muted);
+}
+.term pre {
+  margin: 0;
+  padding: 20px 24px 24px;
+  font: var(--text-md) / 1.65 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term .c {
+  color: var(--code-ink-bright);
+  font-weight: 600;
+}
+.term .c::before {
+  content: "$ ";
+  color: var(--code-muted);
+  font-weight: 400;
+}
+.term .m {
+  color: var(--code-muted);
+}
+.term .crit,
+.term .fail {
+  color: var(--term-fail);
+  font-weight: 600;
+}
+.term .high {
+  color: var(--term-high);
+  font-weight: 600;
+}
+.term .med {
+  color: var(--term-med);
+}
+.term .pass {
+  color: var(--term-pass);
+  font-weight: 600;
+}
+.term .q {
+  color: var(--code-ink-bright);
+  font-weight: 600;
+}
+.term .exit {
+  display: inline-flex;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(244, 119, 101, 0.14);
+  color: var(--term-exit);
+  font-size: var(--text-sm);
+}
+.term .exit.ok {
+  background: rgba(123, 201, 138, 0.14);
+  color: var(--term-exit-ok);
+}
+.term .caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  vertical-align: -2px;
+  background: var(--text-code);
+  margin-left: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term .caret {
+    animation: blink 1s steps(1) 4;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cpy {
+  height: 32px;
+  min-width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-code);
+  background: transparent;
+  color: var(--code-muted);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-fast) var(--ease-enter);
+}
+.cpy:active {
+  transform: scale(0.96);
+}
+.cpy .i {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) {
+  .cpy:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--code-ink-bright);
+  }
+}
+.cpy .done,
+.cpy .fail {
+  display: none;
+}
+/* the clipboard was refused: a cross and two words, in the warning ink, so it is not colour alone */
+.cpy[data-failed] .idle {
+  display: none;
+}
+.cpy[data-failed] .fail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--term-high);
+  white-space: nowrap;
+}
+.quiet .cpy[data-failed] .fail {
+  color: var(--warn-600);
+}
+.cpy[data-copied] .idle {
+  display: none;
+}
+.cpy[data-copied] .done {
+  display: inline-flex;
+  color: var(--term-exit-ok);
+}
+.quiet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-default);
+  font: var(--text-md) / 1.4 var(--font-mono);
+  color: var(--text-primary);
+}
+.quiet code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quiet .p {
+  color: var(--text-muted);
+  user-select: none;
+}
+.quiet .cpy {
+  height: 40px;
+  min-width: 40px;
+  border-color: var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+}
+@media (hover: hover) {
+  .quiet .cpy:hover {
+    background: var(--surface-card);
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+}
+.quiet .cpy[data-copied] .done {
+  color: var(--ok);
+}
+
+/* sections */
+.sec {
+  padding-block: var(--sec);
+}
+.sunken {
+  background: var(--surface-sunken);
+  border-block: 1px solid var(--border-default);
+}
+.band {
+  background: var(--surface-code);
+  color: var(--text-code);
+}
+.band .t-h2,
+.band .t-h3,
+.band .t-h4 {
+  color: var(--code-ink-bright);
+}
+.band .t-lead,
+.band .t-body,
+.band .t-small {
+  color: var(--code-muted);
+}
+.sec-head {
+  max-width: 792px;
+}
+.sec-body {
+  margin-top: var(--head-gap);
+}
+
+/* header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--surface-page) 92%, transparent);
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+.site-header .wrap {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 23px / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.logo .mark {
+  color: var(--ink);
+  display: flex;
+}
+.logo .mark svg {
+  width: 28px;
+  height: 28px;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+.nav-links a {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  font: 500 var(--text-md) / 1 var(--font-sans);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.nav-links a[aria-current] {
+  color: var(--text-primary);
+  background: var(--surface-sunken);
+}
+.head-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  transition:
+    transform var(--dur-fast) var(--ease-enter),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+.icon-btn:active {
+  transform: scale(0.96);
+}
+.icon-btn .i {
+  width: 18px;
+  height: 18px;
+}
+@media (hover: hover) {
+  .icon-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+}
+/* Without JavaScript nothing can switch the theme: the button stays out of sight until the theme is set. */
+html:not([data-theme]) .theme-btn {
+  visibility: hidden;
+}
+/* Without JavaScript the menu cannot open: the button is not shown, and every page stays reachable in the footer.
+   The theme script sets data-theme before the first paint, so with script nothing moves. */
+html:not([data-theme]) .menu-btn {
+  display: none;
+}
+.theme-btn .moon {
+  display: none;
+}
+.theme-btn[aria-pressed="true"] .moon {
+  display: flex;
+}
+.theme-btn[aria-pressed="true"] .sun {
+  display: none;
+}
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+}
+.menu-btn .i {
+  width: 20px;
+  height: 20px;
+}
+.mnav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  background: var(--surface-page);
+  border-bottom: 1px solid var(--border-default);
+  padding: 8px 0 24px;
+  box-shadow: 0 16px 32px rgba(30, 26, 20, 0.1);
+}
+.mnav[hidden] {
+  display: none;
+}
+.mnav nav {
+  display: flex;
+  flex-direction: column;
+}
+.mnav nav a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font: 500 var(--text-lg) / 1 var(--font-sans);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-default);
+}
+.mnav nav a[aria-current] {
+  color: var(--text-primary);
+}
+.mnav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+.mnav-actions .btn {
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .mnav {
+    display: none;
+  }
+}
+/* tablet: the five pages and the actions move into the menu, as on a phone; the language stays in the bar */
+@media (max-width: 1023px) {
+  .nav-links,
+  .head-actions .hide-s {
+    display: none;
+  }
+  .menu-btn {
+    display: flex;
+  }
+}
+.site-header .mnav .wrap {
+  height: auto;
   display: block;
 }
 
-/* Text for assistive technology only: out of sight, still read and still spoken (live regions). */
-.kl-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+/* footer */
+.site-footer {
+  border-top: 1px solid var(--border-default);
+  padding-block: 64px 32px;
+  background: var(--surface-page);
+}
+.foot-top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 40px;
+}
+.foot-brand {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.foot-brand .t-small:first-of-type {
+  max-width: 360px;
+}
+.foot-col {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.foot-col b {
+  font: 600 var(--text-md) / 1.4 var(--font-sans);
+}
+.foot-col a {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-default);
+}
+.family a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: from-font;
+}
+@media (hover: hover) {
+  .family a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
-/* Skip link: clipped until it has focus, then a visible button in the corner. */
-.kl-skip {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+/* inner page hero with its picture */
+.page-hero {
+  padding-block: 88px 72px;
+  border-bottom: 1px solid var(--border-default);
+  background: linear-gradient(to bottom, var(--surface-page), var(--surface-subtle));
 }
-.kl-skip:focus {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 100;
+.page-hero .t-display {
+  font-size: var(--text-6xl);
+}
+.page-hero .t-lead {
+  margin-top: 24px;
+  max-width: 648px;
+}
+.page-hero .actions {
+  margin-top: 32px;
+}
+.ph-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+}
+.ph-copy {
+  grid-column: span 7;
+}
+.ph-pic {
+  grid-column: 8 / span 5;
+  min-width: 0;
+}
+.ph-art {
+  height: 320px;
+}
+.ph-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* tables */
+.tablewrap {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-card);
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-md);
+}
+.table th,
+.table td {
+  padding: 16px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-default);
+}
+.table tr:last-child > * {
+  border-bottom: 0;
+}
+.table thead th {
+  font: 600 var(--text-md) / 1.4 var(--font-sans);
+  color: var(--text-primary);
+  background: var(--surface-sunken);
+}
+.table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.table td {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.table code {
+  font: 13px / 1.6 var(--font-mono);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.table .grp th {
+  background: var(--surface-subtle);
+  font: 600 var(--text-sm) / 1.4 var(--font-sans);
+  color: var(--text-muted);
+  padding-block: 12px;
+}
+.yes,
+.no {
   display: inline-flex;
   align-items: center;
-  width: auto;
-  height: auto;
-  min-height: 44px;
-  margin: 0;
-  padding: 0 16px;
-  overflow: visible;
-  clip: auto;
+  gap: 6px;
+  font-weight: 600;
+}
+.yes {
+  color: var(--ok);
+}
+.no {
+  color: var(--text-muted);
+}
+.yes .i,
+.no .i {
+  width: 16px;
+  height: 16px;
+}
+
+/* lists with a glyph on every point */
+.ticks {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.ticks li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ticks li .i {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--scan-fg);
+}
+.ticks.sm li {
+  font-size: var(--text-md);
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+}
+.ticks.sm li .i {
+  width: 16px;
+  height: 16px;
+}
+.ticks.no li .i {
+  color: var(--red-600);
+}
+
+/* brand tiles of the tools cops reads (each brand's own colours) */
+.brandtile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px 0 12px;
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  font: 500 var(--text-md) / 1 var(--font-sans);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.brandtile img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.brandtile .gl {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brandtile .gl .i {
+  width: 14px;
+  height: 14px;
+}
+.brand-img {
+  object-fit: contain;
+}
+/* a mark drawn in black is turned light in the dark theme; a dark mark that keeps its colours gets a light plate */
+[data-theme="dark"] .ink-mark {
+  filter: invert(1) hue-rotate(180deg);
+}
+[data-theme="dark"] .plate {
+  background: var(--text-primary);
+  border-radius: 6px;
+  padding: 2px;
+}
+/* a bright mark (under 3:1 on a light tile) sits on the dark code surface in the light theme; on the dark tiles it
+   needs nothing */
+.shade {
+  background: var(--surface-code);
+  border-radius: 6px;
+  padding: 2px;
+}
+[data-theme="dark"] .shade {
+  background: none;
+  padding: 0;
+}
+
+/* questions */
+.faq {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border-default);
+}
+.faq details {
+  border-bottom: 1px solid var(--border-default);
+}
+.faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding-block: 20px;
+  font: 600 var(--text-xl) / 1.35 var(--font-display);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary .tw {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform var(--dur-base) var(--ease-enter),
+    background-color var(--dur-fast);
+}
+.faq summary .tw .i {
+  width: 16px;
+  height: 16px;
+}
+.faq details[open] summary .tw {
+  transform: rotate(180deg);
+  background: var(--surface-sunken);
+}
+.faq details p {
+  padding-bottom: 24px;
+  max-width: 720px;
+}
+@media (hover: hover) {
+  .faq summary:hover .tw {
+    background: var(--surface-sunken);
+  }
+}
+
+/* a list of points as rows: an icon and its text in each row, a rule between rows */
+.rows {
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--border-default);
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border-default);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.rows li .i {
+  width: 20px;
+  height: 20px;
+  color: var(--scan-fg);
+}
+/* facts as chips */
+.factchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.factchips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* 32 px on one line, as approved; a long fact (Indonesian at 320 px) wraps to a second line inside it */
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-default);
+  font: 500 var(--text-md) / 1 var(--font-sans);
+  color: var(--text-secondary);
+}
+@media (max-width: 359px) {
+  .factchips li {
+    line-height: 1.2;
+  }
+}
+.factchips .i {
+  width: 16px;
+  height: 16px;
+  color: var(--scan-fg);
+}
+
+/* the words a picture carries, again in type a phone can read (the picture shrinks below 12 px there) */
+.art-words {
+  display: none;
+}
+
+/* the motion pause of a picture */
+.pause {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
   background: var(--surface-card);
   color: var(--text-primary);
-  font: 600 14px/1 "Figtree", ui-sans-serif, system-ui, sans-serif;
-  text-decoration: none;
-  outline: none;
-  box-shadow: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--focus-ring-color);
+  font: 600 var(--text-md) / 1 var(--font-sans);
+  transition: transform var(--dur-fast) var(--ease-enter);
+}
+.pause:active {
+  transform: scale(0.96);
+}
+.pause .i {
+  width: 16px;
+  height: 16px;
+}
+.pause .play {
+  display: none;
+}
+.pause[aria-pressed="true"] .play {
+  display: inline-flex;
+}
+.pause[aria-pressed="true"] .pz {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .ph-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  .ph-copy,
+  .ph-pic {
+    grid-column: 1;
+  }
+}
+/* phone */
+@media (max-width: 760px) {
+  :root {
+    --sec: 72px;
+    --head-gap: 32px;
+    --card-pad: 24px;
+    --gap: 16px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .grid > * {
+    grid-column: 1 / -1 !important;
+  }
+  .t-display,
+  .page-hero .t-display {
+    font-size: var(--text-5xl);
+    line-height: 1.08;
+  }
+  .t-h2 {
+    font-size: var(--text-4xl);
+    line-height: 1.12;
+  }
+  .t-h3 {
+    font-size: var(--text-xl);
+  }
+  .t-lead {
+    font-size: var(--text-lg);
+  }
+  .site-header .wrap {
+    height: 64px;
+  }
+  .nav-links,
+  .head-actions .hide-s {
+    display: none;
+  }
+  .menu-btn {
+    display: flex;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .logo {
+    min-height: 44px;
+  }
+  .btn-m {
+    height: 44px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .actions .btn {
+    width: 100%;
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
+  }
+  .foot-col {
+    grid-column: span 6;
+    gap: 0;
+  }
+  .foot-col a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .foot-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .family a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .page-hero {
+    padding-block: 48px 40px;
+  }
+  .ph-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  .ph-copy,
+  .ph-pic {
+    grid-column: 1;
+  }
+  .ph-art {
+    height: 232px;
+  }
+  .table th,
+  .table td {
+    padding: 12px;
+  }
+  .term pre {
+    padding: 16px;
+    font-size: var(--text-sm);
+  }
+  .cpy,
+  .quiet .cpy {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .pause {
+    height: 44px;
+  }
+  .art-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin-top: 12px;
+  }
+  .art-words li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-sunken);
+    border: 1px solid var(--border-default);
+    font: 500 var(--text-sm) / 1.3 var(--font-mono);
+    color: var(--text-secondary);
+  }
+}
+
+/* motion: one entrance, the scan sweep on the pictures, hover lift on linked cards, press on buttons.
+   Every picture's motion runs once and is still within 5 s (WCAG 2.2.2); the hero also has a pause. */
+@media (prefers-reduced-motion: no-preference) {
+  html.m-enter [data-enter] .enter {
+    animation: enter 600ms var(--ease-enter) both;
+  }
+  html.m-enter [data-enter] .enter:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  html.m-enter [data-enter] .enter:nth-child(3) {
+    animation-delay: 200ms;
+  }
+  html.m-enter [data-enter] .enter:nth-child(4) {
+    animation-delay: 300ms;
+  }
+  html.m-enter [data-enter] .enter:nth-child(5) {
+    animation-delay: 400ms;
+  }
+  /* the heading is the largest paint of the page: it rises but is never hidden, so it counts from the first frame */
+  html.m-enter [data-enter] h1.enter {
+    animation-name: enter-rise;
+  }
+  .scan-beam {
+    animation: sweep 3.2s var(--ease-enter) 1 both;
+  }
+  .probe {
+    animation: probe 2.8s linear 1;
+  }
+  .flag {
+    animation: rise 1.6s var(--ease-enter) 1 both;
+    animation-delay: 1.2s;
+  }
+  .flag.d1 {
+    animation-delay: 1.5s;
+  }
+  .flag.d2 {
+    animation-delay: 1.8s;
+  }
+  .flag.d3 {
+    animation-delay: 2.1s;
+  }
+  .flag.d4 {
+    animation-delay: 2.4s;
+  }
+  .paused .scan-beam,
+  .paused .probe,
+  .paused .flag {
+    animation-play-state: paused;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+}
+@keyframes enter-rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+@keyframes sweep {
+  0% {
+    transform: translate(-40px, -23px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(60px, 35px);
+    opacity: 0;
+  }
+}
+@keyframes probe {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  50%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (hover: hover) {
+  a.card,
+  .card.lift {
+    transition:
+      box-shadow var(--dur-base),
+      border-color var(--dur-base);
+  }
+  a.card:hover,
+  .card.lift:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+}
+/* the lift is movement: only for a person who has not asked for less motion (colour only otherwise) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.card,
+  .card.lift {
+    transition:
+      transform var(--dur-base) var(--ease-enter),
+      box-shadow var(--dur-base),
+      border-color var(--dur-base);
+  }
+  a.card:hover,
+  .card.lift:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (hover: hover) {
+  .nav-links a:hover {
+    color: var(--text-primary);
+    background: var(--surface-sunken);
+  }
+  .foot-col a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .brandtile {
+    transition:
+      border-color var(--dur-fast),
+      transform var(--dur-fast) var(--ease-enter);
+  }
+  .brandtile:hover {
+    border-color: var(--border-strong);
+  }
+}
+/* the theme switch: no transition fires while the colours change */
+.no-tr *,
+.no-tr *::before,
+.no-tr *::after {
+  transition: none !important;
 }

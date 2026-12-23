@@ -1,0 +1,634 @@
+/* The inner pages: security, compare, pricing, docs, download, logo. Each page's own parts are scoped by its class. */
+
+/* two columns, copy and a side, used on several pages */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+}
+.duo > .copy {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.duo > .side {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.duo.top {
+  align-items: start;
+}
+.duo.wide > .copy {
+  grid-column: 1 / span 6;
+  gap: 16px;
+}
+.duo.wide > .side {
+  grid-column: 8 / span 5;
+}
+
+/* security */
+.pg-security .rules4 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-security .rules4 .card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-security .data .table tbody th {
+  width: 40%;
+}
+
+/* compare */
+.pg-compare .versus {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-compare .versus .head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pg-compare .versus.by-hand .ticks .i {
+  color: var(--text-muted);
+}
+.pg-compare .versus.with {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), var(--shadow-md);
+}
+.pg-compare .versus.with .ticks .i {
+  color: var(--ok);
+}
+.pg-compare .versus .logo .mark {
+  color: var(--ink);
+}
+.pg-compare .jobs .table tbody th {
+  width: 24%;
+}
+.pg-compare .jobs .table td {
+  width: 38%;
+}
+.pg-compare .limits {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-compare .limits .card {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-compare .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pg-compare .chips > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  font: 500 var(--text-md) / 1 var(--font-sans);
+  color: var(--text-secondary);
+}
+
+/* pricing */
+.pg-pricing .note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--text-muted);
+  background: var(--surface-card);
+  max-width: 648px;
+}
+.pg-pricing .note .i {
+  width: 20px;
+  height: 20px;
+  color: var(--scan-fg);
+  margin-top: 2px;
+}
+.pg-pricing .plans {
+  row-gap: 24px;
+}
+.pg-pricing .plan {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-pricing .plan .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pg-pricing .plan .price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 700 var(--text-5xl) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.pg-pricing .plan .per {
+  font: 500 var(--text-md) / 1.4 var(--font-sans);
+  color: var(--text-muted);
+  min-height: 40px;
+}
+.pg-pricing .plan .ticks {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+}
+.pg-pricing .plan .btn {
+  width: 100%;
+  margin-top: auto;
+}
+.pg-pricing .plan.free {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), var(--shadow-md);
+}
+.pg-pricing .plan.free .ticks .i {
+  color: var(--ok);
+}
+.pg-pricing .holds .table td,
+.pg-pricing .holds .table thead th {
+  text-align: center;
+}
+.pg-pricing .holds .table thead th:first-child,
+.pg-pricing .holds .table tbody th {
+  text-align: start;
+  width: 40%;
+}
+.pg-pricing .duo.licence > .copy {
+  grid-column: 1 / span 7;
+  gap: 16px;
+}
+.pg-pricing .duo.licence > .side {
+  grid-column: 9 / span 4;
+}
+.pg-pricing .licence .card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pg-pricing .qa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.pg-pricing .qa div {
+  padding-block: 24px;
+  border-top: 1px solid var(--border-default);
+}
+.pg-pricing .qa p {
+  margin-top: 8px;
+}
+
+/* docs */
+.pg-docs .paths {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-docs .paths a.card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pg-docs .paths a.card .go {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font: 600 var(--text-md) / 1 var(--font-sans);
+  color: var(--text-link);
+}
+.pg-docs .paths a.card .go .i {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-fast) var(--ease-enter);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pg-docs .paths a.card:hover .go .i {
+    transform: translateX(2px);
+  }
+}
+.pg-docs .ref {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+.pg-docs .ref .tablewrap {
+  grid-column: 1 / span 6;
+}
+.pg-docs .ref .term {
+  grid-column: 7 / span 6;
+}
+.pg-docs .tier {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: 600 var(--text-xs) / 1 var(--font-mono);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+}
+.pg-docs .tier.change {
+  background: var(--scan-50);
+  color: var(--scan-fg);
+}
+.pg-docs .tier.person {
+  background: var(--red-50);
+  color: var(--red-600);
+}
+.pg-docs .contract .tablewrap {
+  grid-column: 7 / span 6;
+}
+
+/* download */
+.pg-download .hero-install {
+  margin-top: 32px;
+  max-width: 648px;
+}
+.pg-download .ways {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-download .way {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-download .way .top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pg-download .way .btn {
+  margin-top: auto;
+  width: 100%;
+}
+/* the command of each way sits on the card's bottom line, level with the button beside it */
+.pg-download .way .quiet {
+  margin-top: auto;
+}
+.pg-download .files .table td:last-child {
+  white-space: nowrap;
+}
+/* each archive name is the link to that file of the release */
+.pg-download .files a.file {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: from-font;
+}
+@media (hover: hover) {
+  .pg-download .files a.file:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.pg-download .steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.pg-download .steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* the number of a step is a label, not a button: no fill in the button's ink, a hairline ring, no pointer */
+.pg-download .steps .n {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 var(--text-lg) / 1 var(--font-display);
+  cursor: default;
+  user-select: none;
+}
+.pg-download .later {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+/* logo */
+.pg-logo .sheet {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+}
+.pg-logo .sheet .card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pg-logo .big {
+  grid-column: span 6;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+.pg-logo .big .clear {
+  display: flex;
+  padding: 32px;
+  border: 1px dashed var(--scan-600);
+  border-radius: 12px;
+  color: var(--ink);
+}
+.pg-logo .big .clear svg {
+  width: 200px;
+  height: 200px;
+}
+.pg-logo .sheet .lock {
+  grid-column: span 6;
+  justify-content: center;
+  gap: 32px;
+}
+.pg-logo .lock .row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 650 64px / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.pg-logo .lock .row .mark {
+  color: var(--ink);
+  display: flex;
+}
+.pg-logo .lock .row .mark svg {
+  width: 72px;
+  height: 72px;
+}
+.pg-logo .sheet .sizes {
+  grid-column: span 12;
+  flex-direction: row;
+  align-items: end;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.pg-logo .sizes div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+.pg-logo .tiles {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.pg-logo .tile {
+  height: 200px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font: 650 40px / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  border: 1px solid var(--border-default);
+}
+.pg-logo .tile svg {
+  width: 56px;
+  height: 56px;
+}
+/* the mark on the grounds it is shown on, the same in both themes: the light page, the dark page, the brand ink,
+   the scan blue (the approved design's values) */
+.pg-logo .t1 {
+  background: #fcfbf9;
+  color: #2c1709;
+}
+.pg-logo .t2 {
+  background: #1c1814;
+  color: #f8f4e6;
+}
+.pg-logo .t3 {
+  background: #2c1709;
+  color: #ffffff;
+}
+.pg-logo .t4 {
+  background: #eaf2fb;
+  color: #2c1709;
+}
+
+/* below 900 px the copy column of a pair gets too narrow: copy first, the side under it */
+/* tablet: the install ways and the three steps take the full width, one under the other, so no command wraps
+   and each keeps its gap to its copy button (in three columns "cops update --data" ran up to the button) */
+@media (max-width: 1023px) {
+  .pg-download .way {
+    grid-column: 1 / -1;
+  }
+  .pg-download .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .duo,
+  .pg-docs .ref {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duo > .copy,
+  .duo > .side,
+  .duo.wide > .copy,
+  .duo.wide > .side,
+  .pg-pricing .duo.licence > .copy,
+  .pg-pricing .duo.licence > .side,
+  .pg-docs .ref .tablewrap,
+  .pg-docs .ref .term {
+    grid-column: 1;
+  }
+  .duo > .side,
+  .pg-docs .ref .term {
+    margin-top: 32px;
+  }
+  .duo.wide > .side,
+  .duo.contract > .side,
+  .pg-pricing .duo.licence > .side,
+  .pg-docs .ref .term {
+    margin-top: 24px;
+  }
+  .pg-security .rules4 .card {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 760px) {
+  .duo,
+  .pg-security .rules4,
+  .pg-compare .limits,
+  .pg-docs .paths,
+  .pg-docs .ref,
+  .pg-download .ways,
+  .pg-logo .sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duo > .copy,
+  .duo > .side,
+  .duo.wide > .copy,
+  .duo.wide > .side {
+    grid-column: 1;
+  }
+  .duo > .side {
+    margin-top: 32px;
+  }
+  .duo.wide > .side,
+  .duo.contract > .side,
+  .pg-pricing .duo.licence > .side,
+  .pg-docs .ref .term {
+    margin-top: 24px;
+  }
+  .pg-security .rules4 .card,
+  .pg-compare .versus,
+  .pg-compare .limits .card,
+  .pg-docs .paths a.card,
+  .pg-download .way,
+  .pg-logo .sheet .big,
+  .pg-logo .sheet .lock,
+  .pg-logo .sheet .sizes {
+    grid-column: 1;
+  }
+  .pg-pricing .plan {
+    grid-column: 1 / -1;
+  }
+  .pg-pricing .duo.licence > .copy,
+  .pg-pricing .duo.licence > .side {
+    grid-column: 1;
+  }
+  .pg-pricing .plan .per {
+    min-height: 0;
+  }
+  .pg-security .data .table tbody th {
+    width: auto;
+  }
+  .pg-docs .ref .tablewrap,
+  .pg-docs .ref .term,
+  .pg-docs .contract .tablewrap {
+    grid-column: 1;
+  }
+  .pg-docs .ref .term {
+    margin-top: 24px;
+  }
+  .pg-download .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-download .files .table td:last-child {
+    white-space: normal;
+  }
+  .pg-pricing .qa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-logo .tiles {
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-logo .lock .row {
+    font-size: 44px;
+  }
+  .pg-logo .big {
+    min-height: 240px;
+  }
+  /* a table with a label per cell becomes one card per row */
+  .stack-table {
+    border: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .stack-table .table,
+  .stack-table thead,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table th,
+  .stack-table td {
+    display: block;
+    width: auto !important;
+  }
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tr {
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .stack-table .table th,
+  .stack-table .table td {
+    border-bottom: 1px solid var(--border-default);
+  }
+  .stack-table td[data-h]::before {
+    content: attr(data-h);
+    display: block;
+    font: 600 12px / 1.4 var(--font-sans);
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  /* the pricing table: the part on its own row, the three plans side by side under it */
+  .pg-pricing .holds tr:not(.grp) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 8px;
+  }
+  .pg-pricing .holds tr.grp {
+    background: none;
+    border: 0;
+    margin: 16px 0 8px;
+  }
+  .pg-pricing .holds tr.grp th {
+    padding: 0;
+    background: none;
+    border: 0;
+    /* the approved table keeps the row line under each group label on a phone */
+    border-bottom: 1px solid var(--border-default);
+  }
+  .pg-pricing .holds tbody th {
+    grid-column: 1 / -1;
+  }
+  .pg-pricing .holds .table td {
+    border: 0;
+    text-align: start;
+  }
+}

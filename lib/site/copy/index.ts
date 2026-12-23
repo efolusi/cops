@@ -114,7 +114,7 @@ const en = {
     ],
   },
   next: {
-    title: "The cops roadmap: more checks in one command",
+    title: "Coming soon: more checks in one command",
     lead: "Each new check joins the same list of findings, the same gate and the same report. The command line already holds their names.",
     terminal: "Terminal: cops schema --coming-soon",
     lanes: [
@@ -146,7 +146,7 @@ const en = {
   },
   faq: {
     title: "Questions about cops",
-    lead: "The answers come from the cops README and its roadmap.",
+    lead: "The answers come from the cops README and the checks coming soon.",
     items: [
       ["Does my code leave my machine?", "No. A blue check makes no network call. `cops update --data` downloads whole public files at fixed addresses, so nobody learns which packages you have."],
       ["Does cops run other scanners?", "No. It is one scanner written from scratch. It reads the formats security teams already use, such as OSV advisories, so their data keeps working with it."],
@@ -274,7 +274,7 @@ const id: IndexCopy = {
     ],
   },
   next: {
-    title: "Peta jalan cops: lebih banyak pemeriksaan dalam satu perintah",
+    title: "Segera hadir: lebih banyak pemeriksaan dalam satu perintah",
     lead: "Setiap pemeriksaan baru masuk ke daftar temuan, gerbang, dan laporan yang sama. Baris perintahnya sudah memuat namanya.",
     terminal: "Terminal: cops schema --coming-soon",
     lanes: [
@@ -306,7 +306,7 @@ const id: IndexCopy = {
   },
   faq: {
     title: "Pertanyaan tentang cops",
-    lead: "Jawabannya diambil dari README cops dan peta jalannya.",
+    lead: "Jawabannya diambil dari README cops dan pemeriksaan yang segera hadir.",
     items: [
       ["Apakah kode saya keluar dari komputer saya?", "Tidak. Pemeriksaan biru tidak melakukan panggilan jaringan. `cops update --data` mengunduh berkas publik utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai."],
       ["Apakah cops menjalankan pemindai lain?", "Tidak. cops adalah satu pemindai yang ditulis dari nol. cops membaca format yang sudah dipakai tim keamanan, seperti peringatan OSV, jadi data mereka tetap bisa dipakai."],

@@ -1,5 +1,6 @@
 import { createElement, type ComponentType } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
+import { IconNames } from "@efolusi/meridian/icons/IconNames"
 import { ThemeProvider } from "../components/shared/theme-provider"
 import { ComparePage } from "../components/site/pages/compare-page"
 import { DocsPage } from "../components/site/pages/docs-page"
@@ -23,13 +24,16 @@ const BODIES: Record<Page, ComponentType<{ lang: Lang }>> = {
   states: StatesPage,
 }
 
+// <IconNames> provides every Meridian glyph by name, the way AppProviders does in the real app (Meridian 2.18.0).
+const wrap = (node: ReturnType<typeof createElement>) => createElement(IconNames, null, createElement(ThemeProvider, null, node))
+
 /** The markup of one page's body (header, main, footer), as the server renders it. */
 export function renderPage(page: Page, lang: Lang): string {
-  return renderToStaticMarkup(createElement(ThemeProvider, null, createElement(BODIES[page], { lang })))
+  return renderToStaticMarkup(wrap(createElement(BODIES[page], { lang })))
 }
 
 export function renderNotFound(): string {
-  return renderToStaticMarkup(createElement(ThemeProvider, null, createElement(NotFoundPage)))
+  return renderToStaticMarkup(wrap(createElement(NotFoundPage)))
 }
 
 /** Every page in every language: [page, lang, markup]. */

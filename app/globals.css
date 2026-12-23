@@ -1,4 +1,4 @@
-/* The cops site: one system for every page, on Meridian 2.17.0.
+/* The cops site: one system for every page, on Meridian 2.18.0.
    Meridian owns the tokens (colour, type, radius, shadow, motion) and the three font faces. This file names
    the roles of the cops look in those tokens and holds the parts every page shares.
    Grid: 1200px container, 12 columns of 78px, 24px gutters. Phone: 16px side margins, one column.
@@ -27,7 +27,7 @@
   --ok: var(--success-600);
   --ok-bg: var(--success-100);
   --med: var(--category-3);
-  /* the inks of the code surface, which is dark in both themes. The approved design's values; Meridian 2.17.0
+  /* the inks of the code surface, which is dark in both themes. The approved design's values; Meridian 2.18.0
      has no token with them (a Meridian gap: its *-on-dark inks are lighter), so they are written out here. */
   --code-muted: #b8b0a2;
   --term-fail: #f88e80;

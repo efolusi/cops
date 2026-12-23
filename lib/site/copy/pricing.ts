@@ -1,16 +1,16 @@
 /**
  * The pricing page, in English and Indonesian. The parts of each plan are docs/plan.md "Paid plan" of sgnd/cops;
- * the paid plans are not built, so each carries "Coming soon", and their prices are labelled as samples.
+ * the paid plans are not built, so each shows "Coming soon" in place of a price, with no number.
  */
 const en = {
   meta: {
     title: "cops pricing: the command line is free",
-    description: "Every cops check runs in the free command line. Pro and Team add schedules, history, alerts and a team. Prices shown are samples.",
+    description: "Every cops check runs in the free command line. Pro and Team are coming soon, with schedules, history, alerts and a team.",
   },
   hero: {
     title: "Pricing: every check is free",
     lead: "The cops command line holds every check, for any person and any company, with no account. Pro and Team add what needs a server: checks on a schedule, history, alerts and a team.",
-    note: "The Pro and Team prices on this page are sample prices that show the shape of the plans. They are not final.",
+    note: "Pro and Team are coming soon. The command line is free today, with every check.",
     words: ["Free: the command line", "Pro", "Team"],
   },
   plans: {
@@ -24,14 +24,14 @@ const en = {
     },
     pro: {
       name: "Pro",
-      price: "$12",
-      per: "per month, for one person",
+      price: "Coming soon",
+      per: "",
       points: ["Checks of your repositories and images on a schedule", "Alerts by email, chat or phone", "History: trends and time to fix", "Your domain watched for a new subdomain or open port"],
     },
     team: {
       name: "Team",
-      price: "$20",
-      per: "per person per month",
+      price: "Coming soon",
+      per: "",
       points: ["Everything in Pro, for the whole team", "Assign findings and send them to an issue tracker", "A second person approves every waiver", "Reports for an auditor or a customer"],
     },
     compare: "Compare the plans",
@@ -61,7 +61,7 @@ const en = {
     items: [
       ["Is the free command line cut down?", "No. It is complete on its own: no check needs an account or a paid plan."],
       ["Do you see my code on the free plan?", "No. The command line runs on your machine and keeps its data in `~/.cops`."],
-      ["Are these the final prices?", "No. The Pro and Team prices are samples that show the shape of the plans."],
+      ["What do Pro and Team cost?", "They are coming soon. The command line is free today, with every check; the Pro and Team prices come with the plans."],
       ["Is there a desktop app?", "No. Work at a desk happens in the command line and the web app; the phone app is for alerts and waivers."],
     ],
   },
@@ -72,12 +72,12 @@ export type PricingCopy = typeof en
 const id: PricingCopy = {
   meta: {
     title: "Harga cops: baris perintahnya gratis",
-    description: "Setiap pemeriksaan cops berjalan di baris perintah yang gratis. Pro dan Team menambahkan jadwal, riwayat, peringatan, dan tim. Harga yang tampil adalah contoh.",
+    description: "Setiap pemeriksaan cops berjalan di baris perintah yang gratis. Pro dan Team segera hadir, dengan jadwal, riwayat, peringatan, dan tim.",
   },
   hero: {
     title: "Harga: setiap pemeriksaan gratis",
     lead: "Baris perintah cops memuat setiap pemeriksaan, untuk siapa saja dan perusahaan mana saja, tanpa akun. Pro dan Team menambahkan yang butuh server: pemeriksaan terjadwal, riwayat, peringatan, dan tim.",
-    note: "Harga Pro dan Team di halaman ini adalah harga contoh yang menunjukkan bentuk paketnya. Harga ini belum final.",
+    note: "Pro dan Team segera hadir. Baris perintahnya gratis hari ini, dengan setiap pemeriksaan.",
     words: ["Gratis: baris perintah", "Pro", "Team"],
   },
   plans: {
@@ -91,14 +91,14 @@ const id: PricingCopy = {
     },
     pro: {
       name: "Pro",
-      price: "$12",
-      per: "per bulan, untuk satu orang",
+      price: "Segera hadir",
+      per: "",
       points: ["Pemeriksaan repositori dan image Anda secara terjadwal", "Peringatan lewat email, chat, atau ponsel", "Riwayat: tren dan waktu perbaikan", "Domain Anda dipantau untuk subdomain atau port terbuka yang baru"],
     },
     team: {
       name: "Team",
-      price: "$20",
-      per: "per orang per bulan",
+      price: "Segera hadir",
+      per: "",
       points: ["Semua yang ada di Pro, untuk seluruh tim", "Tugaskan temuan dan kirim ke pelacak isu", "Orang kedua menyetujui setiap pengecualian", "Laporan untuk auditor atau pelanggan"],
     },
     compare: "Bandingkan paket",
@@ -128,7 +128,7 @@ const id: PricingCopy = {
     items: [
       ["Apakah baris perintah gratis dipangkas?", "Tidak. Baris perintahnya lengkap: tidak ada pemeriksaan yang butuh akun atau paket berbayar."],
       ["Apakah kode saya terlihat oleh Anda pada paket gratis?", "Tidak. Baris perintahnya berjalan di komputer Anda dan menyimpan datanya di `~/.cops`."],
-      ["Apakah ini harga final?", "Belum. Harga Pro dan Team adalah contoh yang menunjukkan bentuk paketnya."],
+      ["Berapa harga Pro dan Team?", "Segera hadir. Baris perintahnya gratis hari ini, dengan setiap pemeriksaan; harga Pro dan Team hadir bersama paketnya."],
       ["Apakah ada aplikasi desktop?", "Tidak. Pekerjaan di meja dilakukan di baris perintah dan aplikasi web; aplikasi ponsel untuk peringatan dan pengecualian."],
     ],
   },

@@ -88,7 +88,7 @@ export function IndexPage({ lang }: { lang: Lang }) {
               <div className="chips">
                 <span className="badge badge-red">{t.hero.counts[0]}</span>
                 <span className="badge badge-warn">{t.hero.counts[1]}</span>
-                <span className="badge badge-sample solid">{t.hero.counts[2]}</span>
+                <span className="badge badge-accent solid">{t.hero.counts[2]}</span>
               </div>
               <ul>
                 {HERO_FINDINGS.map(([sev, at]) => (

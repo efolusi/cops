@@ -2,11 +2,11 @@
 const en = {
   meta: {
     title: "cops mark",
-    description: "The official cops mark from the live site: a shield with a command prompt cut out of it.",
+    description: "The cops mark from the shared Efolusi brand set: a police cap with a star, in the scan blue, on a 64 by 64 grid.",
   },
   hero: {
     title: "The cops mark",
-    lead: "The mark of the live cops site, kept as it is: a shield with a command prompt (`>_`) cut out of it, in one colour, on a 64 by 64 grid.",
+    lead: "The mark of cops, from the shared Efolusi brand set: a police cap with a star, on a 64 by 64 grid. A blue box holds it in the header, the browser tab and an app tile; the plain mark takes the page's ink in the footer and the docs.",
   },
   sheet: {
     title: "Mark, lockup and sizes",
@@ -21,11 +21,11 @@ export type LogoCopy = typeof en
 const id: LogoCopy = {
   meta: {
     title: "Logo cops",
-    description: "Logo resmi cops: perisai dengan prompt perintah yang terpotong di dalamnya.",
+    description: "Logo cops dari set merek Efolusi bersama: topi polisi dengan bintang, berwarna biru pindaian, pada kisi 64 kali 64.",
   },
   hero: {
     title: "Logo cops",
-    lead: "Logo situs cops yang sudah ada, dipakai apa adanya: perisai dengan prompt perintah (`>_`) yang terpotong di dalamnya, satu warna, pada kisi 64 kali 64.",
+    lead: "Logo cops dari set merek Efolusi bersama: topi polisi dengan bintang, pada kisi 64 kali 64. Kotak biru memuatnya di header, tab peramban, dan ubin aplikasi; logo polosnya mengambil warna tinta halaman di footer dan dokumentasi.",
   },
   sheet: {
     title: "Logo, gabungan logo dan nama, serta ukurannya",

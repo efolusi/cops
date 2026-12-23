@@ -5,10 +5,19 @@ import { COPS_VERSION } from "./site/version"
  * test/addresses.test.ts keeps every link of the pages on a host that answers.
  */
 export const SITE_HOST = "cops.efolusi.com"
+/** The site's own origin, for canonical @ids in the structured data (never the preview host). */
+export const SITE_ORIGIN = `https://${SITE_HOST}`
+
+/** The company origin and the shared structured-data @ids every Efolusi site points to (search-json-ld-note.md). */
+export const EFOLUSI_ORIGIN = "https://efolusi.com"
+export const ORG_ID = `${EFOLUSI_ORIGIN}/#organization`
+export const HOLDER_ID = `${EFOLUSI_ORIGIN}/#holder`
 
 /** Where the command line lives. */
 export const REPO_URL = "https://github.com/sgnd/cops"
 export const SECURITY_URL = `${REPO_URL}/blob/main/SECURITY.md`
+/** The free-software licence of the command line (AGPL-3.0), for the structured data. */
+export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`
 export const RELEASES_URL = `${REPO_URL}/releases`
 /** The release the pages describe (COPS_VERSION), and one of its files, as the release workflow names them. */
 export const RELEASE_URL = `${RELEASES_URL}/tag/${COPS_VERSION}`

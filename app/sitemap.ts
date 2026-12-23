@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { LANGS, PAGES, pathOf } from "@/lib/site/i18n"
 import { PRODUCTION_HOST, isProductionHost } from "@/lib/seo/hosts"
+import { CONTENT_MODIFIED } from "@/lib/seo/content-dates"
 
 /**
  * Every page a visitor can read, in both languages. Each entry names both languages as alternates, as the page
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.flatMap((page) =>
     LANGS.map((lang) => ({
       url: url(pathOf(lang, page)),
+      // The day the page's content last changed (lib/seo/content-dates.ts), not the build day.
+      lastModified: CONTENT_MODIFIED[page as Exclude<typeof page, "states">],
       changeFrequency: "weekly" as const,
       priority: page === "index" ? 1 : 0.8,
       alternates: { languages: { en: url(pathOf("en", page)), id: url(pathOf("id", page)) } },

@@ -8,7 +8,7 @@ const en = {
   meta: {
     title: "cops: one security check for what you build and run",
     description:
-      "cops finds leaked keys, vulnerable packages, risky CI jobs, Dockerfile mistakes and services anyone can reach. One list of findings and one pass or fail, on your own machine, for you and your AI agent.",
+      "cops finds leaked keys, vulnerable packages, risky CI jobs and Docker mistakes, then gives one pass or fail — on your own machine, no account.",
     card: "One security check for what you build and run",
   },
   hero: {
@@ -168,7 +168,7 @@ const id: IndexCopy = {
   meta: {
     title: "cops: satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
     description:
-      "cops menemukan kunci bocor, paket rentan, job CI berisiko, kesalahan Dockerfile, dan layanan yang terbuka untuk siapa saja. Satu daftar temuan, satu jawaban lolos atau gagal, di komputer Anda sendiri.",
+      "cops menemukan kunci bocor, paket rentan, job CI berisiko dan salah atur Docker, lalu memberi satu jawaban lolos atau gagal — di komputer Anda, tanpa akun.",
     card: "Satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
   },
   hero: {

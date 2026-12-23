@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { Icon, type IconName } from "@efolusi/meridian/icons/Icon"
 import { COPY_STATUS_ID } from "./copy-button"
 import { useTheme } from "@/components/shared/theme-provider"
-import { MARK_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
+import { BoxMark } from "@/components/shared/brand-mark"
 import { REPO_URL } from "@/lib/addresses"
 import { COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
 
@@ -16,10 +16,10 @@ function Glyph({ name, size = 16 }: { name: string; size?: 16 | 20 }) {
 }
 
 /**
- * The header of every page: the skip link first, the name, the five pages, the theme switch, the other
- * language, GitHub and Download. On a phone the pages and the actions move into a menu: a real button that
- * says whether it is open, closed again by Escape, which gives the focus back to the button.
- * Plain anchors, so a click to another page or the other language is a full page load.
+ * The header of every page: the skip link first, the name, the five pages, then the actions in one order on
+ * every page — the other language, the theme switch, GitHub and Download. On a phone the pages and the actions
+ * move into a menu: a real button that says whether it is open, closed again by Escape, which gives the focus
+ * back to the button. Plain anchors, so a click to another page or the other language is a full page load.
  */
 export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
   const t = COMMON[lang]
@@ -68,9 +68,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
         <p id={COPY_STATUS_ID} role="status" aria-live="polite" className="sr" />
         <a className="logo" href={pathOf(lang, "index")} aria-label={t.home}>
           <span className="mark">
-            <svg viewBox={MARK_VIEWBOX} width={28} height={28} aria-hidden="true" focusable="false">
-              <path fill="currentColor" fillRule="evenodd" d={MARK_PATH} />
-            </svg>
+            <BoxMark size={28} />
           </span>
           cops
         </a>
@@ -78,6 +76,9 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
           {links}
         </nav>
         <div className="head-actions">
+          <a className="icon-btn lang-btn hide-s" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other} aria-label={t.otherLang.label}>
+            <Glyph name="globe" />
+          </a>
           <button className="icon-btn theme-btn hide-s" type="button" aria-label={t.toDark} aria-pressed={dark} onClick={switchTheme}>
             <span className="sun">
               <Glyph name="sun" />
@@ -103,14 +104,6 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
         <div className="wrap">
           <nav aria-label={t.nav.label}>{links}</nav>
           <div className="mnav-actions">
-            <a className="btn btn-primary" href={pathOf(lang, "download")}>
-              <Glyph name="download" />
-              {t.downloadCops}
-            </a>
-            <a className="btn btn-secondary" href={REPO_URL}>
-              <Glyph name="github" />
-              {t.source}
-            </a>
             <a className="btn btn-secondary" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other}>
               <Glyph name="globe" />
               {t.otherLang.label}
@@ -119,6 +112,14 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
               <Glyph name={dark ? "sun" : "moon"} />
               {dark ? t.toLight : t.toDark}
             </button>
+            <a className="btn btn-secondary" href={REPO_URL}>
+              <Glyph name="github" />
+              {t.source}
+            </a>
+            <a className="btn btn-primary" href={pathOf(lang, "download")}>
+              <Glyph name="download" />
+              {t.downloadCops}
+            </a>
           </div>
         </div>
       </div>

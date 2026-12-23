@@ -24,6 +24,13 @@ function card(lang: Lang) {
  */
 export const RELEASE_SHA = process.env.RELEASE_SHA || "dev"
 
+/**
+ * The release of the logo files, carried as `?v=` on every icon address so a browser fetches the new icons after a
+ * logo change instead of a cached old one. Bump it when the files in public/ (favicon.ico, icon.svg, the PNGs)
+ * change (search-json-ld-note.md, "Favicons").
+ */
+export const ICON_VERSION = "2026-12-24"
+
 /** Metadata every page of one root layout starts from (title template, icons, the social card, the release marker). */
 export function siteMetadata(lang: Lang): Metadata {
   const { description } = INDEX[lang].meta
@@ -32,10 +39,15 @@ export function siteMetadata(lang: Lang): Metadata {
     title: { default: "cops", template: "%s | cops" },
     description,
     other: { release: RELEASE_SHA },
+    manifest: "/manifest.webmanifest",
     icons: {
-      icon: "/icon.svg",
-      // Setting `icons` replaces the file-convention tags, so app/apple-icon.png has to be listed here or iOS never sees it.
-      apple: "/apple-icon.png",
+      // The favicon set built from the box logo in efolusi/efolusi (public/). The ICO answers /favicon.ico at the
+      // root too, for readers that ask for that path; sizes="32x32" on it keeps SVG-capable browsers on icon.svg.
+      icon: [
+        { url: `/favicon.ico?v=${ICON_VERSION}`, sizes: "32x32" },
+        { url: `/icon.svg?v=${ICON_VERSION}`, type: "image/svg+xml" },
+      ],
+      apple: `/apple-touch-icon.png?v=${ICON_VERSION}`,
     },
     openGraph: { type: "website", locale: OG_LOCALE[lang], url: pathOf(lang, "index"), siteName: "cops", title: "cops", description, images: [card(lang)] },
     twitter: { card: "summary_large_image", title: "cops", description, images: [OG_PATHS[lang]] },

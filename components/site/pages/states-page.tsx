@@ -132,7 +132,7 @@ export function StatesPage({ lang }: { lang: Lang }) {
                   <I name="check" size={12} />
                   {t.available}
                 </span>
-                <span className="badge badge-accent">{c.sample}</span>
+                <span className="badge badge-accent">3 medium</span>
                 <span className="badge badge-blue">cops blue check</span>
                 <span className="badge badge-red">cops red check</span>
               </div>

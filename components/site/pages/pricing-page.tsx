@@ -40,9 +40,7 @@ export function PricingPage({ lang }: { lang: Lang }) {
         <h3 className="t-h3">{p.name}</h3>
         <Soon lang={lang} />
       </div>
-      <div className="price">
-        {p.price} <span className="badge badge-accent">{c.sample}</span>
-      </div>
+      <div className="price">{p.price}</div>
       <p className="per">{p.per}</p>
       <Ticks small items={p.points.map((x, k) => [icons[k], x])} />
       <a className="btn btn-secondary" href="#h-table">

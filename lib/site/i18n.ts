@@ -59,7 +59,6 @@ const EN = {
     notCopied: "Not copied",
     pause: "Pause motion",
     soon: "Coming soon",
-    sample: "Sample price",
     footer: {
       tagline: "One command line for the security of what you build and run, for you and your AI agent.",
       family: "Also from Efolusi for security and servers:",
@@ -101,7 +100,6 @@ const ID: typeof EN = {
     notCopied: "Tidak tersalin",
     pause: "Jeda gerakan",
     soon: "Segera hadir",
-    sample: "Harga contoh",
     footer: {
       tagline: "Satu baris perintah untuk keamanan apa yang Anda bangun dan jalankan, untuk Anda dan agen AI Anda.",
       family: "Juga dari Efolusi untuk keamanan dan server:",

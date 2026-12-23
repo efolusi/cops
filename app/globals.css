@@ -677,8 +677,7 @@ summary:focus-visible,
   height: 72px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 0;
 }
 .logo {
   display: flex;
@@ -699,6 +698,8 @@ summary:focus-visible,
 .nav-links {
   display: flex;
   gap: 4px;
+  /* the menu stands at the left, 32 px after the wordmark */
+  margin-left: 32px;
 }
 .nav-links a {
   height: 40px;
@@ -720,6 +721,8 @@ summary:focus-visible,
   display: flex;
   gap: 8px;
   align-items: center;
+  /* the tools stay at the right */
+  margin-left: auto;
 }
 .icon-btn {
   width: 40px;
@@ -1203,44 +1206,6 @@ html:not([data-theme]) .menu-btn {
   display: none;
 }
 
-/* the motion pause of a picture */
-.pause {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-card);
-  color: var(--text-primary);
-  font: 600 var(--text-md) / 1 var(--font-sans);
-  transition: transform var(--dur-fast) var(--ease-enter);
-}
-.pause:active {
-  transform: scale(0.96);
-}
-.pause .i {
-  width: 16px;
-  height: 16px;
-}
-.pause .play {
-  display: none;
-}
-.pause[aria-pressed="true"] .play {
-  display: inline-flex;
-}
-.pause[aria-pressed="true"] .pz {
-  display: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pause {
-    display: none;
-  }
-}
 
 @media (max-width: 900px) {
   .ph-grid {
@@ -1358,9 +1323,6 @@ html:not([data-theme]) .menu-btn {
     min-height: 44px;
     min-width: 44px;
   }
-  .pause {
-    height: 44px;
-  }
   .art-words {
     display: flex;
     flex-wrap: wrap;
@@ -1382,7 +1344,8 @@ html:not([data-theme]) .menu-btn {
 }
 
 /* motion: one entrance, the scan sweep on the pictures, hover lift on linked cards, press on buttons.
-   Every picture's motion runs once and is still within 5 s (WCAG 2.2.2); the hero also has a pause. */
+   Every picture's motion runs once and is still within 5 s on its finished frame (WCAG 2.2.2); it plays again
+   when the visitor points at the picture, focuses it or scrolls it back into view (components/site/motion-replay.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   html.m-enter [data-enter] .enter {
     animation: enter 600ms var(--ease-enter) both;
@@ -1425,11 +1388,6 @@ html:not([data-theme]) .menu-btn {
   }
   .flag.d4 {
     animation-delay: 2.4s;
-  }
-  .paused .scan-beam,
-  .paused .probe,
-  .paused .flag {
-    animation-play-state: paused;
   }
 }
 @keyframes enter {

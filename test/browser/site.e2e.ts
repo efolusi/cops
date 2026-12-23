@@ -295,3 +295,96 @@ describe("the page at phone width", () => {
   })
 })
 
+describe("the home hero on a tall window", () => {
+  // Seen: on a 1440x1300 window the hero stretched to fill the viewport, leaving ~500 px of empty page below its
+  // content before the next section. The hero fills the first screen on a normal monitor but is capped, so its box
+  // never runs far past its content. The empty band below the content (its bottom padding) stays small at any height.
+  it("leaves no void below its content", async () => {
+    const TALL = 1300
+    for (const lang of LANGS) {
+      for (const theme of THEMES) {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme })
+        try {
+          await tab.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: TALL, deviceScaleFactor: 1, mobile: false })
+          const at = `${pathOf(lang, "index")} 1440x${TALL} ${theme}`
+          const r = await tab.ev<{ heroHeight: number; void: number }>(`(() => {
+            const hero = document.querySelector('.pg-index .hero');
+            const wrap = hero.querySelector(':scope > .wrap');
+            const hb = hero.getBoundingClientRect(), wb = wrap.getBoundingClientRect();
+            return { heroHeight: Math.round(hb.height), void: Math.round(hb.bottom - wb.bottom) };
+          })()`)
+          // The hero box tracks its content: below the content sits only its bottom padding (72 px) plus a little
+          // slack, never the old ~500 px void from min-height stretching to a tall viewport. The hero's own height
+          // may be larger when the content is taller (a longer language), which is content, not a stretch.
+          expect(r.void, `${at}: ${r.void}px of empty page below the hero content (hero ${r.heroHeight}px tall)`).toBeLessThanOrEqual(140)
+        } finally {
+          await tab.close()
+        }
+      }
+    }
+  })
+})
+
+describe("the picture motion", () => {
+  // These read the motion itself, so they open with motion on (the other tests read a still page).
+  const MOTION_PAGES: Page[] = [...PAGES, "states"]
+  async function onMotion(check: (tab: Tab, at: string) => Promise<void>) {
+    for (const lang of LANGS) {
+      for (const page of MOTION_PAGES) {
+        const tab = await chrome.open(SITE + pathOf(lang, page), { width: 1440, theme: "light", motion: true })
+        try {
+          await check(tab, `${pathOf(lang, page)} 1440px`)
+        } finally {
+          await tab.close()
+        }
+      }
+    }
+  }
+
+  // The pause button is gone (owner 2026-12-24); the motion meets WCAG 2.2.2 on its own. Every animated part of a
+  // picture runs a finite number of times and comes to rest within 5 s of the page load. Checked by the stylesheet
+  // the browser computed, so a later edit that makes a part loop or run past 5 s is caught.
+  it("runs once and rests within 5 s on every page", async () => {
+    let seen = 0
+    await onMotion(async (tab, at) => {
+      const parts = await tab.ev<{ sel: string; iterations: string; total: number }[]>(`[...document.querySelectorAll('[data-motion] .scan-beam, [data-motion] .probe, [data-motion] .flag')].map((p) => {
+        const cs = getComputedStyle(p);
+        const ms = (v) => v.split(',').map((s) => (s.trim().endsWith('ms') ? parseFloat(s) : parseFloat(s) * 1000));
+        const dur = Math.max(...ms(cs.animationDuration)), del = Math.max(...ms(cs.animationDelay));
+        return { sel: p.getAttribute('class'), iterations: cs.animationIterationCount, total: dur + del };
+      })`)
+      for (const p of parts) {
+        seen++
+        expect(p.iterations, `${at}: "${p.sel}" loops (${p.iterations}) instead of running once`).not.toContain("infinite")
+        expect(p.total, `${at}: "${p.sel}" rests after ${p.total}ms, past 5 s`).toBeLessThanOrEqual(5000)
+      }
+    })
+    expect(seen, "no animated picture part was found with motion on").toBeGreaterThan(0)
+  })
+
+  // Seen in the old design: the only way to replay the motion was to reload. It now plays again when the visitor
+  // points at the picture or focuses it (and on scroll back into view, the same path). After the motion has rested,
+  // a hover and a focus each start it over.
+  it("plays again on hover and on focus", async () => {
+    let checked = 0
+    await onMotion(async (tab, at) => {
+      const has = await tab.ev<boolean>(`!!document.querySelector('[data-motion] .scan-beam, [data-motion] .probe, [data-motion] .flag')`)
+      if (!has) return
+      for (const how of ["pointerenter", "focusin"]) {
+        const running = await tab.ev<boolean>(`(async () => {
+          const fig = [...document.querySelectorAll('[data-motion]')].find((f) => f.querySelector('.scan-beam, .probe, .flag'));
+          for (const a of fig.getAnimations({ subtree: true })) a.finish();
+          const Ctor = '${how}' === 'focusin' ? FocusEvent : PointerEvent;
+          fig.dispatchEvent(new Ctor('${how}', { bubbles: true }));
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const parts = fig.querySelectorAll('.scan-beam, .probe, .flag');
+          return [...parts].some((p) => p.getAnimations().some((a) => a.playState === 'running'));
+        })()`)
+        expect(running, `${at}: the motion did not replay on ${how}`).toBe(true)
+        checked++
+      }
+    })
+    expect(checked, "no page with motion was checked for replay").toBeGreaterThan(0)
+  })
+})
+

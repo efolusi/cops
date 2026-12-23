@@ -13,7 +13,7 @@ const CHROME_PATHS: Record<string, string> = {
 
 type Message = { id?: number; method?: string; params?: Record<string, unknown>; sessionId?: string; result?: unknown; error?: { message: string } }
 
-export type View = { width: number; theme: "light" | "dark" }
+export type View = { width: number; theme: "light" | "dark"; motion?: boolean }
 
 export class Tab {
   constructor(
@@ -115,7 +115,8 @@ export class Chrome {
     await tab.send("Emulation.setEmulatedMedia", {
       features: [
         { name: "prefers-color-scheme", value: view.theme },
-        { name: "prefers-reduced-motion", value: "reduce" },
+        // Most tests read a still page, so motion is off by default; a test that reads the motion itself asks for it.
+        { name: "prefers-reduced-motion", value: view.motion ? "no-preference" : "reduce" },
       ],
     })
     const loaded = new Promise<void>((resolve) => {

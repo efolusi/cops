@@ -153,24 +153,6 @@ export function StatesPage({ lang }: { lang: Lang }) {
                     <I name="moon" />
                   </span>
                 </span>
-                <span className="pause" aria-pressed="false">
-                  <span className="pz">
-                    <I name="pause" />
-                  </span>
-                  <span className="play">
-                    <I name="play" />
-                  </span>
-                  {c.pause}
-                </span>
-                <span className="pause" aria-pressed="true">
-                  <span className="pz">
-                    <I name="pause" />
-                  </span>
-                  <span className="play">
-                    <I name="play" />
-                  </span>
-                  {c.pause}
-                </span>
               </div>
             </div>
             <div className="card wide">

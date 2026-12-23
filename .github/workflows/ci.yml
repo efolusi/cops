@@ -40,7 +40,7 @@ jobs:
           curl --proto '=https' --tlsv1.2 -fsSLO "$base/cops_linux_amd64.tar.gz"
           curl --proto '=https' --tlsv1.2 -fsSLO "$base/checksums.txt"
           sha256sum --ignore-missing --strict -c checksums.txt
-          tar --no-same-owner -xzf cops_linux_amd64.tar.gz cops
+          tar --no-same-owner -xzf cops_linux_amd64.tar.gz ./cops
       - run: pnpm test
         env:
           COPS_BIN: ${{ github.workspace }}/cops-cli/cops

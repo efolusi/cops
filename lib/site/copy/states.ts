@@ -98,7 +98,7 @@ const id: StatesCopy = {
     head: ["Gerakan", "Yang bergerak", "Durasi dan easing", "Gerakan dikurangi"],
     rows: [
       ["Masuknya hero", "Judul: naik 12 px, tampak sejak bingkai pertama (judul adalah gambar terbesar); paragraf pembuka, tombol, baris pasang, dan fakta: opasitas, naik 12 px, blur 4 px; berjarak 100 ms", "600 ms, cubic-bezier(.22,1,.36,1), sekali saat dimuat", "Langsung tampil"],
-      ["Sapuan pindaian", "Sinar biru melintasi berkas; bendera temuan naik setelahnya", "3,2 detik, sekali, lalu diam; main lagi saat ditunjuk, difokuskan, atau tergulir kembali ke layar", "Bingkai diam"],
+      ["Sapuan pindaian", "Sinar biru melintasi file; bendera temuan naik setelahnya", "3,2 detik, sekali, lalu diam; main lagi saat ditunjuk, difokuskan, atau tergulir kembali ke layar", "Bingkai diam"],
       ["Probe merah", "Garis putus-putus berjalan dari probe ke port", "2,8 detik linear, sekali", "Garis diam"],
       ["Kursor terminal", 'Kursor setelah "Type the host name to go on:"', "Berkedip empat kali, lalu diam terlihat", "Tidak berkedip"],
       ["Pernyataan (momen utama)", 'Kata berubah dari setengah tinta ke tinta saat barisnya melintasi layar; "izin" menjadi biru pindaian', "Mengikuti gulir, 160 ms per warna kata", "Semua kata bertinta"],

@@ -87,7 +87,7 @@ const id: PricingCopy = {
       badge: "Tersedia sekarang",
       price: "$0",
       per: "Baris perintahnya, untuk setiap orang dan setiap perusahaan, selamanya",
-      points: ["Pemeriksaan biru: rahasia, riwayat git, paket, Dockerfile, berkas CI", "Pemeriksaan merah untuk host yang boleh Anda uji", "Gerbang, kode keluar, dan jawaban JSON untuk agen", "macOS, Linux, dan Windows, AGPL-3.0"],
+      points: ["Pemeriksaan biru: rahasia, riwayat git, paket, Dockerfile, file CI", "Pemeriksaan merah untuk host yang boleh Anda uji", "Gerbang, kode keluar, dan jawaban JSON untuk agen", "macOS, Linux, dan Windows, AGPL-3.0"],
     },
     pro: {
       name: "Pro",
@@ -111,7 +111,7 @@ const id: PricingCopy = {
     no: "Tidak",
     groups: ["Pemeriksaan, di baris perintah", "Terkelola", "Tim"],
     rows: {
-      checks: ["Pemeriksaan biru atas berkas dan riwayat git", "Pemeriksaan merah atas host yang boleh Anda uji", "Gerbang, kode keluar, dan JSON untuk agen", "AI dengan kunci Anda sendiri"],
+      checks: ["Pemeriksaan biru atas file dan riwayat git", "Pemeriksaan merah atas host yang boleh Anda uji", "Gerbang, kode keluar, dan JSON untuk agen", "AI dengan kunci Anda sendiri"],
       hosted: ["Pemeriksaan terjadwal, dengan peringatan", "Riwayat dan banyak repositori dalam satu layar", "Perbaikan oleh AI, dibuka sebagai pull request", "Permukaan serangan dipantau setelah domain terbukti milik Anda"],
       team: ["Tugaskan temuan, pelacak isu, peran", "Orang kedua menyetujui pengecualian", "Pengecualian disetujui dari iPhone atau iPad"],
     },

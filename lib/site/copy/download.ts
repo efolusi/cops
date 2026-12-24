@@ -42,23 +42,23 @@ export type DownloadCopy = typeof en
 const id: DownloadCopy = {
   meta: {
     title: "Unduh cops untuk macOS, Linux, dan Windows",
-    description: `Unduh cops ${COPS_VERSION}: satu berkas untuk macOS, Linux, atau Windows, dicek dengan SHA-256-nya.`,
+    description: `Unduh cops ${COPS_VERSION}: satu file untuk macOS, Linux, atau Windows, dicek dengan SHA-256-nya.`,
   },
   hero: {
     title: "Unduh cops",
-    lead: "Satu berkas untuk sistem Anda, tanpa Go dan tanpa build. Skrip pemasang mengecek SHA-256-nya dengan rilis sebelum menaruh `cops` di `~/.local/bin`.",
+    lead: "Satu file untuk sistem Anda, tanpa Go dan tanpa build. Skrip pemasang mengecek SHA-256-nya dengan rilis sebelum menaruh `cops` di `~/.local/bin`.",
     words: ["cops_linux_amd64", "SHA-256 ok", "macOS", "Linux", "Windows"],
   },
   ways: {
     title: "Tiga cara memasang cops",
-    unix: { title: "macOS dan Linux", body: `Baris di atas memasang ${COPS_VERSION}, arsip untuk sistem Anda, arm64 atau amd64. \`COPS_VERSION\` menyebut rilisnya, \`COPS_INSTALL_DIR\` map lain. Untuk membaca skripnya dulu, unduh, baca, lalu jalankan:` },
-    windows: { title: "Windows", body: "Unduh `cops_windows_amd64.zip` dari rilisnya dan taruh `cops.exe` di map yang ada di `PATH` Anda.", open: "Buka halaman rilis" },
+    unix: { title: "macOS dan Linux", body: `Baris di atas memasang ${COPS_VERSION}, arsip untuk sistem Anda, arm64 atau amd64. \`COPS_VERSION\` menyebut rilisnya, \`COPS_INSTALL_DIR\` folder lain. Untuk membaca skripnya dulu, unduh, baca, lalu jalankan:` },
+    windows: { title: "Windows", body: "Unduh `cops_windows_amd64.zip` dari rilisnya dan taruh `cops.exe` di folder yang ada di `PATH` Anda.", open: "Buka halaman rilis" },
     source: { title: "Dari kode sumber", body: "Dengan versi Go yang disebut `go.mod`. Programnya `bin/cops`; `cops version` menyebut bahwa itu build pengembangan." },
     packages: "Paket",
     managers: ["Homebrew", "apt dan rpm", "winget"],
   },
   files: {
-    title: "Berkas sebuah rilis",
+    title: "File sebuah rilis",
     lead: "Setiap rilis punya lima arsip ini dan `checksums.txt` berisi SHA-256 masing-masing.",
     head: ["Sistem", "Prosesor", "Arsip"],
     rows: [
@@ -72,7 +72,7 @@ const id: DownloadCopy = {
   first: {
     title: "Setelah terpasang: tiga perintah",
     lead: "Pemeriksaan pertama di komputer baru belum punya data peringatan, dan gerbang gagal sampai Anda mengunduhnya sekali (sekitar 300 MB).",
-    steps: ["Lihat versinya", "Unduh data peringatan", "Periksa sebuah map"],
+    steps: ["Lihat versinya", "Unduh data peringatan", "Periksa sebuah folder"],
   },
 }
 

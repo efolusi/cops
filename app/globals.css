@@ -711,6 +711,10 @@ summary:focus-visible,
 .cops-fg {
   fill: var(--cops-box-fg);
 }
+/* The no-box mark (components/site/parts.tsx, brand-mark.tsx): its own brand blue, theme-aware, not page ink. */
+.cops-mark {
+  fill: var(--cops-box-bg);
+}
 .nav-links {
   display: flex;
   gap: 4px;
@@ -759,16 +763,45 @@ summary:focus-visible,
 .icon-btn:active {
   transform: scale(0.96);
 }
-/* The language button is an anchor in the icon-btn shape: a full page load to the other language. */
+/* The language button is an anchor in the icon-btn shape, widened to hold the globe and the other language's
+   two-letter code (EN or ID): a full page load to the other language. */
 .lang-btn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
   text-decoration: none;
+  transition:
+    transform var(--dur-fast) var(--ease-enter),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+.lang-btn:active {
+  transform: scale(0.96);
+}
+.lang-code {
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  letter-spacing: 0.02em;
 }
 .icon-btn .i {
   width: 18px;
   height: 18px;
 }
+.lang-btn .i {
+  width: 18px;
+  height: 18px;
+}
 @media (hover: hover) {
   .icon-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+  .lang-btn:hover {
     color: var(--text-primary);
     border-color: var(--border-hover);
   }

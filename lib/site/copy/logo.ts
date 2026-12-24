@@ -6,7 +6,7 @@ const en = {
   },
   hero: {
     title: "The cops mark",
-    lead: "The mark of cops, from the shared Efolusi brand set: a police cap with a star, on a 64 by 64 grid. A blue box holds it in the header, the browser tab and an app tile; the plain mark takes the page's ink in the footer and the docs.",
+    lead: "The mark of cops, from the shared Efolusi brand set: a police cap with a star, on a 64 by 64 grid. A blue box holds it in the header, the browser tab and an app icon; the plain mark is its own blue in the footer and the docs.",
   },
   sheet: {
     title: "Mark, lockup and sizes",
@@ -25,7 +25,7 @@ const id: LogoCopy = {
   },
   hero: {
     title: "Logo cops",
-    lead: "Logo cops dari set merek Efolusi bersama: topi polisi dengan bintang, pada kisi 64 kali 64. Kotak biru memuatnya di header, tab peramban, dan ubin aplikasi; logo polosnya mengambil warna tinta halaman di footer dan dokumentasi.",
+    lead: "Logo cops dari set merek Efolusi bersama: topi polisi dengan bintang, pada kisi 64 kali 64. Kotak biru memuatnya di header, tab browser, dan ikon aplikasi; logo polosnya memakai birunya sendiri di footer dan dokumentasi.",
   },
   sheet: {
     title: "Logo, gabungan logo dan nama, serta ukurannya",

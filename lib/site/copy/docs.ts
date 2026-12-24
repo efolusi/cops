@@ -71,9 +71,9 @@ const id: DocsCopy = {
     openRoadmap: "Buka yang segera hadir",
     items: [
       ["first-steps", "Langkah pertama", "Mengapa pemeriksaan pertama membuat gerbang gagal, dan satu perintah yang memperbaikinya."],
-      ["what-works-today", "Yang dibaca setiap pemeriksaan", "Rahasia, riwayat git, berkas paket delapan pengelola paket, Dockerfile, dan berkas CI."],
-      ["advisory-data", "Data peringatan", "Delapan berkas publik yang diunduh `cops update --data`, dan cara bekerja tanpa jaringan."],
-      ["what-cops-reads-beside-the-manifest-and-when-it-says-unresolved", "Saat paket tidak bisa dipastikan", "Berkas pengaturan yang dibaca cops di samping lockfile, dan kapan cops menolak menebak."],
+      ["what-works-today", "Yang dibaca setiap pemeriksaan", "Rahasia, riwayat git, file paket delapan pengelola paket, Dockerfile, dan file CI."],
+      ["advisory-data", "Data peringatan", "Delapan file publik yang diunduh `cops update --data`, dan cara bekerja tanpa jaringan."],
+      ["what-cops-reads-beside-the-manifest-and-when-it-says-unresolved", "Saat paket tidak bisa dipastikan", "File pengaturan yang dibaca cops di samping lockfile, dan kapan cops menolak menebak."],
       ["what-v100-keeps-stable", "Yang dijaga tetap oleh v1.0.0", "Perintah, field, nama, dan kode keluar yang hanya bertambah sampai 2.0.0."],
     ],
     roadmap: ["Segera hadir", "Pemeriksaan yang datang berikutnya, sesuai urutannya, dan yang tidak akan dilakukan cops."],
@@ -83,7 +83,7 @@ const id: DocsCopy = {
     lead: "Tingkat menyebut apa yang boleh dilakukan sebuah perintah. `cops schema` mencetak daftar ini; `--help` setelah perintah menyebut flag-nya.",
     head: ["Perintah", "Tingkat", "Fungsinya"],
     rows: [
-      ["cops blue check [FOLDER]", "change", "Memeriksa map dari dalam"],
+      ["cops blue check [FOLDER]", "change", "Memeriksa folder dari dalam"],
       ["cops red check HOST", "person", "Bertanya ke layanan sebuah host"],
       ["cops update --data", "safety", "Mengunduh data peringatan"],
       ["cops version", "read", "Versi dan commit-nya"],

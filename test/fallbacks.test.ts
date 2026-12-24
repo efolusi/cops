@@ -65,7 +65,7 @@ describe("no script", () => {
 describe("words that say one thing", () => {
   it("says package files, not lockfiles, where the page counts eight package managers: Maven's pom.xml is no lockfile", () => {
     expect(DOCS.en.guides.items[1][2]).toContain("the package files of eight package managers")
-    expect(DOCS.id.guides.items[1][2]).toContain("berkas paket delapan pengelola paket")
+    expect(DOCS.id.guides.items[1][2]).toContain("file paket delapan pengelola paket")
     for (const lang of ["en", "id"] as const) expect(DOCS[lang].guides.items[1][2], lang).not.toMatch(/lockfiles? (of )?(eight|delapan)/)
   })
 

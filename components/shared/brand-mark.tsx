@@ -4,8 +4,9 @@
  * redrawn here.
  *
  * Two forms, as the brand rule says (search-json-ld-note.md, and the sites' use):
- * - The no-box mark (MARK_PATH): one colour, inked in var(--ink)/currentColor, for the footer, the docs
- *   and the logo sheet. Four closed shapes: the cap outline, the brim band, the star and the strap band.
+ * - The no-box mark (MARK_PATH): one colour, the brand blue (.cops-mark: #1F5FA8 light, #6FA8E6 dark, the
+ *   --cops-box-bg token), for the footer, the docs and the logo sheet. Four closed shapes: the cap outline,
+ *   the brim band, the star and the strap band.
  * - The box mark (BOX_PATH + BOX_MARK_PATH): the rounded blue container with the cap cut out of it, for the
  *   header, the browser tab (public/icon.svg) and the social card (lib/site/og-card.tsx). Two colours that
  *   follow the theme: the scan blue box with a cream cap on a light device, a lighter blue box with a cocoa
@@ -34,15 +35,15 @@ export const BOX_BG_DARK = "#6FA8E6"
 export const BOX_FG_DARK = "#14202C"
 
 /**
- * The no-box mark, one colour. Decorative: the wordmark text next to it carries the name, so it is
- * aria-hidden. Its size is the width and height of the svg: no style attribute, because the page's CSP
- * allows styles from its own files only (style-src 'self', next.config.mjs).
+ * The no-box mark, one colour: the brand blue through the class .cops-mark (theme-aware, app/globals.css),
+ * so it keeps to the CSP (style-src 'self', next.config.mjs). Decorative: the wordmark text next to it
+ * carries the name, so it is aria-hidden. Its size is the width and height of the svg.
  */
 export function BrandMark({ size = 24 }: { size?: number }) {
   return (
     <span aria-hidden="true" className="kl-mark">
-      <svg viewBox={MARK_VIEWBOX} width={size} height={size} fill="currentColor" focusable="false">
-        <path d={MARK_PATH} fillRule="evenodd" clipRule="evenodd" />
+      <svg viewBox={MARK_VIEWBOX} width={size} height={size} focusable="false">
+        <path className="cops-mark" d={MARK_PATH} fillRule="evenodd" clipRule="evenodd" />
       </svg>
     </span>
   )

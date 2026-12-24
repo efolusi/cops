@@ -71,8 +71,8 @@ const id: SecurityCopy = {
     title: "Empat aturan yang dijaga cops",
     items: [
       ["Nilai rahasia tidak pernah ditampilkan", "cops tidak pernah mencetak, menyimpan, atau mengirim nilai kunci yang ditemukannya. Sidik jari yang menyebutnya."],
-      ["Pemeriksaan yang gagal tetap kegagalan", "Pemindai yang gagal, atau harus melewatkan sebuah berkas, dilaporkan gagal dan membuat gerbang gagal."],
-      ["Tidak ada yang keluar dari komputer Anda", "Pemeriksaan biru tidak melakukan panggilan jaringan. Kode dan temuan Anda tetap di map Anda dan di `~/.cops`."],
+      ["Pemeriksaan yang gagal tetap kegagalan", "Pemindai yang gagal, atau harus melewatkan sebuah file, dilaporkan gagal dan membuat gerbang gagal."],
+      ["Tidak ada yang keluar dari komputer Anda", "Pemeriksaan biru tidak melakukan panggilan jaringan. Kode dan temuan Anda tetap di folder Anda dan di `~/.cops`."],
       ["Hanya yang boleh Anda uji", "Langkah yang menyentuh sebuah target perlu izin untuk target itu, dari manusia."],
     ],
   },
@@ -91,7 +91,7 @@ const id: SecurityCopy = {
   },
   data: {
     title: "Data publik yang diunduh cops",
-    lead: "`cops update --data` meminta berkas utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai. Pemeriksaan tidak pernah mengunduh sendiri.",
+    lead: "`cops update --data` meminta file utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai. Pemeriksaan tidak pernah mengunduh sendiri.",
     head: ["Data", "Sumber", "Lisensi"],
     rows: [
       ["Peringatan untuk Go, npm, Maven, PyPI, Packagist, dan crates.io, beserta malware yang dilaporkan", "OSV", "Menurut sumbernya, kebanyakan CC-BY 4.0 dan CC0"],
@@ -102,13 +102,13 @@ const id: SecurityCopy = {
   limits: {
     title: "Yang tidak akan dilakukan cops",
     lead: "cops membuktikan bahwa sebuah celah ada. cops tidak memakainya.",
-    items: ["Menebak kata sandi", "Berpindah dari satu mesin ke mesin berikutnya di dalam jaringan", "Menanam web shell, atau membuka shell di target", "Membaca data dari basis data", "Menjalankan serangan yang tidak dimulai oleh manusia", "Mencoba menjatuhkan layanan"],
+    items: ["Menebak kata sandi", "Berpindah dari satu mesin ke mesin berikutnya di dalam jaringan", "Menanam web shell, atau membuka shell di target", "Membaca data dari database", "Menjalankan serangan yang tidak dimulai oleh manusia", "Mencoba menjatuhkan layanan"],
     report: "Laporkan celah di cops",
     rows: [
       ["Caranya", "Secara privat, dari tab Security di sgnd/cops; tidak pernah lewat isu publik"],
       ["Diterima", "Dalam 3 hari kerja"],
       ["Penilaian pertama", "Dalam 10 hari kerja"],
-      ["Perbaikan dan pemberitahuan", "Disepakati bersama Anda, menurut tingkat keparahan"],
+      ["Perbaikan dan notifikasi", "Disepakati bersama Anda, menurut tingkat keparahan"],
     ],
   },
 }

@@ -65,16 +65,16 @@ const id: CompareCopy = {
   hero: {
     title: "cops di samping sekumpulan pemindai terpisah",
     lead: "Banyak tim menjalankan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah cops.",
-    words: ["rahasia", "riwayat", "paket", "Dockerfile", "berkas CI", "port", "satu gerbang"],
+    words: ["rahasia", "riwayat", "paket", "Dockerfile", "file CI", "port", "satu gerbang"],
   },
   two: {
     title: "Dua cara memeriksa satu repositori",
     byHand: {
       title: "Satu alat untuk tiap jenis pemeriksaan",
       points: [
-        "Satu alat untuk rahasia, satu untuk paket, satu untuk Dockerfile, satu untuk berkas CI, satu untuk port terbuka",
+        "Satu alat untuk rahasia, satu untuk paket, satu untuk Dockerfile, satu untuk file CI, satu untuk port terbuka",
         "Masing-masing dengan cara pasang, keluaran, dan kode keluarnya sendiri",
-        "Alat yang macet atau melewatkan berkas bisa terlihat sama dengan hasil bersih",
+        "Alat yang macet atau melewatkan file bisa terlihat sama dengan hasil bersih",
         "Agen yang punya shell bisa memindai host mana pun yang bisa dijangkaunya",
       ],
     },
@@ -88,11 +88,11 @@ const id: CompareCopy = {
     lead: "Kolom kanan adalah perintah cops dari README-nya.",
     head: ["Tugas", "Dengan alat terpisah", "Dengan cops"],
     rows: [
-      ["Kunci yang tertinggal di berkas", "Pemindai rahasia di atas map", "`cops blue check --only secret`"],
+      ["Kunci yang tertinggal di file", "Pemindai rahasia di atas folder", "`cops blue check --only secret`"],
       ["Kunci di riwayat git", "Pemindai yang sama lagi, dalam mode riwayatnya", "`cops blue check --history`; jawabannya menyebut commit pertama yang memuat kunci itu"],
-      ["Paket dengan celah yang sudah diketahui", "Pemindai dependensi per ekosistem, daring", "`cops blue check --only dependency`, luring, dengan data peringatan di komputer Anda"],
+      ["Paket dengan celah yang sudah diketahui", "Pemindai dependensi per ekosistem, daring", "`cops blue check --only dependency`, offline, dengan data peringatan di komputer Anda"],
       ["Paket yang berupa malware", "Alat yang membaca umpan malware yang dilaporkan", "Pemeriksaan yang sama; malware bertingkat critical dan ada di paling atas"],
-      ["Dockerfile dan berkas CI", "Linter untuk tiap format", "`cops blue check --only iac,workflow`"],
+      ["Dockerfile dan file CI", "Linter untuk tiap format", "`cops blue check --only iac,workflow`"],
       ["Layanan yang bisa dijangkau siapa saja", "Pemindai port dan skrip per layanan", "`cops red check HOST`; satu pertanyaan aman per port, tanpa login"],
       ["Satu jawaban lolos atau gagal di CI", "Skrip yang menggabungkan kode keluar", "Exit 0 atau 9 dari satu perintah"],
       ["Dibantu agen AI", "Beri agen setiap alat beserta flag-nya", "`COPS_AGENT=1`: satu jawaban JSON; pemeriksaan merah ke host lain menjawab `NEEDS_PERSON`"],
@@ -108,7 +108,7 @@ const id: CompareCopy = {
     },
     not: {
       title: "Yang tidak akan dilakukan cops",
-      items: ["Menebak kata sandi, atau berpindah dari satu mesin ke mesin berikutnya", "Menanam web shell, atau membaca data dari basis data", "Menjalankan serangan yang tidak dimulai manusia, atau mencoba menjatuhkan layanan", "Menguji sistem tanpa izin"],
+      items: ["Menebak kata sandi, atau berpindah dari satu mesin ke mesin berikutnya", "Menanam web shell, atau membaca data dari database", "Menjalankan serangan yang tidak dimulai manusia, atau mencoba menjatuhkan layanan", "Menguji sistem tanpa izin"],
     },
   },
 }

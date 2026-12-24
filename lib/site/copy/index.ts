@@ -181,8 +181,8 @@ const id: IndexCopy = {
     counts: ["1 critical", "2 high", "3 medium"],
   },
   reads: {
-    title: "Berkas yang dibaca cops di proyek Anda",
-    lead: "Tidak ada plugin yang perlu dipasang: tunjuk sebuah map, lalu cops menemukan lockfile, Dockerfile, dan berkas CI, dan membaca masing-masing dengan aturan pengelola paket atau CI-nya sendiri.",
+    title: "File yang dibaca cops di proyek Anda",
+    lead: "Tidak ada plugin yang perlu dipasang: tunjuk sebuah folder, lalu cops menemukan lockfile, Dockerfile, dan file CI, dan membaca masing-masing dengan aturan pengelola paket atau CI-nya sendiri.",
     blueTitle: "Yang dibaca tim biru",
     advisories: "Data peringatan untuk mencocokkan paket, disimpan di komputer Anda",
     adv: ["Peringatan OSV", "Daftar CISA yang dieksploitasi", "Skor eksploit EPSS"],
@@ -191,9 +191,9 @@ const id: IndexCopy = {
   },
   check: {
     title: "Pemeriksaan cops yang nyata pada repositori sebuah toko kecil",
-    lead: "Sebuah map berisi kunci di berkas pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Di sebelah kanan adalah cetakan cops, kata demi kata.",
+    lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Di sebelah kanan adalah cetakan cops, kata demi kata.",
     notes: [
-      ["Di mana, dan apa yang perlu dilakukan", "Setiap temuan menyebut berkas dan barisnya, serta perbaikannya. Nilai kunci tidak pernah dicetak."],
+      ["Di mana, dan apa yang perlu dilakukan", "Setiap temuan menyebut file dan barisnya, serta perbaikannya. Nilai kunci tidak pernah dicetak."],
       ["Yang tidak bisa diperiksa", "Belum ada data peringatan di komputer ini, jadi pemeriksaan paket dilewati, dan gerbang gagal karenanya. `cops update --data` mengunduhnya sekali."],
       ["Satu jawaban untuk skrip", "Kode keluar 9 saat gerbang gagal, 0 saat lolos: job CI atau git hook tidak butuh apa pun lagi."],
     ],
@@ -205,11 +205,11 @@ const id: IndexCopy = {
     blue: {
       title: "Tim biru: apa yang Anda miliki",
       points: [
-        "Kunci yang bocor di berkas dan, dengan `--history`, di setiap commit yang masih dijangkau sebuah cabang atau tag",
+        "Kunci yang bocor di file dan, dengan `--history`, di setiap commit yang masih dijangkau sebuah cabang atau tag",
         "Paket Go, npm, pnpm, Yarn, Maven, pip, Composer, dan Cargo dengan celah yang sudah diketahui, malware paling atas",
-        "Dockerfile, workflow GitHub Actions, dan berkas GitLab CI",
+        "Dockerfile, workflow GitHub Actions, dan file GitLab CI",
       ],
-      touches: "Tidak ada: tim ini membaca berkas dan tidak melakukan panggilan jaringan",
+      touches: "Tidak ada: tim ini membaca file dan tidak melakukan panggilan jaringan",
       who: "Anda atau agen AI Anda",
       words: ["riwayat git", "secret", "workflow", "iac", "OSV, CISA, EPSS"],
     },
@@ -249,7 +249,7 @@ const id: IndexCopy = {
       ["severity-unrated", "Celah yang peringatannya tidak memberi tingkat keparahan"],
       ["known-exploited", "Ada di daftar CISA tentang celah yang dieksploitasi"],
       ["kind-failed", "Pemeriksaan yang gagal"],
-      ["kind-incomplete", "Berkas yang tidak bisa dibaca, host yang tidak menjawab"],
+      ["kind-incomplete", "File yang tidak bisa dibaca, host yang tidak menjawab"],
       ["kind-skipped", "Pemeriksaan yang diminta tetapi dilewati, misalnya paket tanpa data peringatan"],
     ],
     exits: [
@@ -283,7 +283,7 @@ const id: IndexCopy = {
         items: [
           ["Apakah kunci yang ditemukan masih berlaku", "Satu panggilan baca saja ke penyedia yang menerbitkannya, dimulai oleh manusia"],
           ["Konsol admin dengan kunci bawaan", "Gateway AI, konsol uji, dan registry yang terbuka untuk siapa saja"],
-          ["Git hook dan resep CI", "Berkas staged sebelum setiap commit, gerbang sebelum setiap push"],
+          ["Git hook dan resep CI", "File staged sebelum setiap commit, gerbang sebelum setiap push"],
         ],
       },
       {
@@ -308,7 +308,7 @@ const id: IndexCopy = {
     title: "Pertanyaan tentang cops",
     lead: "Jawabannya diambil dari README cops dan pemeriksaan yang segera hadir.",
     items: [
-      ["Apakah kode saya keluar dari komputer saya?", "Tidak. Pemeriksaan biru tidak melakukan panggilan jaringan. `cops update --data` mengunduh berkas publik utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai."],
+      ["Apakah kode saya keluar dari komputer saya?", "Tidak. Pemeriksaan biru tidak melakukan panggilan jaringan. `cops update --data` mengunduh file publik utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai."],
       ["Apakah cops menjalankan pemindai lain?", "Tidak. cops adalah satu pemindai yang ditulis dari nol. cops membaca format yang sudah dipakai tim keamanan, seperti peringatan OSV, jadi data mereka tetap bisa dipakai."],
       ["Bisakah agen AI mengecualikan temuan?", "Tidak. Agen bisa menjalankan pemeriksaan dan membaca perbaikan. Hanya manusia yang bisa mengecualikan temuan atau melonggarkan gerbang, dan pemeriksaan merah ke host lain menjawab agen dengan `NEEDS_PERSON`."],
       ["Apa yang dikirim pemeriksaan merah ke sebuah host?", "Satu sambungan ke tiap 18 port dan satu pertanyaan yang aman, dan sambungan kedua lewat TLS bila yang pertama tidak memberi jawaban jelas. Tidak ada login yang dicoba dan tidak ada yang diubah."],
@@ -317,7 +317,7 @@ const id: IndexCopy = {
   },
   start: {
     title: "Pasang cops dan jalankan pemeriksaan pertama",
-    lead: "Satu berkas untuk sistem Anda, dicek dengan SHA-256-nya sebelum dipasang. Unduh data peringatan sekali, lalu periksa map mana pun.",
+    lead: "Satu file untuk sistem Anda, dicek dengan SHA-256-nya sebelum dipasang. Unduh data peringatan sekali, lalu periksa folder mana pun.",
     docs: "Baca dokumentasi",
   },
 }

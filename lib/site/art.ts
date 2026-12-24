@@ -9,6 +9,7 @@
  * label in the language of the page. Every scene has one sentence for a screen reader, in that language.
  */
 import type { Lang } from "./i18n"
+import { MARK_PATH } from "@/components/shared/brand-mark"
 
 const C = 0.8660254
 const S = 0.5
@@ -28,8 +29,8 @@ const EDGE = 'stroke="var(--iso-edge)" stroke-width="1.25" stroke-linejoin="roun
 /** A part that is not built yet: dashed, its faces see-through, so it never reads as a part that ships (S1). */
 const SOON_EDGE = 'stroke="var(--text-muted)" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 3"'
 const SOON: Faces = { t: "var(--iso-soon)", l: "var(--iso-soon)", r: "var(--iso-soon)" }
-const MARK =
-  "M32 5.5L51.5 12.2Q53 12.7 53 14.3V30.5C53 43.5 44.7 53 33.2 57.9Q32 58.4 30.8 57.9C19.3 53 11 43.5 11 30.5V14.3Q11 12.7 12.5 12.2ZM23.2 23.6L25.6 21.2L36.6 32.2L25.6 43.2L23.2 40.8L31.8 32.2ZM38.2 38.5H45.8A1.2 1.2 0 0 1 47 39.7V40.9A1.2 1.2 0 0 1 45.8 42.1H38.2A1.2 1.2 0 0 1 37 40.9V39.7A1.2 1.2 0 0 1 38.2 38.5Z"
+/** The cap mark, drawn on the same 64 grid markLeft/markRight assume (brand/logos/cops.svg, one source: brand-mark.tsx). */
+const MARK = MARK_PATH
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 const r = (n: number) => Math.round(n * 10) / 10
@@ -289,7 +290,7 @@ const WORDS = {
     staging: "staging",
     noValue: "nilai tidak disimpan",
     oneGate: "satu gerbang",
-    kinds: ["rahasia", "riwayat", "paket", "Dockerfile", "berkas CI", "port"],
+    kinds: ["rahasia", "riwayat", "paket", "Dockerfile", "file CI", "port"],
     free: "Gratis: baris perintah",
     pro: "Pro",
     team: "Team",
@@ -299,9 +300,9 @@ const WORDS = {
     noRule: "tak ada aturan gagal",
     firstSteps: "langkah pertama",
     label: {
-      hero: "Gambar isometrik: agen menjalankan cops blue check di laptop; pindaian biru melewati empat berkas sebuah repositori dan memunculkan enam temuan pada settings.ini, Dockerfile, dan ci.yml; temuan masuk ke gerbang, yang menjawab exit 9",
-      reads: "Gambar isometrik: berkas yang dibaca cops di map proyek: berkas paket delapan pengelola paket (lockfile, dan pom.xml untuk Maven), Dockerfile, berkas CI, dan berkas pengaturan, di bawah pindaian biru",
-      blue: "Gambar isometrik: tim biru membaca berkas dan riwayat git sebuah repositori di komputer Anda, lalu mencocokkan paket dengan data peringatan yang disimpan di sebelahnya",
+      hero: "Gambar isometrik: agen menjalankan cops blue check di laptop; pindaian biru melewati empat file sebuah repositori dan memunculkan enam temuan pada settings.ini, Dockerfile, dan ci.yml; temuan masuk ke gerbang, yang menjawab exit 9",
+      reads: "Gambar isometrik: file yang dibaca cops di folder proyek: file paket delapan pengelola paket (lockfile, dan pom.xml untuk Maven), Dockerfile, file CI, dan file pengaturan, di bawah pindaian biru",
+      blue: "Gambar isometrik: tim biru membaca file dan riwayat git sebuah repositori di komputer Anda, lalu mencocokkan paket dengan data peringatan yang disimpan di sebelahnya",
       red: "Gambar isometrik: seseorang mengetik nama host di terminal; tim merah mengajukan satu pertanyaan aman ke tiap 18 port host itu dan menemukan Redis yang menjawab tanpa login",
       gate: "Gambar isometrik: tiga aturan yang gagal pada pemeriksaan nyata, secret-found, severity-high, dan kind-skipped, melewati satu gerbang yang menjawab exit 9; pemeriksaan tanpa aturan yang gagal lolos ke exit 0",
       suite: "Gambar isometrik: baris perintah cops di laptop, digambar padat karena sudah tersedia, di samping aplikasi web, layanan terkelola, dan aplikasi ponsel, digambar putus-putus dan ditandai Segera hadir",

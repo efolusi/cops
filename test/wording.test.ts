@@ -39,6 +39,32 @@ function visibleText(html: string): string {
     .trim()
 }
 
+// The Indonesian word faults: the site says the word its audience says, one word per thing (words.md, settled by
+// the chief 2026-12-24). None of these non-standard forms may return to the served Indonesian copy. "pemberitahuan"
+// is left out on purpose: it is the standard word for a NOTICE (a privacy or licence notice), so it is not a fault
+// in itself; only "pemberitahuan" used for a UI notification is wrong, and that one spot now reads "notifikasi".
+const ID_WORD_FAULTS: RegExp[] = [
+  /\bberkas\b/i,
+  /\bmap\b/i,
+  /\bbasis data\b/i,
+  /\bluring\b/i,
+  /\bperamban\b/i,
+  /\bcadangan\b/i,
+  /\bpulihkan\b/i,
+  /\bpengaya\b/i,
+  /\bfaktur\b/i,
+]
+
+describe("the Indonesian copy uses the standard word for each thing", () => {
+  for (const [page, lang, html] of ALL_PAGES.filter(([, lang]) => lang === "id")) {
+    it(`uses no non-standard word on ${page} (${lang})`, () => {
+      const text = visibleText(html)
+      const hits = ID_WORD_FAULTS.filter((re) => re.test(text)).map((re) => re.source)
+      expect(hits, `${page} (${lang}): ${hits.join(", ")}`).toEqual([])
+    })
+  }
+})
+
 describe("the words on every page", () => {
   const all: [string, string][] = [...ALL_PAGES.map(([page, lang, html]) => [`${page} (${lang})`, html] as [string, string]), ["404", renderNotFound()]]
 

@@ -35,11 +35,11 @@ const EXTRA: Record<string, string> = {
   ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
 }
 
-/** The cops mark: decorative, the word or the label next to it names it. */
+/** The cops mark: decorative, the word or the label next to it names it. Its own blue (.cops-mark), theme-aware. */
 export function Mark({ size }: { size: number }) {
   return (
     <svg viewBox={MARK_VIEWBOX} width={size} height={size} aria-hidden="true" focusable="false">
-      <path fill="currentColor" fillRule="evenodd" d={MARK_PATH} />
+      <path className="cops-mark" fillRule="evenodd" d={MARK_PATH} />
     </svg>
   )
 }

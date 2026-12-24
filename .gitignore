@@ -15,3 +15,7 @@ cops-cli/
 
 # Scratch for real CLI runs and screenshots (never committed)
 .scratch/
+
+# Next 16 generates these agent instruction files on build; we do not track them.
+/AGENTS.md
+/CLAUDE.md

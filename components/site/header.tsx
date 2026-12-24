@@ -76,8 +76,9 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
           {links}
         </nav>
         <div className="head-actions">
-          <a className="icon-btn lang-btn hide-s" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other} aria-label={t.otherLang.label}>
+          <a className="lang-btn hide-s" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other} aria-label={t.otherLang.label}>
             <Glyph name="globe" />
+            <span className="lang-code" aria-hidden="true">{t.otherLang.code}</span>
           </a>
           <button className="icon-btn theme-btn hide-s" type="button" aria-label={t.toDark} aria-pressed={dark} onClick={switchTheme}>
             <span className="sun">

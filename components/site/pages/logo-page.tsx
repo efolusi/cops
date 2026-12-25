@@ -52,7 +52,7 @@ export function LogoPage({ lang }: { lang: Lang }) {
             </div>
             <div className="tiles">
               {t.sheet.grounds.map((g, k) => (
-                <div className={`tile t${k + 1}`} key={g} role="img" aria-label={`cops, ${g}`}>
+                <div className={`tile t${k + 1}`} key={g} role="img" aria-label={`Cops, ${g}`}>
                   <Mark size={56} />
                   Cops
                 </div>

@@ -4,4 +4,4 @@
  * show against it (test/cli-contract.test.ts). When cops is released again, move it here, run the test, and
  * change what it says is no longer true.
  */
-export const COPS_VERSION = "v1.0.0-rc.6"
+export const COPS_VERSION = "v1.0.0-rc.7"

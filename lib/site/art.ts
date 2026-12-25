@@ -1,6 +1,6 @@
 /**
  * The isometric pictures of the site: one projection, one stroke, Meridian's tokens as paint (app/globals.css
- * maps the --iso-* names to them). Each scene shows a real part of cops; the fact behind each is in the PR text
+ * maps the --iso-* names to them). Each scene shows a real part of Cops; the fact behind each is in the PR text
  * and in the comment above the scene. A scene is an SVG string, built once at build time and written into the
  * page by components/site/scene.tsx; it has no style attribute (the page's CSP allows styles from its own files
  * only), so a delay of the motion is a class (d1 to d5 in app/globals.css).
@@ -158,7 +158,7 @@ class Pen {
     const k = size / 64
     return `<path transform="matrix(${r(C * k * 1000) / 1000} ${r(-S * k * 1000) / 1000} 0 ${k} ${sx} ${sy})" d="${MARK}" fill="${fill}" fill-rule="evenodd"/>`
   }
-  /** A file tile with its name, as cops reads it. */
+  /** A file tile with its name, as Cops reads it. */
   tile(x: number, y: number, z: number, w: number, dd: number, name: string, c: Faces = T) {
     return this.box(x, y, z, w, dd, 5, c) + this.topText(x + 6, y + dd / 2 + 3, z + 5, name, 7.4)
   }
@@ -270,16 +270,16 @@ const WORDS = {
     firstSteps: "first steps",
     label: {
       hero: "Isometric drawing: an agent runs cops blue check on a laptop; a blue scan passes over the four files of a repository and raises six findings on settings.ini, the Dockerfile and ci.yml; the findings go into the gate, which answers exit 9",
-      reads: "Isometric drawing: the files cops reads in a project folder: the package files of eight package managers (lockfiles, and pom.xml for Maven), a Dockerfile, CI files and a settings file, under the blue scan",
+      reads: "Isometric drawing: the files Cops reads in a project folder: the package files of eight package managers (lockfiles, and pom.xml for Maven), a Dockerfile, CI files and a settings file, under the blue scan",
       blue: "Isometric drawing: the blue team reads the files and the git history of a repository on your machine and looks packages up in advisory data kept beside it",
       red: "Isometric drawing: a person types the host name at a terminal; the red team asks each of 18 ports of the host one harmless question and finds a Redis that answers without a login",
       gate: "Isometric drawing: the three rules a real check failed on, secret-found, severity-high and kind-skipped, go through one gate, which answers exit 9; a check where no rule failed goes through to exit 0",
-      suite: "Isometric drawing: the cops command line on a laptop, drawn solid because it ships, beside the web app, the hosted service and the phone app, drawn dashed and marked Coming soon",
-      download: "Isometric drawing: the cops archive with its SHA-256 checked, for macOS, Linux and Windows",
+      suite: "Isometric drawing: the Cops command line on a laptop, drawn solid because it ships, beside the web app, the hosted service and the phone app, drawn dashed and marked Coming soon",
+      download: "Isometric drawing: the Cops archive with its SHA-256 checked, for macOS, Linux and Windows",
       machine: "Isometric drawing: your machine inside a closed line; the code, the advisory data in ~/.cops and the findings stay on it, and a found secret is named by its rule, never by its value",
-      compare: "Isometric drawing: six separate tools, each with its own answer, beside the one cops command that gives one answer",
+      compare: "Isometric drawing: six separate tools, each with its own answer, beside the one Cops command that gives one answer",
       pricing: "Isometric drawing: the free command line is the base; the Pro and Team plans, drawn dashed and marked Coming soon, sit on top of it",
-      docs: "Isometric drawing: the cops README with the first two commands, cops update --data and cops blue check, beside a terminal that shows cops --help",
+      docs: "Isometric drawing: the Cops README with the first two commands, cops update --data and cops blue check, beside a terminal that shows cops --help",
     },
   },
   id: {
@@ -301,16 +301,16 @@ const WORDS = {
     firstSteps: "langkah pertama",
     label: {
       hero: "Gambar isometrik: agen menjalankan cops blue check di laptop; pindaian biru melewati empat file sebuah repositori dan memunculkan enam temuan pada settings.ini, Dockerfile, dan ci.yml; temuan masuk ke gerbang, yang menjawab exit 9",
-      reads: "Gambar isometrik: file yang dibaca cops di folder proyek: file paket delapan pengelola paket (lockfile, dan pom.xml untuk Maven), Dockerfile, file CI, dan file pengaturan, di bawah pindaian biru",
+      reads: "Gambar isometrik: file yang dibaca Cops di folder proyek: file paket delapan pengelola paket (lockfile, dan pom.xml untuk Maven), Dockerfile, file CI, dan file pengaturan, di bawah pindaian biru",
       blue: "Gambar isometrik: tim biru membaca file dan riwayat git sebuah repositori di komputer Anda, lalu mencocokkan paket dengan data peringatan yang disimpan di sebelahnya",
       red: "Gambar isometrik: seseorang mengetik nama host di terminal; tim merah mengajukan satu pertanyaan aman ke tiap 18 port host itu dan menemukan Redis yang menjawab tanpa login",
       gate: "Gambar isometrik: tiga aturan yang gagal pada pemeriksaan nyata, secret-found, severity-high, dan kind-skipped, melewati satu gerbang yang menjawab exit 9; pemeriksaan tanpa aturan yang gagal lolos ke exit 0",
-      suite: "Gambar isometrik: baris perintah cops di laptop, digambar padat karena sudah tersedia, di samping aplikasi web, layanan terkelola, dan aplikasi ponsel, digambar putus-putus dan ditandai Segera hadir",
-      download: "Gambar isometrik: arsip cops dengan SHA-256 yang sudah dicek, untuk macOS, Linux, dan Windows",
+      suite: "Gambar isometrik: baris perintah Cops di laptop, digambar padat karena sudah tersedia, di samping aplikasi web, layanan terkelola, dan aplikasi ponsel, digambar putus-putus dan ditandai Segera hadir",
+      download: "Gambar isometrik: arsip Cops dengan SHA-256 yang sudah dicek, untuk macOS, Linux, dan Windows",
       machine: "Gambar isometrik: komputer Anda di dalam garis tertutup; kode, data peringatan di ~/.cops, dan temuan tetap di sana, dan rahasia yang ditemukan disebut dengan nama aturannya, tidak pernah dengan nilainya",
-      compare: "Gambar isometrik: enam alat terpisah, masing-masing dengan jawabannya sendiri, di samping satu perintah cops yang memberi satu jawaban",
+      compare: "Gambar isometrik: enam alat terpisah, masing-masing dengan jawabannya sendiri, di samping satu perintah Cops yang memberi satu jawaban",
       pricing: "Gambar isometrik: baris perintah gratis menjadi dasarnya; paket Pro dan Team, digambar putus-putus dan ditandai Segera hadir, ada di atasnya",
-      docs: "Gambar isometrik: README cops dengan dua perintah pertama, cops update --data dan cops blue check, di samping terminal yang menampilkan cops --help",
+      docs: "Gambar isometrik: README Cops dengan dua perintah pertama, cops update --data dan cops blue check, di samping terminal yang menampilkan cops --help",
     },
   },
 } as const
@@ -369,7 +369,7 @@ const scenes: Record<SceneName, (lang: Lang) => string> = {
     s += p.flag(176, 118, 27, "high", "high", 1, 44)
     s += p.flag(226, 114, 27, "medium", "medium", 3, 88) + p.flag(244, 132, 27, "medium", "medium", 2, 66) + p.flag(262, 150, 27, "high", "high", 1, 44)
     s += p.flag(150, 180, 27, "critical", "critical", 0, 66) + p.flag(168, 204, 27, "medium", "medium", 4, 44)
-    // the laptop where the agent runs cops (front left)
+    // the laptop where the agent runs Cops (front left)
     s += p.laptop(24, 226, 14, screenLines(SCREENS.hero, [["var(--term-fail)", 700], ["var(--term-fail)"], ["var(--term-high)"]]), 120)
     return p.svg(w.label.hero, s)
   },
@@ -524,7 +524,7 @@ const scenes: Record<SceneName, (lang: Lang) => string> = {
     s += p.box(164, 162, 42, 94, 22, 10, SCAN) + p.topText(169, 177, 52, "aws-access-key-id", 7.4, "var(--scan-fg)", 700)
     return p.svg(w.label.machine, s)
   },
-  // Compare: six separate tools, one for each kind cops covers, beside one command with one gate.
+  // Compare: six separate tools, one for each kind Cops covers, beside one command with one gate.
   compare(lang) {
     const w = WORDS[lang]
     const p = new Pen(250, 40)
@@ -558,7 +558,7 @@ const scenes: Record<SceneName, (lang: Lang) => string> = {
     s += p.soonOn([140, 115, 80], w.soon, 66)
     return p.svg(w.label.pricing, s)
   },
-  // Docs: the README with the first two commands (README "First steps"), beside `cops --help` as cops prints it.
+  // Docs: the README with the first two commands (README "First steps"), beside `cops --help` as Cops prints it.
   docs(lang) {
     const w = WORDS[lang]
     const p = new Pen(240, 40)

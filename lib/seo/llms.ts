@@ -19,11 +19,11 @@ const link = (title: string, page: Parameters<typeof pathOf>[1], note: string) =
 export function buildLlms(): string {
   const t = INDEX.en
   return [
-    "# cops",
+    "# Cops",
     "",
     `> ${t.meta.card}.`,
     "",
-    "cops is a free, open-source command line that checks what you build and run for leaked keys, vulnerable packages, risky CI jobs, Dockerfile mistakes and services anyone can reach. It gives one list of findings and one pass or fail, on your own machine, with no account and no upload, for you and your AI agent.",
+    "Cops is a free, open-source command line that checks what you build and run for leaked keys, vulnerable packages, risky CI jobs, Dockerfile mistakes and services anyone can reach. It gives one list of findings and one pass or fail, on your own machine, with no account and no upload, for you and your AI agent.",
     "",
     "## Facts",
     "- Licence: AGPL-3.0 (a commercial licence is available)",
@@ -32,10 +32,10 @@ export function buildLlms(): string {
     "- Price: free (IDR 0)",
     "",
     "## Pages",
-    link("Product", "index", "what cops does and a real check"),
+    link("Product", "index", "what Cops does and a real check"),
     link("Docs", "docs", "install, run and the agent contract"),
-    link("Compare", "compare", "how cops differs from other tools"),
-    link("Security", "security", "what cops touches and what it will not do"),
+    link("Compare", "compare", "how Cops differs from other tools"),
+    link("Security", "security", "what Cops touches and what it will not do"),
     link("Pricing", "pricing", "the free command line and the paid parts"),
     link("Download", "download", "one file per system, checked by SHA-256"),
     "",

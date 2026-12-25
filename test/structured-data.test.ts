@@ -54,7 +54,7 @@ describe("the inner and docs structured data", () => {
       const nodes = graphOf(pageGraph("id", page))
       const crumb = typed(nodes, "BreadcrumbList")
       const items = crumb.itemListElement as Node[]
-      expect(items[0]).toMatchObject({ position: 1, name: "cops" })
+      expect(items[0]).toMatchObject({ position: 1, name: "Cops" })
       expect(items[1].item).toBe(`https://cops.efolusi.com${pathOf("id", page)}`)
     }
   })

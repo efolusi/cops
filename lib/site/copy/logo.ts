@@ -1,12 +1,12 @@
-/** The page of the cops mark, in English and Indonesian. */
+/** The page of the Cops mark, in English and Indonesian. */
 const en = {
   meta: {
-    title: "cops mark",
-    description: "The cops mark from the shared Efolusi brand set: a police cap with a star, in the scan blue, on a 64 by 64 grid.",
+    title: "Cops mark",
+    description: "The Cops mark from the shared Efolusi brand set: a police cap with a star, in the scan blue, on a 64 by 64 grid.",
   },
   hero: {
-    title: "The cops mark",
-    lead: "The mark of cops, from the shared Efolusi brand set: a police cap with a star, on a 64 by 64 grid. A blue box holds it in the header, the browser tab and an app icon; the plain mark is its own blue in the footer and the docs.",
+    title: "The Cops mark",
+    lead: "The mark of Cops, from the shared Efolusi brand set: a police cap with a star, on a 64 by 64 grid. A blue box holds it in the header, the browser tab and an app icon; the plain mark is its own blue in the footer and the docs.",
   },
   sheet: {
     title: "Mark, lockup and sizes",
@@ -20,12 +20,12 @@ export type LogoCopy = typeof en
 
 const id: LogoCopy = {
   meta: {
-    title: "Logo cops",
-    description: "Logo cops dari set merek Efolusi bersama: topi polisi dengan bintang, berwarna biru pindaian, pada kisi 64 kali 64.",
+    title: "Logo Cops",
+    description: "Logo Cops dari set merek Efolusi bersama: topi polisi dengan bintang, berwarna biru pindaian, pada kisi 64 kali 64.",
   },
   hero: {
-    title: "Logo cops",
-    lead: "Logo cops dari set merek Efolusi bersama: topi polisi dengan bintang, pada kisi 64 kali 64. Kotak biru memuatnya di header, tab browser, dan ikon aplikasi; logo polosnya memakai birunya sendiri di footer dan dokumentasi.",
+    title: "Logo Cops",
+    lead: "Logo Cops dari set merek Efolusi bersama: topi polisi dengan bintang, pada kisi 64 kali 64. Kotak biru memuatnya di header, tab browser, dan ikon aplikasi; logo polosnya memakai birunya sendiri di footer dan dokumentasi.",
   },
   sheet: {
     title: "Logo, gabungan logo dan nama, serta ukurannya",

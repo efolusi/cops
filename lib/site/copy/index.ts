@@ -1,19 +1,19 @@
 /**
- * The home page, in English and Indonesian. Each claim is true of the cops release COPS_VERSION (lib/site/version.ts);
+ * The home page, in English and Indonesian. Each claim is true of the Cops release COPS_VERSION (lib/site/version.ts);
  * what the command line prints is in lib/site/output.ts, word for word.
  */
 import { COPS_VERSION } from "../version"
 
 const en = {
   meta: {
-    title: "cops: one security check for what you build and run",
+    title: "Cops: one security check for what you build and run",
     description:
-      "cops finds leaked keys, vulnerable packages, risky CI jobs and Docker mistakes, then gives one pass or fail, on your own machine, no account.",
+      "Cops finds leaked keys, vulnerable packages, risky CI jobs and Docker mistakes, then gives one pass or fail, on your own machine, no account.",
     card: "One security check for what you build and run",
   },
   hero: {
     title: "One security check for what you build and run",
-    lead: "cops looks for the mistakes most break-ins start with: a key in the git history, a package with a known hole, a CI job with too much power, a service anyone can reach. One list of findings and one pass or fail, on your own machine.",
+    lead: "Cops looks for the mistakes most break-ins start with: a key in the git history, a package with a known hole, a CI job with too much power, a service anyone can reach. One list of findings and one pass or fail, on your own machine.",
     seeCheck: "See a real check",
     facts: [`${COPS_VERSION} for macOS, Linux and Windows`, "Free and open source, AGPL-3.0", "No account and no upload"],
     agent: "Your agent runs the same check you do, under the same gate.",
@@ -21,7 +21,7 @@ const en = {
     counts: ["1 critical", "2 high", "3 medium"],
   },
   reads: {
-    title: "The files cops reads in your project",
+    title: "The files Cops reads in your project",
     lead: "No plugin to set up: point it at a folder and it finds the lockfiles, Dockerfiles and CI files, and reads each by the rules of its own package manager or CI.",
     blueTitle: "Blue team reads",
     advisories: "Advisory data it looks packages up in, kept on your machine",
@@ -30,8 +30,8 @@ const en = {
     reachable: "Shown to be reachable from outside",
   },
   check: {
-    title: "A real cops check of a small shop's repository",
-    lead: "A folder with a key in a settings file, a Dockerfile and a GitHub Actions workflow. On the right is what cops printed, word for word.",
+    title: "A real Cops check of a small shop's repository",
+    lead: "A folder with a key in a settings file, a Dockerfile and a GitHub Actions workflow. On the right is what Cops printed, word for word.",
     notes: [
       ["Where, and what to do", "Every finding names the file and line, and the fix. The value of the key is never printed."],
       ["What it could not check", "No advisory data on this machine, so the package check was skipped, and the gate fails on it. `cops update --data` fetches it once."],
@@ -41,7 +41,7 @@ const en = {
   },
   teams: {
     title: "Two teams: one reads from the inside, one asks from the outside",
-    lead: "The team is the first word of the command, so you always know whether cops will touch another system.",
+    lead: "The team is the first word of the command, so you always know whether Cops will touch another system.",
     blue: {
       title: "Blue team: what you have",
       points: [
@@ -69,11 +69,11 @@ const en = {
     whoLabel: "Who starts it",
   },
   limits: {
-    label: "What cops will not do",
-    statement: "cops proves that a hole is there. It does not use it, and it never tests a system without **permission**.",
+    label: "What Cops will not do",
+    statement: "Cops proves that a hole is there. It does not use it, and it never tests a system without **permission**.",
   },
   agents: {
-    title: "cops for AI agents: every check, never the gate",
+    title: "Cops for AI agents: every check, never the gate",
     lead: "A program gets one JSON object with stable names and exit codes. It can check and read the fixes; it can never waive a finding, and a red check of another host stops and asks for you.",
     points: ["JSON on stdout when it is not a terminal, or with `COPS_AGENT=1`", "Exit 6 when a person has to decide", "Names and codes that v1.0.0 keeps until 2.0.0"],
     works: "Works with any agent that runs a command",
@@ -99,7 +99,7 @@ const en = {
     ],
   },
   product: {
-    title: "The cops command line is free. The rest is built on it.",
+    title: "The Cops command line is free. The rest is built on it.",
     lead: "Every check runs in the free command line, with no account. The paid parts add what needs a server or a phone: schedules, history, a team.",
     cli: {
       badge: "Free, available now",
@@ -145,18 +145,18 @@ const en = {
     ],
   },
   faq: {
-    title: "Questions about cops",
-    lead: "The answers come from the cops README and the checks coming soon.",
+    title: "Questions about Cops",
+    lead: "The answers come from the Cops README and the checks coming soon.",
     items: [
       ["Does my code leave my machine?", "No. A blue check makes no network call. `cops update --data` downloads whole public files at fixed addresses, so nobody learns which packages you have."],
-      ["Does cops run other scanners?", "No. It is one scanner written from scratch. It reads the formats security teams already use, such as OSV advisories, so their data keeps working with it."],
+      ["Does Cops run other scanners?", "No. It is one scanner written from scratch. It reads the formats security teams already use, such as OSV advisories, so their data keeps working with it."],
       ["Can an AI agent waive a finding?", "No. An agent can run a check and read the fixes. Only a person can waive a finding or loosen the gate, and a red check of another host answers an agent with `NEEDS_PERSON`."],
       ["What does a red check send to a host?", "One connection to each of 18 ports and one harmless question, and a second one over TLS where the first gives no clear answer. It tries no login and changes nothing."],
-      ["May I use it at work?", "Yes, for any purpose. It is AGPL-3.0. To build cops into a closed-source product, a commercial licence is available."],
+      ["May I use it at work?", "Yes, for any purpose. It is AGPL-3.0. To build Cops into a closed-source product, a commercial licence is available."],
     ],
   },
   start: {
-    title: "Install cops and run your first check",
+    title: "Install Cops and run your first check",
     lead: "One file for your system, checked against its SHA-256 before it is installed. Fetch the advisory data once, then check any folder.",
     docs: "Read the docs",
   },
@@ -166,14 +166,14 @@ export type IndexCopy = typeof en
 
 const id: IndexCopy = {
   meta: {
-    title: "cops: satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
+    title: "Cops: satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
     description:
-      "cops menemukan kunci bocor, paket rentan, job CI berisiko dan salah atur Docker, lalu memberi satu jawaban lolos atau gagal, di komputer Anda, tanpa akun.",
+      "Cops menemukan kunci bocor, paket rentan, job CI berisiko dan salah atur Docker, lalu memberi satu jawaban lolos atau gagal, di komputer Anda, tanpa akun.",
     card: "Satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
   },
   hero: {
     title: "Satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
-    lead: "cops mencari kesalahan yang menjadi awal kebanyakan pembobolan: kunci di riwayat git, paket dengan celah yang sudah diketahui, job CI dengan hak terlalu besar, layanan yang bisa dijangkau siapa saja. Satu daftar temuan dan satu jawaban lolos atau gagal, di komputer Anda sendiri.",
+    lead: "Cops mencari kesalahan yang menjadi awal kebanyakan pembobolan: kunci di riwayat git, paket dengan celah yang sudah diketahui, job CI dengan hak terlalu besar, layanan yang bisa dijangkau siapa saja. Satu daftar temuan dan satu jawaban lolos atau gagal, di komputer Anda sendiri.",
     seeCheck: "Lihat pemeriksaan nyata",
     facts: [`${COPS_VERSION} untuk macOS, Linux, dan Windows`, "Gratis dan sumber terbuka, AGPL-3.0", "Tanpa akun dan tanpa unggahan"],
     agent: "Agen Anda menjalankan pemeriksaan yang sama dengan Anda, di bawah gerbang yang sama.",
@@ -181,8 +181,8 @@ const id: IndexCopy = {
     counts: ["1 critical", "2 high", "3 medium"],
   },
   reads: {
-    title: "File yang dibaca cops di proyek Anda",
-    lead: "Tidak ada plugin yang perlu dipasang: tunjuk sebuah folder, lalu cops menemukan lockfile, Dockerfile, dan file CI, dan membaca masing-masing dengan aturan pengelola paket atau CI-nya sendiri.",
+    title: "File yang dibaca Cops di proyek Anda",
+    lead: "Tidak ada plugin yang perlu dipasang: tunjuk sebuah folder, lalu Cops menemukan lockfile, Dockerfile, dan file CI, dan membaca masing-masing dengan aturan pengelola paket atau CI-nya sendiri.",
     blueTitle: "Yang dibaca tim biru",
     advisories: "Data peringatan untuk mencocokkan paket, disimpan di komputer Anda",
     adv: ["Peringatan OSV", "Daftar CISA yang dieksploitasi", "Skor eksploit EPSS"],
@@ -190,8 +190,8 @@ const id: IndexCopy = {
     reachable: "Terbukti bisa dijangkau dari luar",
   },
   check: {
-    title: "Pemeriksaan cops yang nyata pada repositori sebuah toko kecil",
-    lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Di sebelah kanan adalah cetakan cops, kata demi kata.",
+    title: "Pemeriksaan Cops yang nyata pada repositori sebuah toko kecil",
+    lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Di sebelah kanan adalah cetakan Cops, kata demi kata.",
     notes: [
       ["Di mana, dan apa yang perlu dilakukan", "Setiap temuan menyebut file dan barisnya, serta perbaikannya. Nilai kunci tidak pernah dicetak."],
       ["Yang tidak bisa diperiksa", "Belum ada data peringatan di komputer ini, jadi pemeriksaan paket dilewati, dan gerbang gagal karenanya. `cops update --data` mengunduhnya sekali."],
@@ -201,7 +201,7 @@ const id: IndexCopy = {
   },
   teams: {
     title: "Dua tim: satu membaca dari dalam, satu bertanya dari luar",
-    lead: "Tim adalah kata pertama perintahnya, jadi Anda selalu tahu apakah cops akan menyentuh sistem lain.",
+    lead: "Tim adalah kata pertama perintahnya, jadi Anda selalu tahu apakah Cops akan menyentuh sistem lain.",
     blue: {
       title: "Tim biru: apa yang Anda miliki",
       points: [
@@ -229,11 +229,11 @@ const id: IndexCopy = {
     whoLabel: "Yang menjalankan",
   },
   limits: {
-    label: "Yang tidak akan dilakukan cops",
-    statement: "cops membuktikan bahwa sebuah celah ada. cops tidak memakainya, dan tidak pernah menguji sistem tanpa **izin**.",
+    label: "Yang tidak akan dilakukan Cops",
+    statement: "Cops membuktikan bahwa sebuah celah ada. Cops tidak memakainya, dan tidak pernah menguji sistem tanpa **izin**.",
   },
   agents: {
-    title: "cops untuk agen AI: semua pemeriksaan, tidak pernah gerbangnya",
+    title: "Cops untuk agen AI: semua pemeriksaan, tidak pernah gerbangnya",
     lead: "Program mendapat satu objek JSON dengan nama dan kode keluar yang tetap. Program bisa memeriksa dan membaca perbaikan; program tidak pernah bisa mengecualikan temuan, dan pemeriksaan merah ke host lain berhenti dan meminta Anda.",
     points: ["JSON di stdout bila bukan terminal, atau dengan `COPS_AGENT=1`", "Kode keluar 6 saat manusia harus memutuskan", "Nama dan kode yang dijaga v1.0.0 sampai 2.0.0"],
     works: "Bisa dipakai agen apa pun yang menjalankan perintah",
@@ -259,7 +259,7 @@ const id: IndexCopy = {
     ],
   },
   product: {
-    title: "Baris perintah cops gratis. Sisanya dibangun di atasnya.",
+    title: "Baris perintah Cops gratis. Sisanya dibangun di atasnya.",
     lead: "Setiap pemeriksaan berjalan di baris perintah yang gratis, tanpa akun. Bagian berbayar menambahkan yang butuh server atau ponsel: jadwal, riwayat, tim.",
     cli: {
       badge: "Gratis, tersedia sekarang",
@@ -305,18 +305,18 @@ const id: IndexCopy = {
     ],
   },
   faq: {
-    title: "Pertanyaan tentang cops",
-    lead: "Jawabannya diambil dari README cops dan pemeriksaan yang segera hadir.",
+    title: "Pertanyaan tentang Cops",
+    lead: "Jawabannya diambil dari README Cops dan pemeriksaan yang segera hadir.",
     items: [
       ["Apakah kode saya keluar dari komputer saya?", "Tidak. Pemeriksaan biru tidak melakukan panggilan jaringan. `cops update --data` mengunduh file publik utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai."],
-      ["Apakah cops menjalankan pemindai lain?", "Tidak. cops adalah satu pemindai yang ditulis dari nol. cops membaca format yang sudah dipakai tim keamanan, seperti peringatan OSV, jadi data mereka tetap bisa dipakai."],
+      ["Apakah Cops menjalankan pemindai lain?", "Tidak. Cops adalah satu pemindai yang ditulis dari nol. Cops membaca format yang sudah dipakai tim keamanan, seperti peringatan OSV, jadi data mereka tetap bisa dipakai."],
       ["Bisakah agen AI mengecualikan temuan?", "Tidak. Agen bisa menjalankan pemeriksaan dan membaca perbaikan. Hanya manusia yang bisa mengecualikan temuan atau melonggarkan gerbang, dan pemeriksaan merah ke host lain menjawab agen dengan `NEEDS_PERSON`."],
       ["Apa yang dikirim pemeriksaan merah ke sebuah host?", "Satu sambungan ke tiap 18 port dan satu pertanyaan yang aman, dan sambungan kedua lewat TLS bila yang pertama tidak memberi jawaban jelas. Tidak ada login yang dicoba dan tidak ada yang diubah."],
-      ["Bolehkah saya memakainya di kantor?", "Boleh, untuk tujuan apa pun. Lisensinya AGPL-3.0. Untuk memasukkan cops ke produk sumber tertutup, tersedia lisensi komersial."],
+      ["Bolehkah saya memakainya di kantor?", "Boleh, untuk tujuan apa pun. Lisensinya AGPL-3.0. Untuk memasukkan Cops ke produk sumber tertutup, tersedia lisensi komersial."],
     ],
   },
   start: {
-    title: "Pasang cops dan jalankan pemeriksaan pertama",
+    title: "Pasang Cops dan jalankan pemeriksaan pertama",
     lead: "Satu file untuk sistem Anda, dicek dengan SHA-256-nya sebelum dipasang. Unduh data peringatan sekali, lalu periksa folder mana pun.",
     docs: "Baca dokumentasi",
   },

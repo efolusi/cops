@@ -70,7 +70,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
           <span className="mark">
             <BoxMark size={28} />
           </span>
-          cops
+          Cops
         </a>
         <nav className="nav-links" aria-label={t.nav.label}>
           {links}

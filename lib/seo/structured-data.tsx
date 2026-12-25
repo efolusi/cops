@@ -56,7 +56,7 @@ function breadcrumb(lang: Lang, page: Exclude<Page, "index" | "states">) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "cops", item: `${SITE}${pathOf(lang, "index")}` },
+      { "@type": "ListItem", position: 1, name: "Cops", item: `${SITE}${pathOf(lang, "index")}` },
       { "@type": "ListItem", position: 2, name: crumbName(lang, page), item: `${SITE}${pathOf(lang, page)}` },
     ],
   }
@@ -71,14 +71,14 @@ function homeGraph(lang: Lang) {
       "@type": "WebSite",
       "@id": WEBSITE_ID,
       url: SITE,
-      name: "cops",
+      name: "Cops",
       inLanguage: ["en", "id"],
       publisher: { "@id": ORG_ID },
     },
     {
       "@type": "SoftwareApplication",
       "@id": SOFTWARE_ID,
-      name: "cops",
+      name: "Cops",
       description: t.meta.description,
       url: SITE,
       applicationCategory: "DeveloperApplication",

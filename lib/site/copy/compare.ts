@@ -1,12 +1,12 @@
-/** The compare page, in English and Indonesian. The commands are cops's own (README "What works today"). */
+/** The compare page, in English and Indonesian. The commands are Cops's own (README "What works today"). */
 const en = {
   meta: {
-    title: "Compare: cops next to separate scanners",
-    description: "The same security work done with one tool per kind of check, and with the one cops command, job by job.",
+    title: "Compare: Cops next to separate scanners",
+    description: "The same security work done with one tool per kind of check, and with the one Cops command, job by job.",
   },
   hero: {
-    title: "cops next to a set of separate scanners",
-    lead: "Many teams run one tool per kind of check and read each answer apart. Here is the same work, job by job, with the commands of cops.",
+    title: "Cops next to a set of separate scanners",
+    lead: "Many teams run one tool per kind of check and read each answer apart. Here is the same work, job by job, with the commands of Cops.",
     words: ["secrets", "history", "packages", "Dockerfile", "CI files", "ports", "one gate"],
   },
   two: {
@@ -21,14 +21,14 @@ const en = {
       ],
     },
     with: {
-      title: "With cops, one command",
+      title: "With Cops, one command",
       points: ["One scanner, written from scratch, for both teams", "One list of findings, one gate and one set of exit codes", "A check that failed or left something out fails the gate", "A red check of another host waits for a person"],
     },
   },
   jobs: {
     title: "Job by job",
-    lead: "The right column is the cops command from its README.",
-    head: ["Job", "With separate tools", "With cops"],
+    lead: "The right column is the Cops command from its README.",
+    head: ["Job", "With separate tools", "With Cops"],
     rows: [
       ["Keys left in files", "A secret scanner over the folder", "`cops blue check --only secret`"],
       ["Keys in the git history", "The same scanner again, in its history mode", "`cops blue check --history`; the answer names the first commit that held the key"],
@@ -41,15 +41,15 @@ const en = {
     ],
   },
   lines: {
-    title: "Where cops draws its lines",
-    lead: "So you can see where cops fits and where it stops.",
+    title: "Where Cops draws its lines",
+    lead: "So you can see where Cops fits and where it stops.",
     next: {
-      title: "Lockfiles cops reads next",
+      title: "Lockfiles Cops reads next",
       body: "These are not read yet, and a check that meets one fails the gate instead of passing over it.",
       kinds: ["Bun", "Poetry", "uv", "Pipenv", "Gradle", "Bundler"],
     },
     not: {
-      title: "What cops will not do",
+      title: "What Cops will not do",
       items: ["Guess passwords, or move from one machine to the next", "Plant a web shell, or read data out of a database", "Run an attack no person started, or try to take a service down", "Test a system without permission"],
     },
   },
@@ -59,12 +59,12 @@ export type CompareCopy = typeof en
 
 const id: CompareCopy = {
   meta: {
-    title: "Perbandingan: cops di samping pemindai terpisah",
-    description: "Pekerjaan keamanan yang sama, dengan satu alat untuk tiap jenis pemeriksaan dan dengan satu perintah cops, tugas demi tugas.",
+    title: "Perbandingan: Cops di samping pemindai terpisah",
+    description: "Pekerjaan keamanan yang sama, dengan satu alat untuk tiap jenis pemeriksaan dan dengan satu perintah Cops, tugas demi tugas.",
   },
   hero: {
-    title: "cops di samping sekumpulan pemindai terpisah",
-    lead: "Banyak tim menjalankan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah cops.",
+    title: "Cops di samping sekumpulan pemindai terpisah",
+    lead: "Banyak tim menjalankan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah Cops.",
     words: ["rahasia", "riwayat", "paket", "Dockerfile", "file CI", "port", "satu gerbang"],
   },
   two: {
@@ -79,14 +79,14 @@ const id: CompareCopy = {
       ],
     },
     with: {
-      title: "Dengan cops, satu perintah",
+      title: "Dengan Cops, satu perintah",
       points: ["Satu pemindai, ditulis dari nol, untuk kedua tim", "Satu daftar temuan, satu gerbang, dan satu set kode keluar", "Pemeriksaan yang gagal atau melewatkan sesuatu membuat gerbang gagal", "Pemeriksaan merah ke host lain menunggu manusia"],
     },
   },
   jobs: {
     title: "Tugas demi tugas",
-    lead: "Kolom kanan adalah perintah cops dari README-nya.",
-    head: ["Tugas", "Dengan alat terpisah", "Dengan cops"],
+    lead: "Kolom kanan adalah perintah Cops dari README-nya.",
+    head: ["Tugas", "Dengan alat terpisah", "Dengan Cops"],
     rows: [
       ["Kunci yang tertinggal di file", "Pemindai rahasia di atas folder", "`cops blue check --only secret`"],
       ["Kunci di riwayat git", "Pemindai yang sama lagi, dalam mode riwayatnya", "`cops blue check --history`; jawabannya menyebut commit pertama yang memuat kunci itu"],
@@ -99,15 +99,15 @@ const id: CompareCopy = {
     ],
   },
   lines: {
-    title: "Batas-batas cops",
-    lead: "Supaya Anda bisa melihat di mana cops cocok dan di mana cops berhenti.",
+    title: "Batas-batas Cops",
+    lead: "Supaya Anda bisa melihat di mana Cops cocok dan di mana Cops berhenti.",
     next: {
-      title: "Lockfile yang dibaca cops berikutnya",
+      title: "Lockfile yang dibaca Cops berikutnya",
       body: "Lockfile ini belum dibaca, dan pemeriksaan yang menemukannya membuat gerbang gagal alih-alih melewatinya.",
       kinds: ["Bun", "Poetry", "uv", "Pipenv", "Gradle", "Bundler"],
     },
     not: {
-      title: "Yang tidak akan dilakukan cops",
+      title: "Yang tidak akan dilakukan Cops",
       items: ["Menebak kata sandi, atau berpindah dari satu mesin ke mesin berikutnya", "Menanam web shell, atau membaca data dari database", "Menjalankan serangan yang tidak dimulai manusia, atau mencoba menjatuhkan layanan", "Menguji sistem tanpa izin"],
     },
   },

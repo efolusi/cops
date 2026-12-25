@@ -1,6 +1,6 @@
 {
-  "name": "cops",
-  "short_name": "cops",
+  "name": "Cops",
+  "short_name": "Cops",
   "description": "One security check for what you build and run.",
   "start_url": "/",
   "display": "standalone",

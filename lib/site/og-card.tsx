@@ -49,7 +49,7 @@ export function OgCard({ lang }: { lang: Lang }) {
             <path d={BOX_PATH} fill={BOX_BG} />
             <path d={BOX_MARK_PATH} fill={BOX_FG} fillRule="evenodd" clipRule="evenodd" />
           </svg>
-          <div style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2, color: TEXT }}>cops</div>
+          <div style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2, color: TEXT }}>Cops</div>
         </div>
         <div style={{ display: "flex", fontSize: 54, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.5, color: TEXT }}>{t.meta.card}</div>
         <div style={{ display: "flex", fontSize: 26, color: TEXT_2 }}>{t.hero.facts[1]}</div>

@@ -3,7 +3,7 @@ const en = {
   notFound: {
     title: "Page not found",
     lead: "There is no page at this address. It may have moved when the site grew from one page to several.",
-    home: "Go to the cops home page",
+    home: "Go to the Cops home page",
     docs: "Read the docs",
   },
   error: {
@@ -13,9 +13,9 @@ const en = {
     reload: "Reload the page",
   },
   board: {
-    meta: { title: "cops states and motion", description: "Every state of the cops site's controls, and the values of its motion." },
+    meta: { title: "Cops states and motion", description: "Every state of the Cops site's controls, and the values of its motion." },
     title: "States and motion",
-    lead: "Each control of the cops site in every state it can be in, and the exact values of every movement. Meridian 2.18.0 tokens; two button sizes.",
+    lead: "Each control of the Cops site in every state it can be in, and the exact values of every movement. Meridian 2.18.0 tokens; two button sizes.",
     controls: "Control states",
     buttons: "Buttons: L 48 px and M 40 px (44 px on a phone)",
     rest: "Rest",
@@ -33,7 +33,7 @@ const en = {
     lift: "Hover: lifts 2 px, shadow md",
     available: "Available now",
     faqTitle: "Questions: closed and open",
-    q1: "Does cops run other scanners?",
+    q1: "Does Cops run other scanners?",
     a1: "No.",
     q2: "Does my code leave my machine?",
     a2: "No. A blue check makes no network call.",
@@ -60,7 +60,7 @@ const id: StatesCopy = {
   notFound: {
     title: "Halaman tidak ditemukan",
     lead: "Tidak ada halaman di alamat ini. Mungkin halamannya pindah saat situs ini berkembang dari satu halaman menjadi beberapa.",
-    home: "Ke beranda cops",
+    home: "Ke beranda Cops",
     docs: "Baca dokumentasi",
   },
   error: {
@@ -70,9 +70,9 @@ const id: StatesCopy = {
     reload: "Muat ulang halaman",
   },
   board: {
-    meta: { title: "Keadaan dan gerakan cops", description: "Setiap keadaan kontrol di situs cops, dan nilai gerakannya." },
+    meta: { title: "Keadaan dan gerakan Cops", description: "Setiap keadaan kontrol di situs Cops, dan nilai gerakannya." },
     title: "Keadaan dan gerakan",
-    lead: "Setiap kontrol situs cops dalam setiap keadaannya, dan nilai pasti setiap gerakan. Token Meridian 2.18.0; dua ukuran tombol.",
+    lead: "Setiap kontrol situs Cops dalam setiap keadaannya, dan nilai pasti setiap gerakan. Token Meridian 2.18.0; dua ukuran tombol.",
     controls: "Keadaan kontrol",
     buttons: "Tombol: L 48 px dan M 40 px (44 px di ponsel)",
     rest: "Diam",
@@ -90,7 +90,7 @@ const id: StatesCopy = {
     lift: "Disorot: naik 2 px, bayangan md",
     available: "Tersedia sekarang",
     faqTitle: "Pertanyaan: tertutup dan terbuka",
-    q1: "Apakah cops menjalankan pemindai lain?",
+    q1: "Apakah Cops menjalankan pemindai lain?",
     a1: "Tidak.",
     q2: "Apakah kode saya keluar dari komputer saya?",
     a2: "Tidak. Pemeriksaan biru tidak melakukan panggilan jaringan.",

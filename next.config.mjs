@@ -62,7 +62,7 @@ const nextConfig = {
     if (process.env.NODE_ENV === "production") {
       securityHeaders.push({
         key: "Strict-Transport-Security",
-        value: "max-age=31536000; includeSubDomains; preload",
+        value: "max-age=31536000; includeSubDomains",
       });
     }
     return [{ source: "/:path*", headers: securityHeaders }];

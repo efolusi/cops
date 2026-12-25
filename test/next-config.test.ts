@@ -108,7 +108,7 @@ describe("the response headers", () => {
     expect(h["X-Content-Type-Options"]).toBe("nosniff")
     expect(h["Referrer-Policy"]).toBe("strict-origin-when-cross-origin")
     expect(h["Permissions-Policy"]).toBe("camera=(), microphone=(), geolocation=(), payment=(), usb=()")
-    expect(h["Strict-Transport-Security"]).toMatch(/^max-age=31536000; includeSubDomains; preload$/)
+    expect(h["Strict-Transport-Security"]).toMatch(/^max-age=31536000; includeSubDomains$/)
     expect((await headers(false))["Strict-Transport-Security"]).toBeUndefined()
   })
 

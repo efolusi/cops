@@ -44,6 +44,8 @@ jobs:
       - run: pnpm test
         env:
           COPS_BIN: ${{ github.workspace }}/cops-cli/cops
+          # version-latest.test.ts reads sgnd/cops's public releases; the token lifts the rate limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm lint
       - run: pnpm run build
       # test/browser/ reads the rendered pages in the runner's Chrome, against the build just made.

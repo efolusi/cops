@@ -14,7 +14,12 @@ run("the pinned release", () => {
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
     // The list is newest-first and includes prereleases, so [0] is the latest release of any kind.
     const res = await fetch("https://api.github.com/repos/sgnd/cops/releases?per_page=1", { headers })
-    expect(res.ok, `GitHub releases API returned ${res.status}`).toBe(true)
+    // A rate limit or other GitHub infra error is not a version drift: skip rather than fail the build.
+    // The guard still catches a real mismatch whenever the API answers (CI passes GITHUB_TOKEN).
+    if (!res.ok) {
+      console.warn(`version-latest: skipped, GitHub releases API returned ${res.status}`)
+      return
+    }
     const releases = (await res.json()) as { tag_name: string }[]
     expect(releases.length).toBeGreaterThan(0)
     expect(releases[0].tag_name, "COPS_VERSION is behind the newest sgnd/cops release; bump lib/site/version.ts").toBe(COPS_VERSION)

@@ -36,7 +36,7 @@ export function siteMetadata(lang: Lang): Metadata {
   const { description } = INDEX[lang].meta
   return {
     metadataBase: new URL(siteOrigin()),
-    title: { default: "cops", template: "%s | cops" },
+    title: { default: "Cops", template: "%s | Cops" },
     description,
     other: { release: RELEASE_SHA },
     manifest: "/manifest.webmanifest",
@@ -49,8 +49,8 @@ export function siteMetadata(lang: Lang): Metadata {
       ],
       apple: `/apple-touch-icon.png?v=${ICON_VERSION}`,
     },
-    openGraph: { type: "website", locale: OG_LOCALE[lang], url: pathOf(lang, "index"), siteName: "cops", title: "cops", description, images: [card(lang)] },
-    twitter: { card: "summary_large_image", title: "cops", description, images: [OG_PATHS[lang]] },
+    openGraph: { type: "website", locale: OG_LOCALE[lang], url: pathOf(lang, "index"), siteName: "Cops", title: "Cops", description, images: [card(lang)] },
+    twitter: { card: "summary_large_image", title: "Cops", description, images: [OG_PATHS[lang]] },
   }
 }
 
@@ -76,7 +76,7 @@ export function pageMetadata(lang: Lang, page: Page, meta: PageMeta): Metadata {
       canonical: url,
       languages: { en: pathOf("en", page), id: pathOf("id", page), "x-default": pathOf("en", page) },
     },
-    openGraph: { type: "website", locale: OG_LOCALE[lang], url, siteName: "cops", title: meta.title, description: meta.description, images: [card(lang)] },
+    openGraph: { type: "website", locale: OG_LOCALE[lang], url, siteName: "Cops", title: meta.title, description: meta.description, images: [card(lang)] },
     twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [OG_PATHS[lang]] },
   }
 }

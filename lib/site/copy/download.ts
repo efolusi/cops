@@ -2,11 +2,11 @@
 import { COPS_VERSION } from "../version"
 const en = {
   meta: {
-    title: "Download cops for macOS, Linux and Windows",
-    description: `Download cops ${COPS_VERSION}: one file for macOS, Linux or Windows, checked against its SHA-256.`,
+    title: "Download Cops for macOS, Linux and Windows",
+    description: `Download Cops ${COPS_VERSION}: one file for macOS, Linux or Windows, checked against its SHA-256.`,
   },
   hero: {
-    title: "Download cops",
+    title: "Download Cops",
     lead: "One file for your system, with no Go and no build. The install script checks its SHA-256 against the release before it puts `cops` in `~/.local/bin`.",
     words: ["cops_linux_amd64", "SHA-256 ok", "macOS", "Linux", "Windows"],
   },
@@ -41,16 +41,16 @@ export type DownloadCopy = typeof en
 
 const id: DownloadCopy = {
   meta: {
-    title: "Unduh cops untuk macOS, Linux, dan Windows",
-    description: `Unduh cops ${COPS_VERSION}: satu file untuk macOS, Linux, atau Windows, dicek dengan SHA-256-nya.`,
+    title: "Unduh Cops untuk macOS, Linux, dan Windows",
+    description: `Unduh Cops ${COPS_VERSION}: satu file untuk macOS, Linux, atau Windows, dicek dengan SHA-256-nya.`,
   },
   hero: {
-    title: "Unduh cops",
+    title: "Unduh Cops",
     lead: "Satu file untuk sistem Anda, tanpa Go dan tanpa build. Skrip pemasang mengecek SHA-256-nya dengan rilis sebelum menaruh `cops` di `~/.local/bin`.",
     words: ["cops_linux_amd64", "SHA-256 ok", "macOS", "Linux", "Windows"],
   },
   ways: {
-    title: "Tiga cara memasang cops",
+    title: "Tiga cara memasang Cops",
     unix: { title: "macOS dan Linux", body: `Baris di atas memasang ${COPS_VERSION}, arsip untuk sistem Anda, arm64 atau amd64. \`COPS_VERSION\` menyebut rilisnya, \`COPS_INSTALL_DIR\` folder lain. Untuk membaca skripnya dulu, unduh, baca, lalu jalankan:` },
     windows: { title: "Windows", body: "Unduh `cops_windows_amd64.zip` dari rilisnya dan taruh `cops.exe` di folder yang ada di `PATH` Anda.", open: "Buka halaman rilis" },
     source: { title: "Dari kode sumber", body: "Dengan versi Go yang disebut `go.mod`. Programnya `bin/cops`; `cops version` menyebut bahwa itu build pengembangan." },

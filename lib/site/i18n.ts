@@ -42,11 +42,11 @@ export const OG_LOCALE: Record<Lang, string> = { en: "en_US", id: "id_ID" }
 
 const EN = {
     skip: "Skip to content",
-    home: "cops home",
+    home: "Cops home",
     nav: { label: "Main", index: "Product", pricing: "Pricing", compare: "Compare", security: "Security", docs: "Docs" },
     github: "GitHub",
     download: "Download",
-    downloadCops: "Download cops",
+    downloadCops: "Download Cops",
     source: "Source on GitHub",
     menu: "Menu",
     toDark: "Dark theme",
@@ -65,7 +65,7 @@ const EN = {
       product: "Product",
       overview: "Overview",
       trust: "Trust",
-      limits: "What cops will not do",
+      limits: "What Cops will not do",
       report: "Report a flaw",
       docs: "Docs",
       start: "Get started",
@@ -75,18 +75,18 @@ const EN = {
       releases: "Releases",
       licence: "Commercial licence",
       rights:
-        "© 2026 PT Efolusi Dunia Teknologi. The cops command line © Sugeng Agung Suganda, free software under AGPL-3.0. Logos of other products belong to their owners.",
+        "© 2026 PT Efolusi Dunia Teknologi. The Cops command line © Sugeng Agung Suganda, free software under AGPL-3.0. Logos of other products belong to their owners.",
       star: "Star on GitHub",
     },
 }
 
 const ID: typeof EN = {
     skip: "Lewati ke konten",
-    home: "Beranda cops",
+    home: "Beranda Cops",
     nav: { label: "Utama", index: "Produk", pricing: "Harga", compare: "Perbandingan", security: "Keamanan", docs: "Dokumentasi" },
     github: "GitHub",
     download: "Unduh",
-    downloadCops: "Unduh cops",
+    downloadCops: "Unduh Cops",
     source: "Kode sumber di GitHub",
     menu: "Menu",
     toDark: "Tema gelap",
@@ -105,7 +105,7 @@ const ID: typeof EN = {
       product: "Produk",
       overview: "Ikhtisar",
       trust: "Kepercayaan",
-      limits: "Yang tidak akan dilakukan cops",
+      limits: "Yang tidak akan dilakukan Cops",
       report: "Laporkan celah",
       docs: "Dokumentasi",
       start: "Mulai",
@@ -115,7 +115,7 @@ const ID: typeof EN = {
       releases: "Rilis",
       licence: "Lisensi komersial",
       rights:
-        "© 2026 PT Efolusi Dunia Teknologi. Baris perintah cops © Sugeng Agung Suganda, perangkat lunak bebas di bawah AGPL-3.0. Logo produk lain milik pemiliknya.",
+        "© 2026 PT Efolusi Dunia Teknologi. Baris perintah Cops © Sugeng Agung Suganda, perangkat lunak bebas di bawah AGPL-3.0. Logo produk lain milik pemiliknya.",
       star: "Beri bintang di GitHub",
     },
 }

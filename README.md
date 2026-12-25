@@ -1,6 +1,6 @@
-# cops site
+# Cops site
 
-The website of cops, the open-source command line (https://github.com/sgnd/cops). It is a Next.js site built with
+The website of Cops, the open-source command line (https://github.com/sgnd/cops). It is a Next.js site built with
 OpenNext and served by the Cloudflare Worker `cops` (`wrangler.jsonc`) on `cops.efolusi.com`.
 
 Every page is in English and Indonesian: `/`, `/security`, `/compare`, `/pricing`, `/docs`, `/download`, `/logo`, and
@@ -38,14 +38,14 @@ pnpm preview    # builds with OpenNext and serves it with wrangler, the way Clou
 `test/cli-contract.test.ts` runs the release of the command line the pages describe, and fails on a command, a flag
 or a printed line a page shows that the release does not have. It reads the command table from the program itself
 (`cops schema` and `--help` as JSON). CI downloads the release named by `COPS_VERSION`, checks it against the
-release's `checksums.txt`, and sets `COPS_BIN`. By hand, point `COPS_BIN` at a cops you built; without it the test is
+release's `checksums.txt`, and sets `COPS_BIN`. By hand, point `COPS_BIN` at a Cops you built; without it the test is
 skipped:
 
 ```bash
 COPS_BIN=$HOME/.local/bin/cops pnpm test
 ```
 
-When cops is released again: move `COPS_VERSION`, run the test, and change what it says is no longer true.
+When Cops is released again: move `COPS_VERSION`, run the test, and change what it says is no longer true.
 
 `test/browser/` reads what headless Chrome computed on the built pages, every page in both languages and both themes:
 no shadow on the primary button, every icon at 3:1 or more against its tile, the design's focus ring at every Tab

@@ -4,12 +4,12 @@
  */
 const en = {
   meta: {
-    title: "cops pricing: the command line is free",
-    description: "Every cops check runs in the free command line. Pro and Team are coming soon, with schedules, history, alerts and a team.",
+    title: "Cops pricing: the command line is free",
+    description: "Every Cops check runs in the free command line. Pro and Team are coming soon, with schedules, history, alerts and a team.",
   },
   hero: {
     title: "Pricing: every check is free",
-    lead: "The cops command line holds every check, for any person and any company, with no account. Pro and Team add what needs a server: checks on a schedule, history, alerts and a team.",
+    lead: "The Cops command line holds every check, for any person and any company, with no account. Pro and Team add what needs a server: checks on a schedule, history, alerts and a team.",
     note: "Pro and Team are coming soon. The command line is free today, with every check.",
     words: ["Free: the command line", "Pro", "Team"],
   },
@@ -51,9 +51,9 @@ const en = {
   },
   licence: {
     title: "A commercial licence for closed products",
-    lead: "cops is AGPL-3.0: use it for anything, at home or at work. If you change it and give it to others, you share your source. To build cops into a closed-source product, or where your company does not allow AGPL software, a commercial licence is available.",
+    lead: "Cops is AGPL-3.0: use it for anything, at home or at work. If you change it and give it to others, you share your source. To build Cops into a closed-source product, or where your company does not allow AGPL software, a commercial licence is available.",
     card: "Commercial licence",
-    from: "From PT Efolusi Dunia Teknologi, which holds a licence from the author of cops.",
+    from: "From PT Efolusi Dunia Teknologi, which holds a licence from the author of Cops.",
     read: "Read the licence terms",
   },
   qa: {
@@ -71,12 +71,12 @@ export type PricingCopy = typeof en
 
 const id: PricingCopy = {
   meta: {
-    title: "Harga cops: baris perintahnya gratis",
-    description: "Setiap pemeriksaan cops berjalan di baris perintah yang gratis. Pro dan Team segera hadir, dengan jadwal, riwayat, peringatan, dan tim.",
+    title: "Harga Cops: baris perintahnya gratis",
+    description: "Setiap pemeriksaan Cops berjalan di baris perintah yang gratis. Pro dan Team segera hadir, dengan jadwal, riwayat, peringatan, dan tim.",
   },
   hero: {
     title: "Harga: setiap pemeriksaan gratis",
-    lead: "Baris perintah cops memuat setiap pemeriksaan, untuk siapa saja dan perusahaan mana saja, tanpa akun. Pro dan Team menambahkan yang butuh server: pemeriksaan terjadwal, riwayat, peringatan, dan tim.",
+    lead: "Baris perintah Cops memuat setiap pemeriksaan, untuk siapa saja dan perusahaan mana saja, tanpa akun. Pro dan Team menambahkan yang butuh server: pemeriksaan terjadwal, riwayat, peringatan, dan tim.",
     note: "Pro dan Team segera hadir. Baris perintahnya gratis hari ini, dengan setiap pemeriksaan.",
     words: ["Gratis: baris perintah", "Pro", "Team"],
   },
@@ -118,9 +118,9 @@ const id: PricingCopy = {
   },
   licence: {
     title: "Lisensi komersial untuk produk tertutup",
-    lead: "cops berlisensi AGPL-3.0: pakai untuk apa saja, di rumah atau di kantor. Jika Anda mengubahnya dan memberikannya kepada orang lain, Anda membagikan kode sumbernya. Untuk memasukkan cops ke produk sumber tertutup, atau bila perusahaan Anda tidak mengizinkan perangkat lunak AGPL, tersedia lisensi komersial.",
+    lead: "Cops berlisensi AGPL-3.0: pakai untuk apa saja, di rumah atau di kantor. Jika Anda mengubahnya dan memberikannya kepada orang lain, Anda membagikan kode sumbernya. Untuk memasukkan Cops ke produk sumber tertutup, atau bila perusahaan Anda tidak mengizinkan perangkat lunak AGPL, tersedia lisensi komersial.",
     card: "Lisensi komersial",
-    from: "Dari PT Efolusi Dunia Teknologi, yang memegang lisensi dari pembuat cops.",
+    from: "Dari PT Efolusi Dunia Teknologi, yang memegang lisensi dari pembuat Cops.",
     read: "Baca ketentuan lisensinya",
   },
   qa: {

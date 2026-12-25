@@ -8,7 +8,7 @@ describe("llms.txt", () => {
   const text = buildLlms()
 
   it("names cops, the facts, the holder and the source, built from the site's own source", () => {
-    expect(text).toMatch(/^# cops/)
+    expect(text).toMatch(/^# Cops/)
     expect(text).toContain("AGPL-3.0")
     expect(text).toContain("macOS, Linux, Windows")
     expect(text).toContain("IDR 0")

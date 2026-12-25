@@ -2,7 +2,7 @@ import { I, Mark } from "./parts"
 import { COMMERCIAL_LICENSE_URL, PLAN_URL, RELEASES_URL, REPO_URL, SECURITY_URL, SIBLINGS } from "@/lib/addresses"
 import { COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
 
-/** The footer of every page: the name and what cops is, four columns of links (the last ends with this page in the other language), the legal line. */
+/** The footer of every page: the name and what Cops is, four columns of links (the last ends with this page in the other language), the legal line. */
 export function SiteFooter({ lang, page }: { lang: Lang; page: Page | null }) {
   const t = COMMON[lang]
   const other: Lang = lang === "en" ? "id" : "en"
@@ -16,11 +16,11 @@ export function SiteFooter({ lang, page }: { lang: Lang; page: Page | null }) {
               <span className="mark">
                 <Mark size={28} />
               </span>
-              cops
+              Cops
             </a>
             <p className="t-small">{f.tagline}</p>
             <p className="t-small family">
-              {f.family} <a href={SIBLINGS.komando}>komando</a> {f.and} <a href={SIBLINGS.zoyya}>zoyya</a>
+              {f.family} <a href={SIBLINGS.komando}>Komando</a> {f.and} <a href={SIBLINGS.zoyya}>Zoyya</a>
             </p>
           </div>
           <div className="foot-col">

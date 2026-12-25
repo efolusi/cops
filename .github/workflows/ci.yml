@@ -54,3 +54,13 @@ jobs:
           pnpm test:browser
         env:
           SITE_URL: http://127.0.0.1:3000
+      # The deploy runs the OpenNext Worker build, not `next build`; a change can
+      # pass next build and break it (a dependency bump moved the page cache files
+      # on a sister site). Run it here so the pull request catches it.
+      - name: Build the Cloudflare Worker
+        run: |
+          pnpm exec opennextjs-cloudflare build || {
+            echo "::error::the OpenNext Worker build failed; the page cache layout may have moved"
+            find .open-next/cache -maxdepth 4 2>/dev/null || true
+            exit 1
+          }

@@ -3,5 +3,15 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   workerd: true
+# A dependency version must be at least 14 days old before it is installed, so a
+# freshly published (possibly compromised) release cannot land in a build. Our own
+# packages are excluded: we control when they ship. A security fix younger than 14
+# days is taken by hand, with its version and date recorded.
+minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
-  - '@efolusi/meridian@2.18.0'
+  - '@efolusi/meridian'
+  # next 16.4.6 is a security fix taken on 2026-12-25 (it cleared the open
+  # advisories on the 16.3 line) while younger than 14 days, the hand-take the
+  # rule allows. Remove this line on or after 2027-01-08, when it ages past the
+  # floor.
+  - 'next@16.4.6'

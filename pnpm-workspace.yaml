@@ -10,8 +10,3 @@ allowBuilds:
 minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
   - '@efolusi/meridian'
-  # next 16.4.6 is a security fix taken on 2026-12-25 (it cleared the open
-  # advisories on the 16.3 line) while younger than 14 days, the hand-take the
-  # rule allows. Remove this line on or after 2027-01-08, when it ages past the
-  # floor.
-  - 'next@16.4.6'

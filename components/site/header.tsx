@@ -8,18 +8,21 @@ import { BoxMark } from "@/components/shared/brand-mark"
 import { REPO_URL } from "@/lib/addresses"
 import { COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
 
-const NAV: Page[] = ["index", "pricing", "compare", "security", "docs"]
+// The four nav links of the one header standard (2026-12-26). Security leaves the nav: it stays linked from the
+// Product page (a visible link) and the footer.
+const NAV: Page[] = ["index", "pricing", "compare", "docs"]
 
-function Glyph({ name, size = 16 }: { name: string; size?: 16 | 20 }) {
+function Glyph({ name, size = 20 }: { name: string; size?: 16 | 20 }) {
   // The header passes Meridian glyph names; the cast is to Meridian's IconName (every page's render is tested).
   return <Icon name={name as IconName} size={size} strokeWidth={2} className="i" />
 }
 
 /**
- * The header of every page: the skip link first, the name, the five pages, then the actions in one order on
- * every page: the other language, the theme switch, GitHub and Download. On a phone the pages and the actions
- * move into a menu: a real button that says whether it is open, closed again by Escape, which gives the focus
- * back to the button. Plain anchors, so a click to another page or the other language is a full page load.
+ * The header of every page, the one header standard (form A, notes/business/efolusi/meridian/research/
+ * 2026-12-26-header-standard.md): the skip link first, the name, the four pages, then the four tools in one order
+ * on every page: the other language, the theme switch, GitHub and Download. Below 860 px the pages and the tools
+ * move into a menu: a real button that says whether it is open, closed again by Escape, which gives the focus back
+ * to the button. Plain anchors, so a click to another page or the other language is a full page load.
  */
 export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
   const t = COMMON[lang]
@@ -28,6 +31,8 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
   const button = useRef<HTMLButtonElement>(null)
   const { theme, toggleTheme } = useTheme()
   const dark = theme === "dark"
+  // The theme control names the action it does: in the dark theme it switches to light, and the other way round.
+  const themeName = dark ? t.toLight : t.toDark
 
   useEffect(() => {
     if (!open) return
@@ -76,49 +81,69 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
           {links}
         </nav>
         <div className="head-actions">
-          <a className="lang-btn hide-s" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other} aria-label={t.otherLang.label}>
+          <a
+            className="lang-btn tip-host hide-s"
+            href={pathOf(other, page ?? "index")}
+            hrefLang={other}
+            lang={other}
+            aria-label={t.otherLang.name}
+            title={t.otherLang.tip}
+            data-tip={t.otherLang.tip}
+          >
             <Glyph name="globe" />
-            <span className="lang-code" aria-hidden="true">{t.otherLang.code}</span>
+            <span className="lang-code" aria-hidden="true">
+              {t.otherLang.code}
+            </span>
           </a>
-          <button className="icon-btn theme-btn hide-s" type="button" aria-label={t.toDark} aria-pressed={dark} onClick={switchTheme}>
-            <span className="sun">
-              <Glyph name="sun" />
-            </span>
-            <span className="moon">
-              <Glyph name="moon" />
-            </span>
+          <button
+            className="icon-btn theme-btn tip-host hide-s"
+            type="button"
+            aria-label={themeName}
+            title={themeName}
+            data-tip={themeName}
+            onClick={switchTheme}
+          >
+            <Glyph name={dark ? "sun" : "moon"} />
           </button>
-          <a className="icon-btn github-btn tip-host hide-s" href={REPO_URL} aria-label={t.source} title={t.source} data-tip={t.source}>
+          <a className="icon-btn github-btn tip-host hide-s" href={REPO_URL} aria-label={t.github} title={t.github} data-tip={t.github}>
             <Glyph name="github" />
           </a>
           <a className="btn btn-m btn-primary hide-s" href={pathOf(lang, "download")}>
             <Glyph name="download" />
             {t.download}
           </a>
-          <button ref={button} className="menu-btn" type="button" aria-label={t.menu} aria-expanded={open} aria-controls="mnav" onClick={() => setOpen((o) => !o)}>
-            <Glyph name={open ? "x" : "menu"} size={20} />
+          <button
+            ref={button}
+            className="menu-btn"
+            type="button"
+            aria-label={open ? t.menuClose : t.menuOpen}
+            aria-expanded={open}
+            aria-controls="mnav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <Glyph name={open ? "x" : "menu"} />
           </button>
         </div>
       </div>
       <div className="mnav" id="mnav" hidden={!open}>
         <div className="wrap">
           <nav aria-label={t.nav.label}>{links}</nav>
-          <div className="mnav-actions">
-            <a className="btn btn-secondary" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other}>
+          <a className="btn btn-m btn-primary mnav-download" href={pathOf(lang, "download")}>
+            <Glyph name="download" />
+            {t.downloadCops}
+          </a>
+          <div className="mnav-tools">
+            <a className="lang-btn" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other} aria-label={t.otherLang.name} title={t.otherLang.tip}>
               <Glyph name="globe" />
-              {t.otherLang.label}
+              <span className="lang-code" aria-hidden="true">
+                {t.otherLang.code}
+              </span>
             </a>
-            <button className="btn btn-secondary" type="button" onClick={switchTheme}>
+            <button className="icon-btn theme-btn" type="button" aria-label={themeName} title={themeName} onClick={switchTheme}>
               <Glyph name={dark ? "sun" : "moon"} />
-              {dark ? t.toLight : t.toDark}
             </button>
-            <a className="btn btn-secondary" href={REPO_URL}>
+            <a className="icon-btn github-btn" href={REPO_URL} aria-label={t.github} title={t.github}>
               <Glyph name="github" />
-              {t.source}
-            </a>
-            <a className="btn btn-primary" href={pathOf(lang, "download")}>
-              <Glyph name="download" />
-              {t.downloadCops}
             </a>
           </div>
         </div>

@@ -71,6 +71,7 @@ const en = {
   limits: {
     label: "What Cops will not do",
     statement: "Cops proves that a hole is there. It does not use it, and it never tests a system without **permission**.",
+    link: "See the security rules",
   },
   agents: {
     title: "Cops for AI agents: every check, never the gate",
@@ -231,6 +232,7 @@ const id: IndexCopy = {
   limits: {
     label: "Yang tidak akan dilakukan Cops",
     statement: "Cops membuktikan bahwa sebuah celah ada. Cops tidak memakainya, dan tidak pernah menguji sistem tanpa **izin**.",
+    link: "Lihat aturan keamanannya",
   },
   agents: {
     title: "Cops untuk agen AI: semua pemeriksaan, tidak pernah gerbangnya",
@@ -259,11 +261,11 @@ const id: IndexCopy = {
     ],
   },
   product: {
-    title: "Baris perintah Cops gratis. Sisanya dibangun di atasnya.",
-    lead: "Setiap pemeriksaan berjalan di baris perintah yang gratis, tanpa akun. Bagian berbayar menambahkan yang butuh server atau ponsel: jadwal, riwayat, tim.",
+    title: "Command line Cops gratis. Sisanya dibangun di atasnya.",
+    lead: "Setiap pemeriksaan berjalan di command line yang gratis, tanpa akun. Bagian berbayar menambahkan yang butuh server atau ponsel: jadwal, riwayat, tim.",
     cli: {
       badge: "Gratis, tersedia sekarang",
-      title: "Baris perintah",
+      title: "Command line",
       points: ["Kedua tim, setiap pemeriksaan, gerbangnya", "Jawaban JSON untuk program dan agen", "macOS, Linux, dan Windows"],
     },
     parts: [
@@ -275,7 +277,7 @@ const id: IndexCopy = {
   },
   next: {
     title: "Segera hadir: lebih banyak pemeriksaan dalam satu perintah",
-    lead: "Setiap pemeriksaan baru masuk ke daftar temuan, gerbang, dan laporan yang sama. Baris perintahnya sudah memuat namanya.",
+    lead: "Setiap pemeriksaan baru masuk ke daftar temuan, gerbang, dan laporan yang sama. Command line sudah memuat namanya.",
     terminal: "Terminal: cops schema --coming-soon",
     lanes: [
       {

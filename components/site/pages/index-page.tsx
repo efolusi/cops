@@ -284,6 +284,10 @@ export function IndexPage({ lang }: { lang: Lang }) {
             {t.limits.label}
           </h2>
           <WordHighlight sentence={t.limits.statement} />
+          <a className="stmt-link" href={pathOf(lang, "security")}>
+            {t.limits.link}
+            <I name="arrow-right" size={20} />
+          </a>
         </div>
       </section>
 

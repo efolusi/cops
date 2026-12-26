@@ -71,22 +71,22 @@ export type PricingCopy = typeof en
 
 const id: PricingCopy = {
   meta: {
-    title: "Harga Cops: baris perintahnya gratis",
-    description: "Setiap pemeriksaan Cops berjalan di baris perintah yang gratis. Pro dan Team segera hadir, dengan jadwal, riwayat, peringatan, dan tim.",
+    title: "Harga Cops: command line gratis",
+    description: "Setiap pemeriksaan Cops berjalan di command line yang gratis. Pro dan Team segera hadir, dengan jadwal, riwayat, peringatan, dan tim.",
   },
   hero: {
     title: "Harga: setiap pemeriksaan gratis",
-    lead: "Baris perintah Cops memuat setiap pemeriksaan, untuk siapa saja dan perusahaan mana saja, tanpa akun. Pro dan Team menambahkan yang butuh server: pemeriksaan terjadwal, riwayat, peringatan, dan tim.",
-    note: "Pro dan Team segera hadir. Baris perintahnya gratis hari ini, dengan setiap pemeriksaan.",
-    words: ["Gratis: baris perintah", "Pro", "Team"],
+    lead: "Command line Cops memuat setiap pemeriksaan, untuk siapa saja dan perusahaan mana saja, tanpa akun. Pro dan Team menambahkan yang butuh server: pemeriksaan terjadwal, riwayat, peringatan, dan tim.",
+    note: "Pro dan Team segera hadir. Command line gratis hari ini, dengan setiap pemeriksaan.",
+    words: ["Gratis: command line", "Pro", "Team"],
   },
   plans: {
-    title: "Tiga paket di atas satu baris perintah",
+    title: "Tiga paket di atas satu command line",
     free: {
       name: "Gratis",
       badge: "Tersedia sekarang",
       price: "$0",
-      per: "Baris perintahnya, untuk setiap orang dan setiap perusahaan, selamanya",
+      per: "Command line, untuk setiap orang dan setiap perusahaan, selamanya",
       points: ["Pemeriksaan biru: rahasia, riwayat git, paket, Dockerfile, file CI", "Pemeriksaan merah untuk host yang boleh Anda uji", "Gerbang, kode keluar, dan jawaban JSON untuk agen", "macOS, Linux, dan Windows, AGPL-3.0"],
     },
     pro: {
@@ -109,7 +109,7 @@ const id: PricingCopy = {
     head: ["Bagian", "Gratis", "Pro", "Team"],
     yes: "Ya",
     no: "Tidak",
-    groups: ["Pemeriksaan, di baris perintah", "Terkelola", "Tim"],
+    groups: ["Pemeriksaan, di command line", "Terkelola", "Tim"],
     rows: {
       checks: ["Pemeriksaan biru atas file dan riwayat git", "Pemeriksaan merah atas host yang boleh Anda uji", "Gerbang, kode keluar, dan JSON untuk agen", "AI dengan kunci Anda sendiri"],
       hosted: ["Pemeriksaan terjadwal, dengan peringatan", "Riwayat dan banyak repositori dalam satu layar", "Perbaikan oleh AI, dibuka sebagai pull request", "Permukaan serangan dipantau setelah domain terbukti milik Anda"],
@@ -126,10 +126,10 @@ const id: PricingCopy = {
   qa: {
     title: "Pertanyaan tentang harga",
     items: [
-      ["Apakah baris perintah gratis dipangkas?", "Tidak. Baris perintahnya lengkap: tidak ada pemeriksaan yang butuh akun atau paket berbayar."],
-      ["Apakah kode saya terlihat oleh Anda pada paket gratis?", "Tidak. Baris perintahnya berjalan di komputer Anda dan menyimpan datanya di `~/.cops`."],
-      ["Berapa harga Pro dan Team?", "Segera hadir. Baris perintahnya gratis hari ini, dengan setiap pemeriksaan; harga Pro dan Team hadir bersama paketnya."],
-      ["Apakah ada aplikasi desktop?", "Tidak. Pekerjaan di meja dilakukan di baris perintah dan aplikasi web; aplikasi ponsel untuk peringatan dan pengecualian."],
+      ["Apakah command line gratis dipangkas?", "Tidak. Command line lengkap: tidak ada pemeriksaan yang butuh akun atau paket berbayar."],
+      ["Apakah kode saya terlihat oleh Anda pada paket gratis?", "Tidak. Command line berjalan di komputer Anda dan menyimpan datanya di `~/.cops`."],
+      ["Berapa harga Pro dan Team?", "Segera hadir. Command line gratis hari ini, dengan setiap pemeriksaan; harga Pro dan Team hadir bersama paketnya."],
+      ["Apakah ada aplikasi desktop?", "Tidak. Pekerjaan di meja dilakukan di command line dan aplikasi web; aplikasi ponsel untuk peringatan dan pengecualian."],
     ],
   },
 }

@@ -98,7 +98,7 @@ describe("the theme switch without JavaScript", () => {
   // Nothing sets data-theme without JavaScript, and the switch cannot switch then: it stays out of sight until
   // the theme script has run, so it never names a theme the page does not show.
   it("is hidden until the theme is set", () => {
-    expect(readFileSync("components/site/header.tsx", "utf8")).toMatch(/className="icon-btn theme-btn hide-s"/)
+    expect(readFileSync("components/site/header.tsx", "utf8")).toMatch(/className="[^"]*\bicon-btn\b[^"]*\btheme-btn\b[^"]*\bhide-s\b[^"]*"/)
     expect(globals.replace(/\s+/g, " ")).toContain("html:not([data-theme]) .theme-btn { visibility: hidden; }")
   })
 })

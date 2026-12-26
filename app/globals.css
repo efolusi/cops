@@ -678,11 +678,21 @@ summary:focus-visible,
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--border-default);
-  background: color-mix(in srgb, var(--surface-page) 92%, transparent);
-  backdrop-filter: saturate(1.2) blur(8px);
+  /* An even, opaque ground in the page surface colour, so nothing scrolling under the sticky header shows
+     through (the header standard, 2026-12-26). No translucency, no backdrop blur. */
+  background: var(--surface-page);
+}
+/* The header's own buttons (both Download anchors) are 44 px high with the standard's control corner and icon. */
+.site-header .btn {
+  height: 44px;
+  border-radius: var(--radius-md);
+}
+.site-header .btn .i {
+  width: 20px;
+  height: 20px;
 }
 .site-header .wrap {
-  height: 72px;
+  height: 76px;
   display: flex;
   align-items: center;
   gap: 0;
@@ -722,10 +732,9 @@ summary:focus-visible,
   margin-left: 32px;
 }
 .nav-links a {
-  height: 40px;
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 10px 14px;
   border-radius: 10px;
   font: 500 var(--text-md) / 1 var(--font-sans);
   color: var(--text-secondary);
@@ -744,11 +753,14 @@ summary:focus-visible,
   /* the tools stay at the right */
   margin-left: auto;
 }
+/* The header tools (language, theme, GitHub) share one box: 44 px high, the standard's control border and corner,
+   a 20 px icon, text-sm semibold. --border-control is the standard's control edge (Meridian 2.18.0, --sand-500;
+   3.3:1 light, 3.7:1 dark). theme and GitHub are square 44 × 44 (.icon-btn). */
 .icon-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--border-default);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-control);
   background: var(--surface-card);
   color: var(--text-secondary);
   display: flex;
@@ -763,17 +775,19 @@ summary:focus-visible,
 .icon-btn:active {
   transform: scale(0.96);
 }
-/* The language button is an anchor in the icon-btn shape, widened to hold the globe and the other language's
-   two-letter code (EN or ID): a full page load to the other language. */
+/* The language button is an anchor in the tool box, at least 44 wide with 10 px side padding, holding the globe
+   and the other language's two-letter code (EN or ID): a full page load to the other language. */
 .lang-btn {
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-default);
+  height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-control);
   background: var(--surface-card);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   text-decoration: none;
   transition:
@@ -789,12 +803,12 @@ summary:focus-visible,
   letter-spacing: 0.02em;
 }
 .icon-btn .i {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 .lang-btn .i {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 @media (hover: hover) {
   .icon-btn:hover {
@@ -850,21 +864,12 @@ html:not([data-theme]) .theme-btn {
 html:not([data-theme]) .menu-btn {
   display: none;
 }
-.theme-btn .moon {
-  display: none;
-}
-.theme-btn[aria-pressed="true"] .moon {
-  display: flex;
-}
-.theme-btn[aria-pressed="true"] .sun {
-  display: none;
-}
 .menu-btn {
   display: none;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-control);
   background: var(--surface-card);
   color: var(--text-primary);
   align-items: center;
@@ -892,33 +897,38 @@ html:not([data-theme]) .menu-btn {
   display: flex;
   flex-direction: column;
 }
+/* Phone menu rows, the header standard's form (2026-12-26, the sheet the owner chose): plain text links, no icon,
+   no filled ground; each row at least 52 px high, 17 px regular text in --text-primary, a 1 px divider under each;
+   the current page is marked by aria-current and semibold weight only (no bar, no ground). */
 .mnav nav a {
-  min-height: 48px;
+  min-height: 52px;
   display: flex;
   align-items: center;
-  font: 500 var(--text-lg) / 1 var(--font-sans);
-  color: var(--text-secondary);
+  padding: 14px 4px;
+  font: 400 17px / 1.2 var(--font-sans);
+  color: var(--text-primary);
   border-bottom: 1px solid var(--border-default);
 }
 .mnav nav a[aria-current] {
-  color: var(--text-primary);
+  font-weight: 600;
 }
-.mnav-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+/* The Download button spans the menu width; the three tools sit in one row under it. */
+.mnav-download {
+  width: 100%;
   margin-top: 24px;
 }
-.mnav-actions .btn {
-  width: 100%;
+.mnav-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
 }
-@media (min-width: 1024px) {
+@media (min-width: 860px) {
   .mnav {
     display: none;
   }
 }
-/* tablet: the five pages and the actions move into the menu, as on a phone; the language stays in the bar */
-@media (max-width: 1023px) {
+/* below 860: the four pages and the tools move into the menu; the bar holds the logo and the menu button only */
+@media (max-width: 859px) {
   .nav-links,
   .head-actions .hide-s {
     display: none;
@@ -1338,22 +1348,8 @@ html:not([data-theme]) .menu-btn {
   .site-header .wrap {
     height: 64px;
   }
-  .nav-links,
-  .head-actions .hide-s {
-    display: none;
-  }
-  .menu-btn {
-    display: flex;
-  }
-  .icon-btn {
-    width: 44px;
-    height: 44px;
-  }
   .logo {
     min-height: 44px;
-  }
-  .btn-m {
-    height: 44px;
   }
   .actions {
     flex-direction: column;

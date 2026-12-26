@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { LANGS, PAGES, pathOf, type Lang, type Page } from "../../lib/site/i18n"
+import { COMMON, LANGS, PAGES, pathOf, type Lang, type Page } from "../../lib/site/i18n"
 import { Chrome, COLOUR, type Tab, type View } from "./chrome"
 
 // What the browser computed on the built site: the tests run against SITE_URL (a `next start` of the production
@@ -455,56 +455,151 @@ describe("the home FAQ heading above its questions", () => {
   })
 })
 
-describe("the header GitHub control", () => {
-  // Icon only, in the same box as the theme button beside it (width, height, radius within 1 px), with equal gaps
-  // between the header tools. On a phone the tools move into the menu, where the control keeps a 44 px tap target.
-  const BOXES = `(async () => {
-    const barGh = document.querySelector('.head-actions .github-btn');
-    let gh, th;
-    if (barGh && barGh.getBoundingClientRect().width > 0) {
-      gh = barGh; th = document.querySelector('.head-actions .theme-btn');
-    } else {
-      document.querySelector('.menu-btn').click();
-      for (let i = 0; i < 50 && document.querySelector('.mnav').hasAttribute('hidden'); i++) await new Promise((r) => setTimeout(r, 20));
-      gh = [...document.querySelectorAll('.mnav-actions a[href]')].find((a) => /^https?:/.test(a.getAttribute('href')));
-      th = document.querySelector('.mnav-actions button');
+describe("the one header standard (form A)", () => {
+  // notes/business/efolusi/meridian/research/2026-12-26-header-standard.md. Four nav links, four tools in one
+  // order, 44 px control boxes with an even opaque ground, and a phone menu of plain rows. English and Indonesian,
+  // light and dark; the desktop at 1440, the phone at 390.
+  const NAV = ["index", "pricing", "compare", "docs"] as const
+
+  for (const lang of LANGS) {
+    const t = COMMON[lang]
+    for (const theme of ["light", "dark"] as const) {
+      const at = `${pathOf(lang, "index")} ${theme}`
+
+      it(`has the four nav pages in order and no Download link (${lang} ${theme})`, async () => {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme })
+        try {
+          const links = await tab.ev<{ text: string; href: string }[]>(
+            `[...document.querySelectorAll('.site-header .nav-links a')].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href') }))`,
+          )
+          expect(
+            links.map((l) => l.text),
+            `${at}: nav texts`,
+          ).toEqual(NAV.map((p) => t.nav[p as keyof typeof t.nav]))
+          for (let i = 0; i < NAV.length; i++) expect(links[i].href, `${at}: nav target ${NAV[i]}`).toBe(pathOf(lang, NAV[i]))
+          expect(
+            links.some((l) => new RegExp(`^(${t.download}|${t.downloadCops})$`, "i").test(l.text)),
+            `${at}: a Download link is in the nav`,
+          ).toBe(false)
+        } finally {
+          await tab.close()
+        }
+      })
+
+      it(`has the four tools in order with their names and tooltips (${lang} ${theme})`, async () => {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme })
+        try {
+          const tools = await tab.ev<{ cls: string; name: string; tip: string | null; href: string | null; text: string }[]>(
+            `[...document.querySelectorAll('.head-actions > .hide-s')].map((e) => ({ cls: e.className, name: (e.getAttribute('aria-label') || '').trim(), tip: e.getAttribute('title'), href: e.getAttribute('href'), text: e.textContent.trim() }))`,
+          )
+          expect(tools.length, `${at}: language, theme, GitHub, Download`).toBe(4)
+          expect(tools[0].cls, `${at}: tool 1 is the language`).toContain("lang-btn")
+          expect(tools[0].name, `${at}: language name`).toBe(t.otherLang.name)
+          expect(tools[0].tip, `${at}: language tooltip`).toBe(t.otherLang.tip)
+          expect(tools[1].cls, `${at}: tool 2 is the theme`).toContain("theme-btn")
+          expect([t.toDark, t.toLight], `${at}: theme name ${tools[1].name}`).toContain(tools[1].name)
+          expect(tools[1].tip, `${at}: theme tooltip`).toBe(tools[1].name)
+          expect(tools[2].cls, `${at}: tool 3 is GitHub`).toContain("github-btn")
+          expect(tools[2].name, `${at}: GitHub name`).toBe("GitHub")
+          expect(tools[2].tip, `${at}: GitHub tooltip`).toBe("GitHub")
+          expect(/github\.com/.test(tools[2].href ?? ""), `${at}: GitHub href`).toBe(true)
+          expect(tools[3].cls, `${at}: tool 4 is Download`).toContain("btn-primary")
+          expect(tools[3].text, `${at}: Download text`).toBe(t.download)
+          expect(tools[3].href, `${at}: Download target`).toBe(pathOf(lang, "download"))
+        } finally {
+          await tab.close()
+        }
+      })
+
+      it(`draws the tools 44 px high, theme and GitHub equal, with equal gaps (${lang} ${theme})`, async () => {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme })
+        try {
+          const m = await tab.ev<{ heights: number[]; gaps: number[]; th: { w: number; h: number; radius: number }; gh: { w: number; h: number; radius: number } }>(`(() => {
+            const kids = [...document.querySelector('.head-actions').children].filter((c) => getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0);
+            const rects = kids.map((c) => c.getBoundingClientRect());
+            const gaps = []; for (let i = 1; i < rects.length; i++) gaps.push(rects[i].left - rects[i - 1].right);
+            const box = (sel) => { const e = document.querySelector('.head-actions ' + sel); const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, radius: parseFloat(getComputedStyle(e).borderTopLeftRadius) }; };
+            return { heights: rects.map((r) => r.height), gaps, th: box('.theme-btn'), gh: box('.github-btn') };
+          })()`)
+          expect(m.heights.length, `${at}: four tools`).toBe(4)
+          for (const h of m.heights) expect(Math.abs(h - 44), `${at}: a tool is ${h}px, not 44`).toBeLessThanOrEqual(1)
+          expect(Math.max(...m.gaps) - Math.min(...m.gaps), `${at}: gaps ${m.gaps.map((g) => g.toFixed(1)).join(", ")}`).toBeLessThanOrEqual(1)
+          expect(Math.abs(m.th.w - m.gh.w), `${at}: theme w ${m.th.w} vs GitHub w ${m.gh.w}`).toBeLessThanOrEqual(1)
+          expect(Math.abs(m.th.h - m.gh.h), `${at}: theme h ${m.th.h} vs GitHub h ${m.gh.h}`).toBeLessThanOrEqual(1)
+          expect(Math.abs(m.th.radius - m.gh.radius), `${at}: theme radius ${m.th.radius} vs GitHub radius ${m.gh.radius}`).toBeLessThanOrEqual(1)
+        } finally {
+          await tab.close()
+        }
+      })
+
+      it(`draws an opaque header ground, no backdrop filter (${lang} ${theme})`, async () => {
+        // With a section scrolled under the sticky header, nothing may show through. The ground is one opaque colour
+        // across the bar (background alpha 1, no backdrop filter), so the five-x-position sample the standard asks
+        // for cannot differ: a translucent ground or a blur would drop the alpha or set a filter here.
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme })
+        try {
+          const g = await tab.ev<{ alpha: number; filter: string }>(`(() => {
+            scrollTo(0, 1200);
+            const cs = getComputedStyle(document.querySelector('.site-header'));
+            const m = (cs.backgroundColor.match(/[\\d.]+/g) || []).map(Number);
+            return { alpha: m.length === 4 ? m[3] : 1, filter: cs.backdropFilter || 'none' };
+          })()`)
+          expect(g.alpha, `${at}: header background alpha ${g.alpha}`).toBe(1)
+          expect(g.filter, `${at}: header has a backdrop filter`).toBe("none")
+        } finally {
+          await tab.close()
+        }
+      })
+
+      it(`opens a phone menu of plain rows in the right order (${lang} ${theme})`, async () => {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 390, theme })
+        try {
+          const m = await tab.ev<{
+            rows: { text: string; h: number; bgAlpha: number; icons: number; divider: number; current: boolean; weight: number }[]
+            downloadTop: number
+            downloadWidth: number
+            downloadText: string
+            wrapWidth: number
+            toolsTop: number
+            toolHeights: number[]
+            navBottom: number
+          }>(`(async () => {
+            document.querySelector('.menu-btn').click();
+            for (let i = 0; i < 50 && document.querySelector('.mnav').hasAttribute('hidden'); i++) await new Promise((r) => setTimeout(r, 20));
+            const a = (c) => { const m = (c.match(/[\\d.]+/g) || []).map(Number); return m.length === 4 ? m[3] : 1; };
+            const rows = [...document.querySelectorAll('.mnav nav a')].map((e) => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return { text: e.textContent.trim(), h: r.height, bgAlpha: a(cs.backgroundColor), icons: e.querySelectorAll('.i').length, divider: parseFloat(cs.borderBottomWidth), current: e.getAttribute('aria-current') === 'page', weight: parseInt(cs.fontWeight, 10) }; });
+            const dl = document.querySelector('.mnav-download'); const dr = dl.getBoundingClientRect();
+            const tools = [...document.querySelectorAll('.mnav-tools > *')].map((e) => e.getBoundingClientRect());
+            const navBottom = Math.max(...[...document.querySelectorAll('.mnav nav a')].map((e) => e.getBoundingClientRect().bottom));
+            return { rows, downloadTop: dr.top, downloadWidth: dr.width, downloadText: dl.textContent.trim(), wrapWidth: document.querySelector('.mnav .wrap').getBoundingClientRect().width, toolsTop: Math.min(...tools.map((r) => r.top)), toolHeights: tools.map((r) => r.height), navBottom };
+          })()`)
+          expect(
+            m.rows.map((r) => r.text),
+            `${at}: phone nav rows`,
+          ).toEqual(NAV.map((p) => t.nav[p as keyof typeof t.nav]))
+          for (const r of m.rows) {
+            expect(r.h, `${at}: row "${r.text}" is ${r.h}px`).toBeGreaterThanOrEqual(52)
+            expect(r.icons, `${at}: row "${r.text}" has an icon`).toBe(0)
+            expect(r.bgAlpha, `${at}: row "${r.text}" has a filled ground`).toBe(0)
+            expect(Math.abs(r.divider - 1), `${at}: row "${r.text}" divider ${r.divider}`).toBeLessThanOrEqual(0.5)
+          }
+          const current = m.rows.find((r) => r.current)
+          expect(current?.text, `${at}: the current page row`).toBe(t.nav.index)
+          expect(current!.weight, `${at}: current row weight ${current!.weight}`).toBeGreaterThanOrEqual(600)
+          for (const r of m.rows.filter((r) => !r.current)) expect(r.weight, `${at}: row "${r.text}" weight ${r.weight}`).toBeLessThan(600)
+          expect(m.downloadTop, `${at}: Download sits above the tools`).toBeGreaterThan(m.navBottom - 1)
+          expect(m.downloadTop, `${at}: Download sits above the tools`).toBeLessThan(m.toolsTop)
+          expect(m.wrapWidth - m.downloadWidth, `${at}: Download is not full width`).toBeLessThanOrEqual(1)
+          // the one filled button carries the same word in the bar and in the menu (the standard: "Download" / "Unduh")
+          expect(m.downloadText, `${at}: menu Download text`).toBe(t.download)
+          expect(m.toolHeights.length, `${at}: language, theme, GitHub in one row`).toBe(3)
+          for (const h of m.toolHeights) expect(h, `${at}: a menu tool is ${h}px`).toBeGreaterThanOrEqual(44)
+        } finally {
+          await tab.close()
+        }
+      })
     }
-    const box = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { w: r.width, h: r.height, radius: parseFloat(cs.borderTopLeftRadius), name: (e.getAttribute('aria-label') || e.textContent || '').trim() }; };
-    return { gh: box(gh), th: box(th) };
-  })()`
-
-  it("matches the theme button's box at 390, 1280 and 1440", async () => {
-    await onIndex([1440, 1280, 390], async (tab, at) => {
-      const { gh, th } = await tab.ev<{ gh: { w: number; h: number; radius: number; name: string }; th: { w: number; h: number; radius: number; name: string } }>(BOXES)
-      expect(gh.name.length, `${at}: the GitHub control has an accessible name`).toBeGreaterThan(0)
-      expect(Math.abs(gh.w - th.w), `${at}: GitHub width ${gh.w} vs theme width ${th.w}`).toBeLessThanOrEqual(1)
-      expect(Math.abs(gh.h - th.h), `${at}: GitHub height ${gh.h} vs theme height ${th.h}`).toBeLessThanOrEqual(1)
-      expect(Math.abs(gh.radius - th.radius), `${at}: GitHub radius ${gh.radius} vs theme radius ${th.radius}`).toBeLessThanOrEqual(1)
-    })
-  })
-
-  it("keeps a 44 px tap target in the phone menu", async () => {
-    await onIndex([390], async (tab, at) => {
-      const { gh } = await tab.ev<{ gh: { w: number; h: number } }>(BOXES)
-      expect(gh.h, `${at}: GitHub tap height ${gh.h}`).toBeGreaterThanOrEqual(44)
-    })
-  })
-
-  const GAPS = `(() => {
-    const kids = [...document.querySelector('.head-actions').children].filter((c) => getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0);
-    const rects = kids.map((c) => c.getBoundingClientRect());
-    const gaps = [];
-    for (let i = 1; i < rects.length; i++) gaps.push(rects[i].left - rects[i - 1].right);
-    return { gaps, count: kids.length };
-  })()`
-
-  it("sits with equal gaps between the four header tools", async () => {
-    await onIndex([1440, 1280], async (tab, at) => {
-      const { gaps, count } = await tab.ev<{ gaps: number[]; count: number }>(GAPS)
-      expect(count, `${at}: the language, theme, GitHub and Download tools`).toBe(4)
-      expect(Math.max(...gaps) - Math.min(...gaps), `${at}: gaps ${gaps.map((g) => g.toFixed(1)).join(", ")}`).toBeLessThanOrEqual(1)
-    })
-  })
+  }
 })
 
 describe("a control below running text (meridian#579)", () => {

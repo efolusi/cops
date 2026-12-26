@@ -53,6 +53,9 @@ const ID_WORD_FAULTS: RegExp[] = [
   /\bpulihkan\b/i,
   /\bpengaya\b/i,
   /\bfaktur\b/i,
+  // the Indonesian copy says "command line", the word the audience says, never "baris perintah" (words.md,
+  // owner's rule 2026-12-26). The footer licence line uses it too.
+  /\bbaris perintah\b/i,
 ]
 
 describe("the Indonesian copy uses the standard word for each thing", () => {

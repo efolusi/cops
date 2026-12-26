@@ -48,7 +48,7 @@ export function SiteFooter({ lang, page }: { lang: Lang; page: Page | null }) {
             <a href={RELEASES_URL}>{f.releases}</a>
             <a href={COMMERCIAL_LICENSE_URL}>{f.licence}</a>
             <a href={pathOf(other, page ?? "index")} hrefLang={other} lang={other}>
-              {t.otherLang.label}
+              {t.otherLang.tip}
             </a>
           </div>
         </div>

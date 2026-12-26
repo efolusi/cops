@@ -146,7 +146,7 @@ const en = {
   },
   faq: {
     title: "Questions about Cops",
-    lead: "The answers come from the Cops README and the checks coming soon.",
+    lead: "Common questions about what Cops does, what it touches, and how you can use it.",
     items: [
       ["Does my code leave my machine?", "No. A blue check makes no network call. `cops update --data` downloads whole public files at fixed addresses, so nobody learns which packages you have."],
       ["Does Cops run other scanners?", "No. It is one scanner written from scratch. It reads the formats security teams already use, such as OSV advisories, so their data keeps working with it."],
@@ -306,7 +306,7 @@ const id: IndexCopy = {
   },
   faq: {
     title: "Pertanyaan tentang Cops",
-    lead: "Jawabannya diambil dari README Cops dan pemeriksaan yang segera hadir.",
+    lead: "Pertanyaan umum tentang apa yang Cops lakukan, apa yang disentuhnya, dan bagaimana Anda memakainya.",
     items: [
       ["Apakah kode saya keluar dari komputer saya?", "Tidak. Pemeriksaan biru tidak melakukan panggilan jaringan. `cops update --data` mengunduh file publik utuh dari alamat tetap, jadi tidak ada yang tahu paket apa yang Anda pakai."],
       ["Apakah Cops menjalankan pemindai lain?", "Tidak. Cops adalah satu pemindai yang ditulis dari nol. Cops membaca format yang sudah dipakai tim keamanan, seperti peringatan OSV, jadi data mereka tetap bisa dipakai."],

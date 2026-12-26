@@ -806,6 +806,41 @@ summary:focus-visible,
     border-color: var(--border-hover);
   }
 }
+/* The GitHub control is the theme button's box, icon only (.icon-btn), an anchor to the repo. */
+.github-btn {
+  text-decoration: none;
+}
+/* Its name shows as a tooltip on hover and on keyboard focus; the title attribute alone shows only under the
+   mouse, so this adds the focus case. The pill uses the primary pairing (--ink on --on-ink), which meets contrast
+   in both themes. */
+.tip-host {
+  position: relative;
+}
+.tip-host::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast);
+  z-index: 40;
+}
+.tip-host:focus-visible::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .tip-host:hover::after {
+    opacity: 1;
+  }
+}
 /* Without JavaScript nothing can switch the theme: the button stays out of sight until the theme is set. */
 html:not([data-theme]) .theme-btn {
   visibility: hidden;

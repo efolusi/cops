@@ -88,9 +88,8 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
               <Glyph name="moon" />
             </span>
           </button>
-          <a className="btn btn-m btn-secondary hide-s" href={REPO_URL}>
+          <a className="icon-btn github-btn tip-host hide-s" href={REPO_URL} aria-label={t.source} title={t.source} data-tip={t.source}>
             <Glyph name="github" />
-            {t.github}
           </a>
           <a className="btn btn-m btn-primary hide-s" href={pathOf(lang, "download")}>
             <Glyph name="download" />

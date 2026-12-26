@@ -193,6 +193,10 @@
   flex-direction: column;
   gap: 12px;
 }
+/* the button stands 16px below the price note (12px card gap + 4px), the site's text-to-control gap (meridian#579) */
+.pg-pricing .licence .card .btn {
+  margin-top: 4px;
+}
 .pg-pricing .qa {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

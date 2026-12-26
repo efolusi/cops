@@ -397,3 +397,145 @@ describe("the picture motion", () => {
   })
 })
 
+
+// Measures the two precision changes of this build on the rendered home page, failing on any 1 px drift.
+async function onIndex(widths: number[], check: (tab: Tab, at: string) => Promise<void>) {
+  for (const lang of LANGS) {
+    for (const theme of THEMES) {
+      for (const width of widths) {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width, theme })
+        try {
+          await check(tab, `${pathOf(lang, "index")} ${width}px ${theme}`)
+        } finally {
+          await tab.close()
+        }
+      }
+    }
+  }
+}
+
+describe("the home FAQ heading above its questions", () => {
+  // The heading block (icon tile, title, lead) sits above the questions, which run the full width below it. The
+  // title, the lead and the first question share one left edge; every chevron shares the content column's right
+  // edge; and the lead-to-first-question gap equals the section heading-to-content token the other sections use.
+  const MEASURE = `(() => {
+    const faq = document.querySelector('#faq');
+    const h2 = faq.querySelector('.faq-head h2');
+    const lead = faq.querySelector('.faq-head .t-lead');
+    const list = faq.querySelector('.faq');
+    const summaries = [...faq.querySelectorAll('.faq > details > summary')];
+    const textLeft = (el) => {
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().left; }
+      }
+      return el.getBoundingClientRect().left;
+    };
+    return {
+      h2Left: h2.getBoundingClientRect().left,
+      leadLeft: lead.getBoundingClientRect().left,
+      qLeft: textLeft(summaries[0]),
+      chevRights: summaries.map((s) => s.querySelector('.tw').getBoundingClientRect().right),
+      listRight: list.getBoundingClientRect().right,
+      gap: list.getBoundingClientRect().top - lead.getBoundingClientRect().bottom,
+      headGap: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-gap')),
+      questions: summaries.length,
+    };
+  })()`
+
+  it("shares one left edge, one chevron right edge, and the heading-to-content gap", async () => {
+    await onIndex([1440, 390], async (tab, at) => {
+      const m = await tab.ev<{ h2Left: number; leadLeft: number; qLeft: number; chevRights: number[]; listRight: number; gap: number; headGap: number; questions: number }>(MEASURE)
+      expect(m.questions, `${at}: the five questions`).toBe(5)
+      expect(Math.abs(m.h2Left - m.leadLeft), `${at}: h2 left ${m.h2Left} vs lead left ${m.leadLeft}`).toBeLessThanOrEqual(1)
+      expect(Math.abs(m.h2Left - m.qLeft), `${at}: h2 left ${m.h2Left} vs first question text left ${m.qLeft}`).toBeLessThanOrEqual(1)
+      expect(Math.max(...m.chevRights) - Math.min(...m.chevRights), `${at}: chevron right edges spread`).toBeLessThanOrEqual(1)
+      expect(Math.abs(Math.max(...m.chevRights) - m.listRight), `${at}: chevron right vs content column right ${m.listRight}`).toBeLessThanOrEqual(1)
+      expect(Math.abs(m.gap - m.headGap), `${at}: lead-to-question gap ${m.gap.toFixed(1)} vs --head-gap ${m.headGap}`).toBeLessThanOrEqual(1)
+    })
+  })
+})
+
+describe("the header GitHub control", () => {
+  // Icon only, in the same box as the theme button beside it (width, height, radius within 1 px), with equal gaps
+  // between the header tools. On a phone the tools move into the menu, where the control keeps a 44 px tap target.
+  const BOXES = `(async () => {
+    const barGh = document.querySelector('.head-actions .github-btn');
+    let gh, th;
+    if (barGh && barGh.getBoundingClientRect().width > 0) {
+      gh = barGh; th = document.querySelector('.head-actions .theme-btn');
+    } else {
+      document.querySelector('.menu-btn').click();
+      for (let i = 0; i < 50 && document.querySelector('.mnav').hasAttribute('hidden'); i++) await new Promise((r) => setTimeout(r, 20));
+      gh = [...document.querySelectorAll('.mnav-actions a[href]')].find((a) => /^https?:/.test(a.getAttribute('href')));
+      th = document.querySelector('.mnav-actions button');
+    }
+    const box = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { w: r.width, h: r.height, radius: parseFloat(cs.borderTopLeftRadius), name: (e.getAttribute('aria-label') || e.textContent || '').trim() }; };
+    return { gh: box(gh), th: box(th) };
+  })()`
+
+  it("matches the theme button's box at 390, 1280 and 1440", async () => {
+    await onIndex([1440, 1280, 390], async (tab, at) => {
+      const { gh, th } = await tab.ev<{ gh: { w: number; h: number; radius: number; name: string }; th: { w: number; h: number; radius: number; name: string } }>(BOXES)
+      expect(gh.name.length, `${at}: the GitHub control has an accessible name`).toBeGreaterThan(0)
+      expect(Math.abs(gh.w - th.w), `${at}: GitHub width ${gh.w} vs theme width ${th.w}`).toBeLessThanOrEqual(1)
+      expect(Math.abs(gh.h - th.h), `${at}: GitHub height ${gh.h} vs theme height ${th.h}`).toBeLessThanOrEqual(1)
+      expect(Math.abs(gh.radius - th.radius), `${at}: GitHub radius ${gh.radius} vs theme radius ${th.radius}`).toBeLessThanOrEqual(1)
+    })
+  })
+
+  it("keeps a 44 px tap target in the phone menu", async () => {
+    await onIndex([390], async (tab, at) => {
+      const { gh } = await tab.ev<{ gh: { w: number; h: number } }>(BOXES)
+      expect(gh.h, `${at}: GitHub tap height ${gh.h}`).toBeGreaterThanOrEqual(44)
+    })
+  })
+
+  const GAPS = `(() => {
+    const kids = [...document.querySelector('.head-actions').children].filter((c) => getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0);
+    const rects = kids.map((c) => c.getBoundingClientRect());
+    const gaps = [];
+    for (let i = 1; i < rects.length; i++) gaps.push(rects[i].left - rects[i - 1].right);
+    return { gaps, count: kids.length };
+  })()`
+
+  it("sits with equal gaps between the four header tools", async () => {
+    await onIndex([1440, 1280], async (tab, at) => {
+      const { gaps, count } = await tab.ev<{ gaps: number[]; count: number }>(GAPS)
+      expect(count, `${at}: the language, theme, GitHub and Download tools`).toBe(4)
+      expect(Math.max(...gaps) - Math.min(...gaps), `${at}: gaps ${gaps.map((g) => g.toFixed(1)).join(", ")}`).toBeLessThanOrEqual(1)
+    })
+  })
+})
+
+describe("a control below running text (meridian#579)", () => {
+  // A chip, badge or button that follows running text stands at least 16px below the text's last line box (the
+  // 16px is a minimum, not an exact target: a wider gap stays). These text elements carry no bottom padding, so
+  // their getBoundingClientRect bottom is that last line box. The licence button and the agent logos were 12px
+  // below their text and are now 16px; the hero buttons (32px) and the compare chips (16px) already complied. The
+  // floor is 15px, the 16px minimum within 1px.
+  const FLOOR = 15
+  const PAIRS: { page: Page; text: string; control: string }[] = [
+    { page: "index", text: ".hero .t-lead", control: ".hero .actions" },
+    { page: "index", text: ".works", control: ".agent-row" },
+    { page: "pricing", text: ".licence .card .t-small", control: ".licence .card .btn" },
+    { page: "compare", text: ".limits .t-body", control: ".limits .chips" },
+  ]
+
+  it("stands at least 16px below the text, in both themes and languages", async () => {
+    for (const lang of LANGS) {
+      for (const theme of ["light", "dark"] as const) {
+        for (const { page, text, control } of PAIRS) {
+          const tab = await chrome.open(SITE + pathOf(lang, page), { width: 1440, theme })
+          try {
+            const gap = await tab.ev<number | null>(`(() => { const a = document.querySelector('${text}'), b = document.querySelector('${control}'); if (!a || !b) return null; return b.getBoundingClientRect().top - a.getBoundingClientRect().bottom; })()`)
+            const at = `${pathOf(lang, page)} ${theme}: ${control} below ${text}`
+            expect(gap, `${at}: pair not found`).not.toBeNull()
+            expect(gap as number, `${at}: gap ${(gap as number).toFixed(2)} is under the 16px minimum`).toBeGreaterThanOrEqual(FLOOR)
+          } finally {
+            await tab.close()
+          }
+        }
+      }
+    }
+  })
+})

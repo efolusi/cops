@@ -462,8 +462,8 @@ export function IndexPage({ lang }: { lang: Lang }) {
       </section>
 
       <section className="sec sunken" id="faq" aria-labelledby="h-faq">
-        <div className="wrap split">
-          <div className="l faq-head">
+        <div className="wrap">
+          <div className="faq-head">
             <span className="disc">
               <I name="life-buoy" size={24} />
             </span>
@@ -472,7 +472,7 @@ export function IndexPage({ lang }: { lang: Lang }) {
             </h2>
             <p className="t-lead">{t.faq.lead}</p>
           </div>
-          <div className="r faq">
+          <div className="faq">
             {t.faq.items.map(([q, a], k) => (
               <details key={q} open={k === 0}>
                 <summary>

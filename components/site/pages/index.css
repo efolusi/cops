@@ -321,8 +321,9 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+/* the "works with" label stands 16px above the agent logos, the site's text-to-content gap (meridian#579) */
 .pg-index .works {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 .pg-index .stack {
   display: flex;
@@ -525,7 +526,15 @@
   color: var(--scan-fg);
 }
 
-/* faq */
+/* faq: the heading block (icon tile, title, lead) stacks above the questions, all on the wrap's left edge; the
+   questions run the full width of the content column below it, so the title, lead and first question share one
+   left edge and the chevrons share the wrap's right edge. */
+.pg-index #faq .faq-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
 .pg-index .faq-head .disc {
   width: 56px;
   height: 56px;
@@ -534,6 +543,14 @@
 .pg-index .faq-head .disc .i {
   width: 26px;
   height: 26px;
+}
+/* the title-to-lead gap matches the other heading blocks (24px flex gap less 8px = 16px, as h2 + .t-lead) */
+.pg-index #faq .faq-head .t-lead {
+  margin-top: -8px;
+}
+/* the heading-to-questions gap equals the section heading-to-content gap used elsewhere (--head-gap, 48px) */
+.pg-index #faq .faq {
+  margin-top: var(--head-gap);
 }
 
 /* closing call */

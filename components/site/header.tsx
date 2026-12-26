@@ -130,7 +130,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
           <nav aria-label={t.nav.label}>{links}</nav>
           <a className="btn btn-m btn-primary mnav-download" href={pathOf(lang, "download")}>
             <Glyph name="download" />
-            {t.downloadCops}
+            {t.download}
           </a>
           <div className="mnav-tools">
             <a className="lang-btn" href={pathOf(other, page ?? "index")} hrefLang={other} lang={other} aria-label={t.otherLang.name} title={t.otherLang.tip}>

@@ -558,6 +558,7 @@ describe("the one header standard (form A)", () => {
             rows: { text: string; h: number; bgAlpha: number; icons: number; divider: number; current: boolean; weight: number }[]
             downloadTop: number
             downloadWidth: number
+            downloadText: string
             wrapWidth: number
             toolsTop: number
             toolHeights: number[]
@@ -570,7 +571,7 @@ describe("the one header standard (form A)", () => {
             const dl = document.querySelector('.mnav-download'); const dr = dl.getBoundingClientRect();
             const tools = [...document.querySelectorAll('.mnav-tools > *')].map((e) => e.getBoundingClientRect());
             const navBottom = Math.max(...[...document.querySelectorAll('.mnav nav a')].map((e) => e.getBoundingClientRect().bottom));
-            return { rows, downloadTop: dr.top, downloadWidth: dr.width, wrapWidth: document.querySelector('.mnav .wrap').getBoundingClientRect().width, toolsTop: Math.min(...tools.map((r) => r.top)), toolHeights: tools.map((r) => r.height), navBottom };
+            return { rows, downloadTop: dr.top, downloadWidth: dr.width, downloadText: dl.textContent.trim(), wrapWidth: document.querySelector('.mnav .wrap').getBoundingClientRect().width, toolsTop: Math.min(...tools.map((r) => r.top)), toolHeights: tools.map((r) => r.height), navBottom };
           })()`)
           expect(
             m.rows.map((r) => r.text),
@@ -589,6 +590,8 @@ describe("the one header standard (form A)", () => {
           expect(m.downloadTop, `${at}: Download sits above the tools`).toBeGreaterThan(m.navBottom - 1)
           expect(m.downloadTop, `${at}: Download sits above the tools`).toBeLessThan(m.toolsTop)
           expect(m.wrapWidth - m.downloadWidth, `${at}: Download is not full width`).toBeLessThanOrEqual(1)
+          // the one filled button carries the same word in the bar and in the menu (the standard: "Download" / "Unduh")
+          expect(m.downloadText, `${at}: menu Download text`).toBe(t.download)
           expect(m.toolHeights.length, `${at}: language, theme, GitHub in one row`).toBe(3)
           for (const h of m.toolHeights) expect(h, `${at}: a menu tool is ${h}px`).toBeGreaterThanOrEqual(44)
         } finally {

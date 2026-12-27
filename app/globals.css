@@ -1,4 +1,4 @@
-/* The cops site: one system for every page, on Meridian 2.20.0.
+/* The cops site: one system for every page, on Meridian 2.20.1.
    Meridian owns the tokens (colour, type, radius, shadow, motion) and the three font faces. This file names
    the roles of the cops look in those tokens and holds the parts every page shares.
    Grid: 1200px container, 12 columns of 78px, 24px gutters. Phone: 16px side margins, one column.
@@ -27,7 +27,7 @@
   --ok: var(--success-600);
   --ok-bg: var(--success-100);
   --med: var(--category-3);
-  /* the inks of the code surface, which is dark in both themes. The approved design's values; Meridian 2.20.0
+  /* the inks of the code surface, which is dark in both themes. The approved design's values; Meridian 2.20.1
      has no token with them (a Meridian gap: its *-on-dark inks are lighter), so they are written out here. */
   --code-muted: #b8b0a2;
   --term-fail: #f88e80;
@@ -763,7 +763,7 @@ summary:focus-visible,
   margin-left: auto;
 }
 /* The header tools (language, theme, GitHub) share one box: 44 px high, the standard's control border and corner,
-   a 20 px icon, text-sm semibold. --border-control is the standard's control edge (Meridian 2.20.0, --sand-500;
+   a 20 px icon, text-sm semibold. --border-control is the standard's control edge (Meridian 2.20.1, --sand-500;
    3.3:1 light, 3.7:1 dark). theme and GitHub are square 44 × 44 (.icon-btn). */
 .icon-btn {
   width: 44px;

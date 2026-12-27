@@ -103,9 +103,14 @@
   color: var(--code-ink-bright);
   font: var(--text-sm) / 1.5 var(--font-mono);
 }
+/* The "Claude Code" card is anchored by its bottom edge, a fixed 172px below the stage top (492px up from the
+   664px stage bottom): the two-line English card keeps its designed place (top 24px, bottom 172px), and a taller
+   card — the three-line Indonesian one, or any longer translation — grows upward instead of down, so its bottom
+   never reaches the isometric terminal below (whose top sits 185px down at wide widths). Nothing in the scene
+   moves. */
 .pg-index .f-agent {
   left: 0;
-  top: 24px;
+  bottom: 492px;
   width: 256px;
 }
 .pg-index .f-gate {

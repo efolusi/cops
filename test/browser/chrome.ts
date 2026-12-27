@@ -80,7 +80,10 @@ export class Chrome {
     const path = process.env.CHROME_PATH ?? CHROME_PATHS[process.platform]
     if (!path) throw new Error(`no Chrome for ${process.platform}: set CHROME_PATH`)
     const profile = mkdtempSync(join(tmpdir(), "cops-site-browser-"))
-    const child = spawn(path, ["--headless=new", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio", "about:blank"], { stdio: "ignore" })
+    // --hide-scrollbars: the headless overlay scrollbar otherwise shows as a grey strip in screenshots and flakes
+    // width checks (Meridian MD391). --use-mock-keychain / --password-store=basic keep headless Chrome from a
+    // keychain prompt. One launch helper, used by every run.
+    const child = spawn(path, ["--headless=new", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio", "--hide-scrollbars", "--use-mock-keychain", "--password-store=basic", "about:blank"], { stdio: "ignore" })
     let port = 0
     for (let i = 0; i < 300 && !port; i++) {
       await new Promise((r) => setTimeout(r, 100))
@@ -105,12 +108,17 @@ export class Chrome {
     })
   }
 
-  /** Opens `url` at a width and a theme, with reduced motion, and waits for the load and the fonts. */
-  async open(url: string, view: View): Promise<Tab> {
+  /**
+   * Opens `url` at a width and a theme, with reduced motion, and waits for the load and the fonts. With
+   * `opts.noScript` the page runs with JavaScript disabled, so a test reads what a reader with no script sees (the
+   * server-rendered markup styled only by CSS and the emulated media) — the frame the header standard checks.
+   */
+  async open(url: string, view: View, opts: { noScript?: boolean } = {}): Promise<Tab> {
     const { targetId } = await this.send<{ targetId: string }>("Target.createTarget", { url: "about:blank" })
     const { sessionId } = await this.send<{ sessionId: string }>("Target.attachToTarget", { targetId, flatten: true })
     const tab = new Tab(this, sessionId, targetId)
     await tab.send("Page.enable")
+    if (opts.noScript) await tab.send("Emulation.setScriptExecutionDisabled", { value: true })
     await tab.send("Emulation.setDeviceMetricsOverride", { width: view.width, height: view.width < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: view.width < 600 })
     await tab.send("Emulation.setEmulatedMedia", {
       features: [

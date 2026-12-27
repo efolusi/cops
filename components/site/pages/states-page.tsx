@@ -137,10 +137,10 @@ export function StatesPage({ lang }: { lang: Lang }) {
                 <span className="badge badge-red">cops red check</span>
               </div>
               <div className="row">
-                <span className="icon-btn theme-btn">
+                <span className="icon-btn">
                   <I name="moon" size={20} />
                 </span>
-                <span className="icon-btn theme-btn">
+                <span className="icon-btn">
                   <I name="sun" size={20} />
                 </span>
               </div>

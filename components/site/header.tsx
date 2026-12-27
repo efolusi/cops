@@ -6,7 +6,7 @@ import { COPY_STATUS_ID } from "./copy-button"
 import { useTheme } from "@/components/shared/theme-provider"
 import { BoxMark } from "@/components/shared/brand-mark"
 import { REPO_URL } from "@/lib/addresses"
-import { COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
+import { COMMON, pathOf, type Common, type Lang, type Page } from "@/lib/site/i18n"
 
 // The four nav links of the one header standard (2026-12-26). Security leaves the nav: it stays linked from the
 // Product page (a visible link) and the footer.
@@ -15,6 +15,35 @@ const NAV: Page[] = ["index", "pricing", "compare", "docs"]
 function Glyph({ name, size = 20 }: { name: string; size?: 16 | 20 }) {
   // The header passes Meridian glyph names; the cast is to Meridian's IconName (every page's render is tested).
   return <Icon name={name as IconName} size={size} strokeWidth={2} className="i" />
+}
+
+/**
+ * The theme control, right in the first frame and without script (header standard, 2026-12-26). Both states are in
+ * the markup: the moon with "Switch to dark theme" (shown on a light page) and the sun with "Switch to light theme"
+ * (shown on a dark page). CSS on `data-theme` (the no-flash script sets it before first paint) and, with script off,
+ * on `prefers-color-scheme` shows the matching state — no React state drives the icon or name, so there is no
+ * light-default that corrects only after hydration. A click still toggles the theme (the CSS then follows). The
+ * accessible name is the visible state's `.sr` text; its `.th-tip` is the hover/focus tooltip.
+ */
+function ThemeControl({ t, onClick, className = "" }: { t: Common; onClick: () => void; className?: string }) {
+  return (
+    <button className={`icon-btn theme-btn ${className}`.trim()} type="button" onClick={onClick}>
+      <span className="th-state th-dark">
+        <Glyph name="moon" />
+        <span className="sr">{t.toDark}</span>
+        <span className="th-tip" aria-hidden="true">
+          {t.toDark}
+        </span>
+      </span>
+      <span className="th-state th-light">
+        <Glyph name="sun" />
+        <span className="sr">{t.toLight}</span>
+        <span className="th-tip" aria-hidden="true">
+          {t.toLight}
+        </span>
+      </span>
+    </button>
+  )
 }
 
 /**
@@ -29,10 +58,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
   const other: Lang = lang === "en" ? "id" : "en"
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
-  const { theme, toggleTheme } = useTheme()
-  const dark = theme === "dark"
-  // The theme control names the action it does: in the dark theme it switches to light, and the other way round.
-  const themeName = dark ? t.toLight : t.toDark
+  const { toggleTheme } = useTheme()
 
   useEffect(() => {
     if (!open) return
@@ -95,16 +121,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
               {t.otherLang.code}
             </span>
           </a>
-          <button
-            className="icon-btn theme-btn tip-host hide-s"
-            type="button"
-            aria-label={themeName}
-            title={themeName}
-            data-tip={themeName}
-            onClick={switchTheme}
-          >
-            <Glyph name={dark ? "sun" : "moon"} />
-          </button>
+          <ThemeControl t={t} onClick={switchTheme} className="hide-s" />
           <a className="icon-btn github-btn tip-host hide-s" href={REPO_URL} aria-label={t.github} title={t.github} data-tip={t.github}>
             <Glyph name="github" />
           </a>
@@ -139,9 +156,7 @@ export function SiteHeader({ lang, page }: { lang: Lang; page: Page | null }) {
                 {t.otherLang.code}
               </span>
             </a>
-            <button className="icon-btn theme-btn" type="button" aria-label={themeName} title={themeName} onClick={switchTheme}>
-              <Glyph name={dark ? "sun" : "moon"} />
-            </button>
+            <ThemeControl t={t} onClick={switchTheme} />
             <a className="icon-btn github-btn" href={REPO_URL} aria-label={t.github} title={t.github}>
               <Glyph name="github" />
             </a>

@@ -855,9 +855,58 @@ summary:focus-visible,
     opacity: 1;
   }
 }
-/* Without JavaScript nothing can switch the theme: the button stays out of sight until the theme is set. */
-html:not([data-theme]) .theme-btn {
-  visibility: hidden;
+/* The theme control shows the matching state in the first frame and without script (header standard): the pair is
+   chosen by CSS, never by React state, so a dark page never shows the light default until hydration. Both states
+   are rendered; one is shown. data-theme (set before first paint by the no-flash script) drives it with script on;
+   prefers-color-scheme drives it with script off, when no data-theme is set. */
+.theme-btn {
+  position: relative;
+}
+.theme-btn .th-state {
+  display: contents;
+}
+.theme-btn .th-light {
+  display: none;
+}
+:root[data-theme="dark"] .theme-btn .th-dark {
+  display: none;
+}
+:root[data-theme="dark"] .theme-btn .th-light {
+  display: contents;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn .th-dark {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-btn .th-light {
+    display: contents;
+  }
+}
+/* The name of the shown state is its hover and keyboard-focus tooltip (the hidden state is display:none, so only
+   the shown one can appear). The pill matches .tip-host. */
+.th-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast);
+  z-index: 40;
+}
+.theme-btn:focus-visible .th-tip {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .theme-btn:hover .th-tip {
+    opacity: 1;
+  }
 }
 /* Without JavaScript the menu cannot open: the button is not shown, and every page stays reachable in the footer.
    The theme script sets data-theme before the first paint, so with script nothing moves. */

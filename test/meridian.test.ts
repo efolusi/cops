@@ -27,15 +27,23 @@ function block(source: string, selector: string): Map<string, string> {
 }
 
 /** The text between the braces of the first `@media <query> {`. */
+/** The bodies of every `@media <query>` block in the sheet, joined — a dark rule's twin may be in any of them. */
 function media(source: string, query: string): string {
-  const start = source.indexOf(`@media ${query} {`)
-  if (start < 0) return ""
-  let depth = 0
-  for (let i = source.indexOf("{", start); i < source.length; i++) {
-    if (source[i] === "{") depth++
-    if (source[i] === "}" && --depth === 0) return source.slice(source.indexOf("{", start) + 1, i)
+  let out = ""
+  let from = 0
+  for (;;) {
+    const start = source.indexOf(`@media ${query} {`, from)
+    if (start < 0) return out
+    const open = source.indexOf("{", start)
+    let depth = 0
+    let i = open
+    for (; i < source.length; i++) {
+      if (source[i] === "{") depth++
+      if (source[i] === "}" && --depth === 0) break
+    }
+    out += source.slice(open + 1, i) + "\n"
+    from = i + 1
   }
-  return ""
 }
 
 describe("the tokens the page reads", () => {
@@ -95,10 +103,16 @@ describe("the colours the site copies by hand", () => {
 })
 
 describe("the theme switch without JavaScript", () => {
-  // Nothing sets data-theme without JavaScript, and the switch cannot switch then: it stays out of sight until
-  // the theme script has run, so it never names a theme the page does not show.
-  it("is hidden until the theme is set", () => {
-    expect(readFileSync("components/site/header.tsx", "utf8")).toMatch(/className="[^"]*\bicon-btn\b[^"]*\btheme-btn\b[^"]*\bhide-s\b[^"]*"/)
-    expect(globals.replace(/\s+/g, " ")).toContain("html:not([data-theme]) .theme-btn { visibility: hidden; }")
+  // The theme control is right in the first frame and without script (header standard, 2026-12-26): both states are
+  // in the markup and CSS on data-theme / prefers-color-scheme shows the matching one, so it is no longer hidden
+  // until a script runs, and it never shows a theme the page does not. (The e2e test proves the chosen pair.)
+  it("renders both states and is chosen by CSS, not hidden", () => {
+    const header = readFileSync("components/site/header.tsx", "utf8")
+    expect(header, "both theme states in the markup").toMatch(/th-state th-dark/)
+    expect(header, "both theme states in the markup").toMatch(/th-state th-light/)
+    const css = globals.replace(/\s+/g, " ")
+    expect(css, "the control is no longer hidden without script").not.toContain("html:not([data-theme]) .theme-btn { visibility: hidden; }")
+    expect(css, "dark state chosen by data-theme").toContain(':root[data-theme="dark"] .theme-btn .th-light { display: contents; }')
+    expect(css, "dark state chosen by prefers-color-scheme with no data-theme").toContain(':root:not([data-theme="light"]) .theme-btn .th-light { display: contents; }')
   })
 })

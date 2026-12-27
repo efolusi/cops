@@ -271,28 +271,112 @@ describe("a label in a picture, at its edges", () => {
 
 describe("the page at phone width", () => {
   // Seen on other sites: one wide element (a table, a code block, a picture, a long unbroken word) pushes the page
-  // past the screen, so the reader has to scroll sideways. At 390 px nothing is wider than the viewport, on any
-  // page, in either language and theme. The widest offending element is named so the fix is quick.
-  it("never scrolls sideways at 390 px", async () => {
-    await onEach([390], async (tab, at) => {
-      const r = await tab.ev<{ over: number; worst: string }>(`(() => {
-        const doc = document.documentElement;
-        const over = Math.round(doc.scrollWidth - doc.clientWidth);
-        let worst = '';
-        if (over > 1) {
-          const w = doc.clientWidth;
-          let most = 1;
-          for (const el of document.body.querySelectorAll('*')) {
-            const b = el.getBoundingClientRect();
-            const past = Math.round(b.right - w);
-            if (past > most) { most = past; worst = el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '') + ' +' + past + 'px'; }
-          }
-        }
-        return { over, worst };
-      })()`)
-      expect(r.over, `${at}: ${r.over}px wider than the screen (${r.worst})`).toBeLessThanOrEqual(1)
+  // past the screen, so the reader has to scroll sideways. At 320, 390 and 430 px nothing is wider than the viewport,
+  // on any page, in either language and theme, with the phone menu closed and open (the headless scrollbar is hidden
+  // at launch, Meridian MD391, so it does not add width here). The widest offending element is named so the fix is
+  // quick.
+  const OVER = `(() => {
+    const doc = document.documentElement;
+    const over = Math.round(doc.scrollWidth - doc.clientWidth);
+    let worst = '';
+    if (over > 1) {
+      const w = doc.clientWidth;
+      let most = 1;
+      for (const el of document.body.querySelectorAll('*')) {
+        const b = el.getBoundingClientRect();
+        const past = Math.round(b.right - w);
+        if (past > most) { most = past; worst = el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).join('.') : '') + ' +' + past + 'px'; }
+      }
+    }
+    return { over, worst };
+  })()`
+  it("never scrolls sideways at 320, 390 and 430 px, menu closed and open", async () => {
+    await onEach([320, 390, 430], async (tab, at) => {
+      const closed = await tab.ev<{ over: number; worst: string }>(OVER)
+      expect(closed.over, `${at} (menu closed): ${closed.over}px wider than the screen (${closed.worst})`).toBeLessThanOrEqual(1)
+      // open the phone menu and measure again (the open menu is a full-width overlay; it must not add width either)
+      await tab.ev(`document.querySelector('.menu-btn')?.click(); 1`)
+      for (let i = 0; i < 50 && (await tab.ev<boolean>(`document.querySelector('.mnav')?.hasAttribute('hidden') !== false`)); i++) await new Promise((r) => setTimeout(r, 20))
+      const open = await tab.ev<{ over: number; worst: string }>(OVER)
+      expect(open.over, `${at} (menu open): ${open.over}px wider than the screen (${open.worst})`).toBeLessThanOrEqual(1)
     })
   })
+})
+
+describe("the header fold (cops keeps 860)", () => {
+  // cops's Indonesian bar fits at 860 (measured live: Download ends ~16px inside, 46.7px nav-to-tools gap), so the
+  // fold stays at 860 (the standard's floor; the fold is per site, Meridian MD394/header note). At 860 the full bar
+  // shows with no sideways scroll; one pixel below, the menu button shows and the nav and bar tools are gone.
+  for (const lang of LANGS) {
+    it(`shows the full bar at 860 and the menu at 859 (${lang})`, async () => {
+      const a = await chrome.open(SITE + pathOf(lang, "index"), { width: 860, theme: "light" })
+      try {
+        const r = await a.ev<{ navShown: boolean; menuShown: boolean; over: number }>(`(() => {
+          const nav = document.querySelector('.site-header .nav-links');
+          const menu = document.querySelector('.site-header .menu-btn');
+          const doc = document.documentElement;
+          return { navShown: !!nav && getComputedStyle(nav).display !== 'none' && nav.getBoundingClientRect().width > 0, menuShown: !!menu && getComputedStyle(menu).display !== 'none', over: Math.round(doc.scrollWidth - doc.clientWidth) };
+        })()`)
+        expect(r.navShown, `${lang} @860: the four nav links show`).toBe(true)
+        expect(r.menuShown, `${lang} @860: the menu button is hidden`).toBe(false)
+        expect(r.over, `${lang} @860: ${r.over}px wider than the screen`).toBeLessThanOrEqual(1)
+      } finally {
+        await a.close()
+      }
+      const b = await chrome.open(SITE + pathOf(lang, "index"), { width: 859, theme: "light" })
+      try {
+        const r = await b.ev<{ navShown: boolean; menuShown: boolean }>(`(() => {
+          const nav = document.querySelector('.site-header .nav-links');
+          const menu = document.querySelector('.site-header .menu-btn');
+          return { navShown: !!nav && getComputedStyle(nav).display !== 'none', menuShown: !!menu && getComputedStyle(menu).display !== 'none' };
+        })()`)
+        expect(r.navShown, `${lang} @859: the nav is hidden`).toBe(false)
+        expect(r.menuShown, `${lang} @859: the menu button shows`).toBe(true)
+      } finally {
+        await b.close()
+      }
+    })
+  }
+})
+
+describe("the theme control in the first frame, without script (header standard)", () => {
+  // The regression that v0.4.9 shipped: a single React-driven glyph showed the light default (moon + "Switch to dark
+  // theme") until hydration, so a dark first load and a script-off load were wrong. Both states must be in the markup
+  // and chosen by CSS on data-theme / prefers-color-scheme. This loads with script OFF (no data-theme, no React), so
+  // it reads exactly the no-script and first-painted frame: the sun with "Switch to light theme" on a dark page, the
+  // moon with "Switch to dark theme" on a light page.
+  const STATE = `(() => {
+    const btn = document.querySelector('.head-actions .theme-btn');
+    const states = [...btn.querySelectorAll('.th-state')];
+    const shown = states.filter((s) => getComputedStyle(s).display !== 'none');
+    return {
+      hasBoth: !!btn.querySelector('.th-dark') && !!btn.querySelector('.th-light'),
+      noAriaLabel: !btn.getAttribute('aria-label'),
+      dataTheme: document.documentElement.getAttribute('data-theme'),
+      shownCount: shown.length,
+      shownClass: shown[0] ? (shown[0].classList.contains('th-light') ? 'light' : 'dark') : null,
+      shownName: shown[0] ? shown[0].querySelector('.sr').textContent.trim() : null,
+    };
+  })()`
+  for (const lang of LANGS) {
+    const t = COMMON[lang]
+    for (const theme of ["light", "dark"] as const) {
+      it(`shows the matching icon and name with script off (${lang} ${theme})`, async () => {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme }, { noScript: true })
+        try {
+          const s = await tab.ev<{ hasBoth: boolean; noAriaLabel: boolean; dataTheme: string | null; shownCount: number; shownClass: string | null; shownName: string | null }>(STATE)
+          expect(s.hasBoth, `${lang} ${theme}: both theme states are in the markup`).toBe(true)
+          expect(s.noAriaLabel, `${lang} ${theme}: the name is the visible text, not a single aria-label`).toBe(true)
+          expect(s.dataTheme, `${lang} ${theme}: no data-theme is set with script off`).toBe(null)
+          expect(s.shownCount, `${lang} ${theme}: exactly one state shows`).toBe(1)
+          expect(s.shownClass, `${lang} ${theme}: the shown state matches the page`).toBe(theme === "dark" ? "light" : "dark")
+          expect(s.shownName, `${lang} ${theme}: the shown name`).toBe(theme === "dark" ? t.toLight : t.toDark)
+        } finally {
+          await tab.close()
+        }
+      })
+    }
+  }
 })
 
 describe("the home hero on a tall window", () => {
@@ -490,7 +574,12 @@ describe("the one header standard (form A)", () => {
         const tab = await chrome.open(SITE + pathOf(lang, "index"), { width: 1440, theme })
         try {
           const tools = await tab.ev<{ cls: string; name: string; tip: string | null; href: string | null; text: string }[]>(
-            `[...document.querySelectorAll('.head-actions > .hide-s')].map((e) => ({ cls: e.className, name: (e.getAttribute('aria-label') || '').trim(), tip: e.getAttribute('title'), href: e.getAttribute('href'), text: e.textContent.trim() }))`,
+            `(() => {
+              const shown = (e) => [...e.querySelectorAll('.th-state')].find((x) => getComputedStyle(x).display !== 'none');
+              const name = (e) => e.classList.contains('theme-btn') ? (shown(e) ? shown(e).querySelector('.sr').textContent.trim() : '') : (e.getAttribute('aria-label') || '').trim();
+              const tip = (e) => e.classList.contains('theme-btn') ? (shown(e) ? shown(e).querySelector('.th-tip').textContent.trim() : null) : e.getAttribute('title');
+              return [...document.querySelectorAll('.head-actions > .hide-s')].map((e) => ({ cls: e.className, name: name(e), tip: tip(e), href: e.getAttribute('href'), text: e.textContent.trim() }));
+            })()`,
           )
           expect(tools.length, `${at}: language, theme, GitHub, Download`).toBe(4)
           expect(tools[0].cls, `${at}: tool 1 is the language`).toContain("lang-btn")

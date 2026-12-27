@@ -691,6 +691,25 @@ describe("the one header standard (form A)", () => {
   }
 })
 
+describe("the hero card clear of the terminal", () => {
+  // Seen (OP131): the floating "Claude Code" card overlapped the isometric terminal. The Indonesian card is taller
+  // than the English one, so at top:24 it grew down over the terminal and clipped "$ cops blue check". Form B keeps
+  // both cards at top:24 and instead pushes the scene (and grows the stage) down 43px, so a top:24 card of either
+  // language ends above the terminal: the card box never meets the terminal box, at 1440 and 1080, light and dark.
+  it("never overlaps the terminal box, in either language", async () => {
+    await onIndex([1440, 1080], async (tab, at) => {
+      const m = await tab.ev<{ card: { top: number; bottom: number; left: number; right: number }; term: { top: number; bottom: number; left: number; right: number } }>(`(() => {
+        const r = (sel) => { const b = document.querySelector(sel).getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+        return { card: r('.pg-index .f-agent'), term: r('.hero-term') };
+      })()`)
+      const overlapX = Math.min(m.card.right, m.term.right) - Math.max(m.card.left, m.term.left)
+      const overlapY = Math.min(m.card.bottom, m.term.bottom) - Math.max(m.card.top, m.term.top)
+      const overlap = overlapX > 0 && overlapY > 0
+      expect(overlap, `${at}: card (${Math.round(m.card.bottom)}) overlaps the terminal (top ${Math.round(m.term.top)}) by ${Math.round(overlapX)}x${Math.round(overlapY)}px`).toBe(false)
+    })
+  })
+})
+
 describe("a control below running text (meridian#579)", () => {
   // A chip, badge or button that follows running text stands at least 16px below the text's last line box (the
   // 16px is a minimum, not an exact target: a wider gap stays). These text elements carry no bottom padding, so

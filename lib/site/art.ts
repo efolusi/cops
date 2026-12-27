@@ -369,8 +369,9 @@ const scenes: Record<SceneName, (lang: Lang) => string> = {
     s += p.flag(176, 118, 27, "high", "high", 1, 44)
     s += p.flag(226, 114, 27, "medium", "medium", 3, 88) + p.flag(244, 132, 27, "medium", "medium", 2, 66) + p.flag(262, 150, 27, "high", "high", 1, 44)
     s += p.flag(150, 180, 27, "critical", "critical", 0, 66) + p.flag(168, 204, 27, "medium", "medium", 4, 44)
-    // the laptop where the agent runs Cops (front left)
-    s += p.laptop(24, 226, 14, screenLines(SCREENS.hero, [["var(--term-fail)", 700], ["var(--term-fail)"], ["var(--term-high)"]]), 120)
+    // the laptop where the agent runs Cops (front left). Grouped so the page can measure its box: the floating
+    // "Claude Code" card must stay clear of it at any height (the Indonesian card is taller than the English one).
+    s += `<g class="hero-term">${p.laptop(24, 226, 14, screenLines(SCREENS.hero, [["var(--term-fail)", 700], ["var(--term-fail)"], ["var(--term-high)"]]), 120)}</g>`
     return p.svg(w.label.hero, s)
   },
   // What the blue team reads: the files of a project as they sit in the folder (README "What works today":

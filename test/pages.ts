@@ -24,7 +24,7 @@ const BODIES: Record<Page, ComponentType<{ lang: Lang }>> = {
   states: StatesPage,
 }
 
-// <IconNames> provides every Meridian glyph by name, the way AppProviders does in the real app (Meridian 2.18.0).
+// <IconNames> provides every Meridian glyph by name, the way AppProviders does in the real app (Meridian 2.20.0).
 const wrap = (node: ReturnType<typeof createElement>) => createElement(IconNames, null, createElement(ThemeProvider, null, node))
 
 /** The markup of one page's body (header, main, footer), as the server renders it. */

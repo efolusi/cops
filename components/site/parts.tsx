@@ -6,7 +6,7 @@ import { COMMON, type Lang } from "@/lib/site/i18n"
 
 /**
  * The small parts every page is built from: an icon, the mark, a brand logo, a command line to copy, a badge.
- * Icons are Meridian's (2.18.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
+ * Icons are Meridian's (2.20.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
  * own sheet through the class `i`; the size given to Meridian is always on its scale, so it never sets a
  * size through the CSSOM.
  */
@@ -23,7 +23,7 @@ export function I({ name, size = 16 }: { name: string; size?: 8 | 12 | 16 | 20 |
 }
 
 /**
- * Glyphs the design uses that Meridian 2.18.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
+ * Glyphs the design uses that Meridian 2.20.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
  * shapes, as Meridian's own). A Meridian gap: they move into Meridian, and out of here, in its next release.
  */
 const EXTRA: Record<string, string> = {
@@ -115,15 +115,11 @@ export function GlyphTile({ label, icon }: { label: string; icon: string }) {
   )
 }
 
-/** A command on the page, with a button that copies it. */
 /**
- * Render a command so a line only ever breaks at a space (between tokens) or after a "/" (inside a path), never
- * inside a token — so a flag like "--tlsv1.2" or a version "v1.0.0-rc.7" never splits at its hyphen, which the
- * browser would otherwise treat as a break opportunity. Each space-separated token is kept on one line with
- * `.nb` (white-space: nowrap); a token that holds "/" (a URL or path) may break after each "/" (a `<wbr>`), and
- * each slash-part is itself `.nb` so a hyphen inside a path part does not break either. The slash stays on the
- * end of the line it breaks after, as in a shell. None of this is part of the copied text, which comes from the
- * raw `cmd` string in CopyButton.
+ * Split a URL or path token so a line may break after each "/" (a `<wbr>`). A slash-part is left to wrap only as a
+ * last resort (`.quiet code` is overflow-wrap: anywhere), so a long host wraps instead of overflowing. The slash
+ * stays at the end of the line it breaks after, as in a shell. None of this is part of the copied text (CopyButton
+ * uses the raw `cmd` string).
  */
 function breakAtSlash(tok: string): ReactNode {
   const parts = tok.split("/")
@@ -170,6 +166,7 @@ function breakCommand(cmd: string): ReactNode {
   ))
 }
 
+/** A command on the page, with a button that copies it. */
 export function Quiet({ cmd, lang }: { cmd: string; lang: Lang }) {
   return (
     <div className="quiet">

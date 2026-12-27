@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import { Icon, type IconName } from "@efolusi/meridian/icons/Icon"
 import { CopyButton } from "./copy-button"
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
@@ -6,7 +6,7 @@ import { COMMON, type Lang } from "@/lib/site/i18n"
 
 /**
  * The small parts every page is built from: an icon, the mark, a brand logo, a command line to copy, a badge.
- * Icons are Meridian's (2.18.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
+ * Icons are Meridian's (2.20.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
  * own sheet through the class `i`; the size given to Meridian is always on its scale, so it never sets a
  * size through the CSSOM.
  */
@@ -23,7 +23,7 @@ export function I({ name, size = 16 }: { name: string; size?: 8 | 12 | 16 | 20 |
 }
 
 /**
- * Glyphs the design uses that Meridian 2.18.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
+ * Glyphs the design uses that Meridian 2.20.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
  * shapes, as Meridian's own). A Meridian gap: they move into Meridian, and out of here, in its next release.
  */
 const EXTRA: Record<string, string> = {
@@ -115,6 +115,57 @@ export function GlyphTile({ label, icon }: { label: string; icon: string }) {
   )
 }
 
+/**
+ * Split a URL or path token so a line may break after each "/" (a `<wbr>`). A slash-part is left to wrap only as a
+ * last resort (`.quiet code` is overflow-wrap: anywhere), so a long host wraps instead of overflowing. The slash
+ * stays at the end of the line it breaks after, as in a shell. None of this is part of the copied text (CopyButton
+ * uses the raw `cmd` string).
+ */
+function breakAtSlash(tok: string): ReactNode {
+  const parts = tok.split("/")
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      {i < parts.length - 1 ? (
+        <>
+          /<wbr />
+        </>
+      ) : null}
+    </Fragment>
+  ))
+}
+
+/**
+ * One command token: a flag ("-x" / "--xxx") is a no-break run so it never splits at its hyphen (flags are short,
+ * so a no-break run never overflows the box); an "ENV=value" assignment may break after the "=" and keeps its value
+ * (e.g. a version "v1.0.0-rc.7") whole; a token with a "/" (a URL) breaks only after each "/", and may break inside
+ * a part as a last resort (`.quiet code` is overflow-wrap: anywhere) so a long host wraps instead of overflowing at
+ * a narrow width. Everything else wraps normally.
+ */
+function breakToken(tok: string, key: number): ReactNode {
+  if (tok.includes("/")) return <Fragment key={key}>{breakAtSlash(tok)}</Fragment>
+  if (tok.startsWith("-")) return <span key={key} className="nb">{tok}</span>
+  const env = /^([A-Za-z_][A-Za-z0-9_]*=)(.+)$/.exec(tok)
+  if (env)
+    return (
+      <Fragment key={key}>
+        {env[1]}
+        <wbr />
+        <span className="nb">{env[2]}</span>
+      </Fragment>
+    )
+  return <Fragment key={key}>{tok}</Fragment>
+}
+
+function breakCommand(cmd: string): ReactNode {
+  return cmd.split(" ").map((tok, i) => (
+    <Fragment key={i}>
+      {i > 0 ? " " : null}
+      {breakToken(tok, i)}
+    </Fragment>
+  ))
+}
+
 /** A command on the page, with a button that copies it. */
 export function Quiet({ cmd, lang }: { cmd: string; lang: Lang }) {
   return (
@@ -122,7 +173,7 @@ export function Quiet({ cmd, lang }: { cmd: string; lang: Lang }) {
       <span className="p" aria-hidden="true">
         $
       </span>
-      <code>{cmd}</code>
+      <code>{breakCommand(cmd)}</code>
       <CopyButton text={cmd} lang={lang} />
     </div>
   )

@@ -18,6 +18,16 @@
 .pg-index .split > .l .t-lead {
   margin-top: -8px;
 }
+/* #reads and #next carry only a title and a lead beside a taller visual (art, terminal), and the closing call
+   #start carries the heading, lead and actions beside a taller visual: the shorter text column centres on the
+   visual (the closing call is the head row of the owner's rule: heading left, visual right, centred vertically).
+   The splits whose text column holds its own content (#check, #agents, #gate, #product) stay top-aligned, since
+   that text is as tall as or taller than the visual beside it. */
+.pg-index #reads > .wrap > .split,
+.pg-index #next > .wrap > .split,
+.pg-index #start > .wrap.split {
+  align-items: center;
+}
 
 /* hero */
 .pg-index .hero {

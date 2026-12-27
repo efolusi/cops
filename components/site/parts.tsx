@@ -6,7 +6,7 @@ import { COMMON, type Lang } from "@/lib/site/i18n"
 
 /**
  * The small parts every page is built from: an icon, the mark, a brand logo, a command line to copy, a badge.
- * Icons are Meridian's (2.20.0, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
+ * Icons are Meridian's (2.20.1, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
  * own sheet through the class `i`; the size given to Meridian is always on its scale, so it never sets a
  * size through the CSSOM.
  */
@@ -23,7 +23,7 @@ export function I({ name, size = 16 }: { name: string; size?: 8 | 12 | 16 | 20 |
 }
 
 /**
- * Glyphs the design uses that Meridian 2.20.0 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
+ * Glyphs the design uses that Meridian 2.20.1 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
  * shapes, as Meridian's own). A Meridian gap: they move into Meridian, and out of here, in its next release.
  */
 const EXTRA: Record<string, string> = {

@@ -26,7 +26,6 @@ function block(source: string, selector: string): Map<string, string> {
   return new Map([...body.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]))
 }
 
-/** The text between the braces of the first `@media <query> {`. */
 /** The bodies of every `@media <query>` block in the sheet, joined — a dark rule's twin may be in any of them. */
 function media(source: string, query: string): string {
   let out = ""

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import { Icon, type IconName } from "@efolusi/meridian/icons/Icon"
 import { CopyButton } from "./copy-button"
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/shared/brand-mark"
@@ -116,13 +116,33 @@ export function GlyphTile({ label, icon }: { label: string; icon: string }) {
 }
 
 /** A command on the page, with a button that copies it. */
+/**
+ * Render a command so a line only ever breaks after a slash or at a space, never mid-word (the paths in the
+ * install line must stay readable). A zero-width break opportunity is placed after each "/"; spaces are their
+ * own break points. The slash stays on the end of the line it breaks after, as in a shell. `<wbr>` is not part
+ * of the copied text, which comes from the raw `cmd` string in CopyButton.
+ */
+function breakAtSlash(cmd: string): ReactNode {
+  const parts = cmd.split("/")
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      {i < parts.length - 1 ? (
+        <>
+          /<wbr />
+        </>
+      ) : null}
+    </Fragment>
+  ))
+}
+
 export function Quiet({ cmd, lang }: { cmd: string; lang: Lang }) {
   return (
     <div className="quiet">
       <span className="p" aria-hidden="true">
         $
       </span>
-      <code>{cmd}</code>
+      <code>{breakAtSlash(cmd)}</code>
       <CopyButton text={cmd} lang={lang} />
     </div>
   )

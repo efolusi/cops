@@ -619,7 +619,10 @@ summary:focus-visible,
 .quiet code {
   flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* Break only at a space or after a slash (the <wbr> points Quiet inserts), never mid-word, so a long install
+     line wraps at "…/main/" not at "…/ma|in". */
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .quiet .p {
   color: var(--text-muted);

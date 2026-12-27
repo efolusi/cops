@@ -45,13 +45,20 @@
 .pg-index .facts {
   margin-top: 24px;
 }
+/* The two floating cards both sit at top:24. The "Claude Code" card (.f-agent) is a lead line or two taller in
+   Indonesian (and in any longer translation) than in English, so a top-anchored card grows downward onto the
+   isometric terminal. To keep both card tops on one line (top:24) in every language and still clear the terminal,
+   the scene is pushed down a fixed 43px (the measured difference between the tallest supported card, Indonesian at
+   190px, and the English card at 147px) and the stage grows by the same 43px (664 -> 707) so nothing clips: a
+   top:24 card of any length then ends above the terminal, keeping the English card's own 13px margin. */
 .pg-index .stage {
   position: relative;
-  height: 664px;
+  height: 707px;
 }
 .pg-index .stage .world {
   position: absolute;
   inset: 0;
+  top: 43px;
 }
 .pg-index .stage .world svg {
   width: 100%;

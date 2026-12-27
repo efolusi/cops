@@ -619,10 +619,16 @@ summary:focus-visible,
 .quiet code {
   flex: 1;
   min-width: 0;
-  /* Break only at a space or after a slash (the <wbr> points Quiet inserts), never mid-word, so a long install
-     line wraps at "…/main/" not at "…/ma|in". */
-  overflow-wrap: normal;
+  /* Break at a space, after a slash (the <wbr> points Quiet inserts), and — only as a last resort when a single run
+     is wider than the box — inside a word, so a long host wraps instead of cutting off the line at a narrow width.
+     Preferred breaks stay at "/", so "…/main/install.sh" wraps at the slashes, not mid-word, at normal widths. */
+  overflow-wrap: anywhere;
   word-break: normal;
+}
+/* A flag is a no-break run so "--tlsv1.2" never splits at its hyphen (a browser break opportunity); flags are short,
+   so a no-break run never overflows the box (Quiet, parts.tsx). */
+.quiet code .nb {
+  white-space: nowrap;
 }
 .quiet .p {
   color: var(--text-muted);

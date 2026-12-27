@@ -117,13 +117,16 @@ export function GlyphTile({ label, icon }: { label: string; icon: string }) {
 
 /** A command on the page, with a button that copies it. */
 /**
- * Render a command so a line only ever breaks after a slash or at a space, never mid-word (the paths in the
- * install line must stay readable). A zero-width break opportunity is placed after each "/"; spaces are their
- * own break points. The slash stays on the end of the line it breaks after, as in a shell. `<wbr>` is not part
- * of the copied text, which comes from the raw `cmd` string in CopyButton.
+ * Render a command so a line only ever breaks at a space (between tokens) or after a "/" (inside a path), never
+ * inside a token — so a flag like "--tlsv1.2" or a version "v1.0.0-rc.7" never splits at its hyphen, which the
+ * browser would otherwise treat as a break opportunity. Each space-separated token is kept on one line with
+ * `.nb` (white-space: nowrap); a token that holds "/" (a URL or path) may break after each "/" (a `<wbr>`), and
+ * each slash-part is itself `.nb` so a hyphen inside a path part does not break either. The slash stays on the
+ * end of the line it breaks after, as in a shell. None of this is part of the copied text, which comes from the
+ * raw `cmd` string in CopyButton.
  */
-function breakAtSlash(cmd: string): ReactNode {
-  const parts = cmd.split("/")
+function breakAtSlash(tok: string): ReactNode {
+  const parts = tok.split("/")
   return parts.map((part, i) => (
     <Fragment key={i}>
       {part}
@@ -136,13 +139,44 @@ function breakAtSlash(cmd: string): ReactNode {
   ))
 }
 
+/**
+ * One command token: a flag ("-x" / "--xxx") is a no-break run so it never splits at its hyphen (flags are short,
+ * so a no-break run never overflows the box); an "ENV=value" assignment may break after the "=" and keeps its value
+ * (e.g. a version "v1.0.0-rc.7") whole; a token with a "/" (a URL) breaks only after each "/", and may break inside
+ * a part as a last resort (`.quiet code` is overflow-wrap: anywhere) so a long host wraps instead of overflowing at
+ * a narrow width. Everything else wraps normally.
+ */
+function breakToken(tok: string, key: number): ReactNode {
+  if (tok.includes("/")) return <Fragment key={key}>{breakAtSlash(tok)}</Fragment>
+  if (tok.startsWith("-")) return <span key={key} className="nb">{tok}</span>
+  const env = /^([A-Za-z_][A-Za-z0-9_]*=)(.+)$/.exec(tok)
+  if (env)
+    return (
+      <Fragment key={key}>
+        {env[1]}
+        <wbr />
+        <span className="nb">{env[2]}</span>
+      </Fragment>
+    )
+  return <Fragment key={key}>{tok}</Fragment>
+}
+
+function breakCommand(cmd: string): ReactNode {
+  return cmd.split(" ").map((tok, i) => (
+    <Fragment key={i}>
+      {i > 0 ? " " : null}
+      {breakToken(tok, i)}
+    </Fragment>
+  ))
+}
+
 export function Quiet({ cmd, lang }: { cmd: string; lang: Lang }) {
   return (
     <div className="quiet">
       <span className="p" aria-hidden="true">
         $
       </span>
-      <code>{breakAtSlash(cmd)}</code>
+      <code>{breakCommand(cmd)}</code>
       <CopyButton text={cmd} lang={lang} />
     </div>
   )

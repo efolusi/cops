@@ -723,3 +723,44 @@ describe("a control below running text (meridian#579)", () => {
     }
   })
 })
+
+describe("the install command never breaks inside a flag", () => {
+  // A hyphen is a break opportunity for the browser, so "--tlsv1.2" was splitting across two lines (chief,
+  // 2026-12-27). The command may break only at a space (between tokens) or after a "/" (in the URL), never inside
+  // a token. Read the rendered line boxes: every no-break run (.quiet code .nb — a token or a slash-part) keeps all
+  // its rects on one line, and the flag "--tlsv1.2" is one unbroken box, at 320/390/430, English and Indonesian,
+  // on the hero install line and the closing-call install line.
+  for (const lang of LANGS) {
+    for (const width of [320, 390, 430]) {
+      it(`keeps every flag on one line (${lang} ${width})`, async () => {
+        const tab = await chrome.open(SITE + pathOf(lang, "index"), { width, theme: "light" })
+        try {
+          const m = await tab.ev<{ codes: number; spans: number; worst: string; tls: number; ver: number; over: number }>(`(() => {
+            const codes = [...document.querySelectorAll('.quiet code')];
+            let spans = 0, worst = '', tls = 0, ver = 0, over = 0;
+            for (const code of codes) {
+              over = Math.max(over, Math.round(code.scrollWidth - code.clientWidth));
+              for (const nb of code.querySelectorAll('.nb')) {
+                spans++;
+                const lines = nb.getClientRects().length;
+                if (lines !== 1 && !worst) worst = JSON.stringify(nb.textContent) + ' on ' + lines + ' lines';
+                if (nb.textContent.includes('--tlsv1.2')) tls = Math.max(tls, nb.getClientRects().length);
+                if (/v\\d+\\.\\d+\\.\\d+/.test(nb.textContent)) ver = Math.max(ver, nb.getClientRects().length);
+              }
+            }
+            return { codes: codes.length, spans, worst, tls, ver, over };
+          })()`)
+          expect(m.codes, `${lang} ${width}: the hero and closing install lines`).toBeGreaterThanOrEqual(2)
+          expect(m.spans, `${lang} ${width}: no-break runs found`).toBeGreaterThan(0)
+          expect(m.tls, `${lang} ${width}: "--tlsv1.2" spans ${m.tls} lines`).toBe(1)
+          expect(m.ver, `${lang} ${width}: the version "v1.0.0-rc.7" spans ${m.ver} lines`).toBe(1)
+          expect(m.worst, `${lang} ${width}: a no-break run split: ${m.worst}`).toBe("")
+          // a nowrap run must not be wider than the box (that would cut the line instead of breaking it)
+          expect(m.over, `${lang} ${width}: the command box scrolls ${m.over}px sideways (a run is too wide)`).toBeLessThanOrEqual(1)
+        } finally {
+          await tab.close()
+        }
+      })
+    }
+  }
+})

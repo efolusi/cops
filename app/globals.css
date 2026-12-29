@@ -955,7 +955,7 @@ html:not([data-theme]) .menu-btn {
   display: flex;
   flex-direction: column;
 }
-/* Phone menu rows, the header standard's form (2026-12-26, the sheet the owner chose): plain text links, no icon,
+/* Phone menu rows, the header standard's form (2026-12-26, the approved sheet): plain text links, no icon,
    no filled ground; each row at least 52 px high, 17 px regular text in --text-primary, a 1 px divider under each;
    the current page is marked by aria-current and semibold weight only (no bar, no ground). */
 .mnav nav a {

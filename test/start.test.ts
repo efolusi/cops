@@ -125,7 +125,7 @@ describe("the words of these pages", () => {
   it("write the product name with a capital, outside code, addresses and terminal labels", () => {
     for (const copy of [INDEX, DOCS, DOWNLOAD, SECURITY]) {
       for (const s of strings(copy)) {
-        const prose = s.replace(/`[^`]*`/g, "").replace(/sgnd\/cops|~\/\.cops|\bcops[_.-]\w+|\bcops (blue|red|update|schema|--help)/g, "")
+        const prose = s.replace(/`[^`]*`/g, "").replace(/sgnd\/cops|~\/\.cops|\bcops[_.-]\w+|\bcops (blue|red|update|schema|--help)|^cops version$/g, "")
         expect(prose, s).not.toMatch(/\bcops\b/)
       }
     }

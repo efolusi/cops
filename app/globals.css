@@ -494,6 +494,13 @@ summary:focus-visible,
   scrollbar-color: var(--code-muted) transparent;
   cursor: auto;
 }
+/* a fix wraps beside the nine spaces the command line sets before it */
+.term pre.columns .sentence {
+  display: inline-block;
+  max-width: calc(100% - 9ch);
+  vertical-align: top;
+  white-space: pre-wrap;
+}
 /* inside the edge: the block's rounded corners clip whatever stands outside it */
 .term pre.columns:focus-visible {
   outline-offset: -2px;

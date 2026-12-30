@@ -18,6 +18,11 @@ export async function answerInLanguage(request: Request, site: (request: Request
   if (pathname === MISSING_ID_PATH) return response.status === 200 ? as404(response) : response
   if (response.status !== 404 || !["GET", "HEAD"].includes(request.method)) return response
   // A new request, without the visitor's headers: an If-None-Match meant for the other page must not match here.
-  const page = await site(new Request(new URL(MISSING_ID_PATH, request.url), { method: request.method }))
-  return page.status === 200 && isHtml(page) ? as404(page) : response
+  try {
+    const page = await site(new Request(new URL(MISSING_ID_PATH, request.url), { method: request.method }))
+    if (page.status === 200 && isHtml(page)) return as404(page)
+  } catch (error) {
+    console.error("[cops site] the Indonesian 404 could not be read:", error)
+  }
+  return response
 }

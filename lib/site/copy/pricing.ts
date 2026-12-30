@@ -126,7 +126,7 @@ const id: PricingCopy = {
     title: "Lisensi komersial untuk produk tertutup",
     lead: "Cops berlisensi AGPL-3.0: pakai untuk apa saja, di rumah atau di kantor. Jika Anda mengubahnya dan memberikannya kepada orang lain, Anda membagikan kode sumbernya. Untuk memasukkan Cops ke produk sumber tertutup, atau bila perusahaan Anda tidak mengizinkan perangkat lunak AGPL, tersedia lisensi komersial.",
     card: "Lisensi komersial",
-    from: `Dari ${LEGAL_ENTITY}, yang memegang lisensi dari ${MAKER}, pembuat command line-nya.`,
+    from: `Dari ${LEGAL_ENTITY}, yang memegang lisensi dari ${MAKER}, pembuat command line-nya. Ketentuannya berbahasa Inggris.`,
     read: "Baca ketentuan lisensinya",
   },
   qa: {

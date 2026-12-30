@@ -14,7 +14,7 @@ import { PRICING } from "@/lib/site/copy/pricing"
 
 const SITE = `https://${SITE_HOST}`
 /** The same makers the footer of every page names: the command line is a person's, the paid parts a company's. */
-const MADE_BY = `Made and published by ${MAKER}. That is the command line; the paid parts and this site are by the company ${LEGAL_ENTITY} (Efolusi).`
+const MADE_BY = `Made and published by ${MAKER}. That is the command line; the company ${LEGAL_ENTITY} (Efolusi) runs this site and will offer the paid parts, coming soon.`
 /** The free plan's price as the pricing page shows it, and in the currency of the structured data. */
 const PRICE_LINE = `- Price: the command line is free, ${PRICING.en.plans.free.price} (IDR 0), with every check; the paid plans, ${PRICING.en.plans.pro.name} and ${PRICING.en.plans.team.name}, are coming soon`
 export const LLMS_VERSION_LINE = `- Version: ${COPS_VERSION}`

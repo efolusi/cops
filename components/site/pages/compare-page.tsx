@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import { PageHero } from "../page-hero"
 import { I, Mark, Soon, Ticks } from "../parts"
 import { R } from "../rich"
@@ -7,13 +8,17 @@ import { sourceAt } from "@/lib/addresses"
 import { COMPARE, PROOFS, type Proof } from "@/lib/site/copy/compare"
 import "./inner.css"
 
-/** The test of sgnd/cops that shows a claim, at the release the page describes. */
-function ProofLink({ proof, label }: { proof: Proof; label: string }) {
-  return (
-    <a className="proof" href={sourceAt(proof.file, proof.line)}>
-      {label} {proof.test}
-    </a>
-  )
+/** Links to what shows a claim, in sgnd/cops at the release the page describes: its tests, or its code. */
+function Proofs({ of, lang }: { of: Proof[]; lang: Lang }) {
+  const t = COMPARE[lang]
+  return of.map((p, k) => (
+    <Fragment key={p.file + p.line}>
+      {k > 0 ? " " : null}
+      <a className="proof" href={sourceAt(p.file, p.line)}>
+        {"test" in p ? `${t.test} ${p.test}` : `${t.code} ${p.file}`}
+      </a>
+    </Fragment>
+  ))
 }
 
 export function ComparePage({ lang }: { lang: Lang }) {
@@ -52,7 +57,7 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 items={t.two.with.points.map((p, k) => [
                   "check",
                   <>
-                    {p}. <ProofLink proof={PROOFS.with[k]} label={t.test} />
+                    {p}. <Proofs of={PROOFS.with[k]} lang={lang} />
                   </>,
                 ])}
               />
@@ -86,7 +91,7 @@ export function ComparePage({ lang }: { lang: Lang }) {
                     <th scope="row">{job}</th>
                     <td data-h={t.jobs.head[1]}>{apart}</td>
                     <td data-h={t.jobs.head[2]}>
-                      <R t={cops} />. <ProofLink proof={PROOFS.jobs[k]} label={t.test} />
+                      <R t={cops} />. <Proofs of={PROOFS.jobs[k]} lang={lang} />
                     </td>
                   </tr>
                 ))}
@@ -111,7 +116,7 @@ export function ComparePage({ lang }: { lang: Lang }) {
               </span>
               <h3 className="t-h3">{t.lines.next.title}</h3>
               <p className="t-body">
-                {t.lines.next.body} <ProofLink proof={PROOFS.next} label={t.test} />
+                {t.lines.next.body} <Proofs of={PROOFS.next} lang={lang} />
               </p>
               <div className="chips">
                 {t.lines.next.kinds.map((k) => (

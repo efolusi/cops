@@ -1,14 +1,25 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { hasColumns } from "../components/site/terminal"
-import { AGENT_BLUE, AGENT_RED, AGENT_RED_SHORT, BLUE_CHECK, BLUE_HELP, RED_QUESTION, SCHEMA_COMING_SOON } from "../lib/site/output"
-import { ALL_PAGES } from "./pages"
+import { AGENT_BLUE, AGENT_RED, AGENT_RED_SHORT, BLUE_CHECK, BLUE_HELP, RED_QUESTION, SCHEMA_COMING_SOON, textOf } from "../lib/site/output"
+import { ALL_PAGES, renderPage } from "./pages"
 
 // Seen: at 500 px the long lines of a terminal wrapped and the help table lost its columns.
 describe("a terminal block", () => {
   it("knows output in columns from a sentence or a JSON answer", () => {
     for (const block of [BLUE_CHECK, BLUE_HELP, SCHEMA_COMING_SOON]) expect(hasColumns(block)).toBe(true)
     for (const block of [AGENT_BLUE, AGENT_RED, AGENT_RED_SHORT, RED_QUESTION]) expect(hasColumns(block)).toBe(false)
+  })
+
+  it("lets every fix wrap, and nothing else", () => {
+    for (const lang of ["en", "id"] as const) {
+      const html = renderPage("index", lang)
+      const sentences = [...html.matchAll(/<span class="[^"]*\bsentence">([^<]*)</g)].map(([, t]) => t)
+      expect(sentences, lang).toHaveLength(BLUE_CHECK.filter((l) => textOf(l).trimStart().startsWith("fix: ")).length)
+      expect(sentences.length, lang).toBeGreaterThan(0)
+      for (const s of sentences) expect(s, lang).toMatch(/^fix: /)
+    }
+    for (const l of BLUE_CHECK) if (textOf(l).includes("fix: ")) expect(textOf(l)).toMatch(/^ {9}fix: /)
   })
 
   it("has a name, and takes focus where it scrolls", () => {

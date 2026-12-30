@@ -65,7 +65,28 @@ describe("the maker", () => {
   })
 })
 
+describe("a link from an Indonesian page to English text", () => {
+  it("says so: every footer link to the repository, and the licence on the pricing page", () => {
+    for (const [where, lang, html] of EVERY) {
+      if (lang !== "id") continue
+      const columns = html.slice(html.indexOf('<div class="foot-col">'), html.indexOf('<div class="foot-bottom">'))
+      const links = [...columns.matchAll(/<a href="https:\/\/github\.com[^"]*">([^<]*)<\/a>/g)].map(([, name]) => name)
+      expect(links, where).toHaveLength(6)
+      for (const name of links) expect(name, where).toContain("(bahasa Inggris)")
+    }
+    expect(PRICING.id.licence.from).toContain("berbahasa Inggris")
+    expect(text(renderPage("compare", "id"))).toContain("Tesnya berbahasa Inggris")
+  })
+})
+
 describe("the paid parts", () => {
+  it("are said to be coming, by the company that will offer them", () => {
+    for (const [where, lang, html] of EVERY) {
+      expect(text(html.slice(html.indexOf("<footer"))), where).toContain(lang === "en" ? "will offer the paid parts of Cops, coming soon" : "akan menyediakan bagian berbayar Cops, segera hadir")
+    }
+    expect(buildLlms()).toContain("will offer the paid parts, coming soon")
+  })
+
   it("are the same list, with the same names and plans, on the home page as in the pricing table", () => {
     for (const lang of LANGS) {
       const t = PRICING[lang].table

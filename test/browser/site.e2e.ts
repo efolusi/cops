@@ -304,9 +304,9 @@ describe("the page at phone width", () => {
 })
 
 describe("a terminal with columns", () => {
-  // Seen: at 500 px a long line wrapped and the help table lost its columns. Each line stays one line, the block
-  // scrolls in its own box with the arrow keys, and the page does not scroll sideways.
-  it("keeps every line whole and scrolls in its own box by keyboard, at 390 and 500 px", async () => {
+  // Seen: at 500 px a long line wrapped and the help table lost its columns. Each line stays one line, but
+  // for a fix, which is a sentence and wraps; the block scrolls in its own box with the arrow keys, and the page does not scroll sideways.
+  it("keeps its columns, wraps a fix and scrolls in its own box by keyboard, at 390 and 500 px", async () => {
     for (const lang of LANGS) {
       for (const page of ["index", "docs"] as const) {
         for (const width of [390, 500]) {
@@ -317,15 +317,21 @@ describe("a terminal with columns", () => {
             expect(n, `${at}: no terminal with columns`).toBeGreaterThan(0)
             let scrolled = 0
             for (let i = 0; i < n; i++) {
-              const m = await tab.ev<{ wraps: string; inner: number; page: number; focused: boolean }>(`(() => {
+              const m = await tab.ev<{ wraps: string; inner: number; page: number; focused: boolean; cut: string[]; wrapped: number }>(`(() => {
                 const pre = document.querySelectorAll('.term pre.columns')[${i}];
                 const doc = document.documentElement;
                 pre.scrollIntoView({ block: 'center', behavior: 'instant' }); pre.focus({ preventScroll: true });
-                return { wraps: getComputedStyle(pre).whiteSpace, inner: pre.scrollWidth - pre.clientWidth, page: Math.round(doc.scrollWidth - doc.clientWidth), focused: document.activeElement === pre };
+                const edge = pre.getBoundingClientRect().left + pre.clientWidth;
+                const fixes = [...pre.querySelectorAll('.sentence')];
+                const cut = fixes.filter((f) => f.getBoundingClientRect().right > edge + 1).map((f) => f.textContent.slice(0, 30));
+                const wrapped = fixes.filter((f) => f.getBoundingClientRect().height > 1.5 * parseFloat(getComputedStyle(f).lineHeight)).length;
+                return { cut, wrapped, wraps: getComputedStyle(pre).whiteSpace, inner: pre.scrollWidth - pre.clientWidth, page: Math.round(doc.scrollWidth - doc.clientWidth), focused: document.activeElement === pre };
               })()`)
               expect(m.wraps, `${at}: block ${i} wraps its lines`).toBe("pre")
               expect(m.page, `${at}: the page scrolls sideways`).toBeLessThanOrEqual(1)
               expect(m.focused, `${at}: block ${i} takes no focus`).toBe(true)
+              expect(m.cut, `${at}: a fix runs past the box`).toEqual([])
+              if (page === "index" && i === 0) expect(m.wrapped, `${at}: no fix wraps`).toBeGreaterThan(0)
               if (m.inner <= 0) continue // every line fits: nothing to scroll
               await tab.key("ArrowRight", "ArrowRight", 39)
               const moved = await tab.ev<number>(`(async () => {

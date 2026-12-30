@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import IndonesianLayout from "../app/(id)/layout"
 import MissingPage, { metadata } from "../app/(id)/id/missing/page"
 import { PUBLIC_PATHS } from "../app/sitemap"
@@ -49,6 +50,25 @@ describe("the 404 in the language of the address", () => {
     const broken = await site({ [MISSING_ID_PATH]: () => html("error", 500) }).ask("/id/x")
     expect(broken.status).toBe(404)
     expect(await broken.text()).toBe("english 404")
+  })
+
+  it("keeps the 404 it has when reading the Indonesian one throws", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {})
+    const r = await site({
+      [MISSING_ID_PATH]: () => {
+        throw new Error("no page")
+      },
+    }).ask("/id/x")
+    expect(r.status).toBe(404)
+    expect(await r.text()).toBe("english 404")
+    expect(log).toHaveBeenCalledOnce()
+    log.mockRestore()
+  })
+
+  it("is applied by the Worker to every request", () => {
+    const code = readFileSync("worker.ts", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s+/g, " ")
+    expect(code).toContain('import { answerInLanguage } from "./lib/not-found-language"')
+    expect(code).toMatch(/async fetch\(incoming: Request, [^)]*\): Promise<Response> \{ return answerInLanguage\(incoming, async \(request\) => \{ return withPageCache\(await handler\.fetch\(request, env, ctx\)\) \}\) \}/)
   })
 
   it("is a whole Indonesian document: its language, its heading first, the English one marked under it", () => {

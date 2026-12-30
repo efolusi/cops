@@ -118,7 +118,7 @@ const en = {
   },
   next: {
     title: "Coming soon: more checks in one command",
-    lead: "Each new check joins the same list of findings, the same gate and the same report. The command line already holds their names.",
+    lead: "Each new check joins the same list of findings, the same gate and the same report. The command line already holds their names. The first word of each line is the tier of the command; the docs say what each tier means.",
     terminal: "Terminal: cops schema --coming-soon",
     lanes: [
       {
@@ -280,7 +280,7 @@ const id: IndexCopy = {
   },
   next: {
     title: "Segera hadir: lebih banyak pemeriksaan dalam satu perintah",
-    lead: "Setiap pemeriksaan baru masuk ke daftar temuan, gerbang, dan laporan yang sama. Command line sudah memuat namanya.",
+    lead: "Setiap pemeriksaan baru masuk ke daftar temuan, gerbang, dan laporan yang sama. Command line sudah memuat namanya. Kata pertama tiap baris adalah tingkat perintahnya; dokumentasi menyebut arti setiap tingkat.",
     terminal: "Terminal: cops schema --coming-soon",
     lanes: [
       {

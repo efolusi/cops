@@ -82,7 +82,7 @@ export function SecurityPage({ lang }: { lang: Lang }) {
         </div>
         <div className="wrap" id="ports">
           <div className="sec-head sec-body">
-            <h2 className="t-h3">{t.red.ports.title}</h2>
+            <h3 className="t-h3">{t.red.ports.title}</h3>
             <p className="t-lead">
               <R t={t.red.ports.lead} />
             </p>

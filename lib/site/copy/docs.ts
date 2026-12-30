@@ -32,7 +32,7 @@ const en = {
   },
   ref: {
     title: "The commands and their tiers",
-    lead: "The tier says what a command may do. `cops schema` prints this list; `--help` after a command names its flags.",
+    lead: "The tier says what a command may do. These are the commands to start with; `cops schema` prints every command that works, with its tier, and `--help` after a command names its flags.",
     head: ["Command", "Tier", "Does"],
     rows: [
       ["cops blue check [FOLDER]", "change", "Checks a folder from the inside"],
@@ -46,6 +46,7 @@ const en = {
       ["read", "Only looks."],
       ["change", "Writes only what can be undone, or Cops's own files. A blue check makes no network call and leaves your folder as it is; it keeps a key of its own in `~/.cops`."],
       ["safety", "Can weaken Cops's own checks. `cops update` has this tier as a whole; with `--data` it only fetches the advisory data."],
+      ["dangerous", "Cannot be undone, or removes what others use. `cops red grant remove HOST`, which deletes a saved permission, has this tier."],
       ["person", "Needs a person. A red check of another host runs only with a person's permission, saved or given at the terminal; your own machine needs none."],
     ],
     terminal: "Terminal: cops blue check --help",
@@ -99,7 +100,7 @@ const id: DocsCopy = {
   },
   ref: {
     title: "Perintah dan tingkatnya",
-    lead: "Tingkat menyebut apa yang boleh dilakukan sebuah perintah. `cops schema` mencetak daftar ini; `--help` setelah perintah menyebut flag-nya.",
+    lead: "Tingkat menyebut apa yang boleh dilakukan sebuah perintah. Ini perintah untuk memulai; `cops schema` mencetak setiap perintah yang berfungsi beserta tingkatnya, dan `--help` setelah perintah menyebut flag-nya.",
     head: ["Perintah", "Tingkat", "Fungsinya"],
     rows: [
       ["cops blue check [FOLDER]", "change", "Memeriksa folder dari dalam"],
@@ -113,6 +114,7 @@ const id: DocsCopy = {
       ["read", "Hanya melihat."],
       ["change", "Hanya menulis yang bisa dibatalkan, atau file milik Cops sendiri. Pemeriksaan biru tidak melakukan panggilan jaringan dan tidak mengubah folder Anda; Cops menyimpan kuncinya sendiri di `~/.cops`."],
       ["safety", "Bisa melemahkan pemeriksaan Cops sendiri. `cops update` secara keseluruhan bertingkat ini; dengan `--data` perintah itu hanya mengunduh data peringatan."],
+      ["dangerous", "Tidak bisa dibatalkan, atau menghapus yang dipakai orang lain. `cops red grant remove HOST`, yang menghapus izin tersimpan, bertingkat ini."],
       ["person", "Perlu manusia. Pemeriksaan merah ke host lain hanya berjalan dengan izin dari manusia, yang disimpan atau diberikan di terminal; komputer Anda sendiri tidak perlu izin."],
     ],
     terminal: "Terminal: cops blue check --help",

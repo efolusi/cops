@@ -135,6 +135,11 @@ run(`the pages against cops ${COPS_VERSION}`, () => {
     }
   })
 
+  it("prints, in cops schema, only tiers the docs explain, and every one of them", () => {
+    const tiers = [...new Set(built.map((c) => c.tier))].sort()
+    for (const lang of LANGS) expect(DOCS[lang].ref.tiers.map(([tier]) => tier).sort(), lang).toEqual(tiers)
+  })
+
   it("prints the check of the shop the way the home page shows it", () => {
     const r = runAtTerminal(["blue", "check"], shop)
     const have = blocks(linesOf(r.stdout))

@@ -281,6 +281,7 @@ main:focus {
   font-weight: 600;
   color: var(--text-muted);
 }
+h3 + .t-lead,
 h2 + .t-lead,
 h1 + .t-lead {
   margin-top: 16px;
@@ -1337,19 +1338,14 @@ html:not([data-theme]) .menu-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  /* 32 px on one line, as approved; a long fact on a phone wraps to a second line inside it */
+  /* 32 px on one line, as approved; a long fact in a narrow column wraps to a second line inside it */
   min-height: 32px;
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--surface-sunken);
   border: 1px solid var(--border-default);
-  font: 500 var(--text-md) / 1 var(--font-sans);
+  font: 500 var(--text-md) / 1.2 var(--font-sans);
   color: var(--text-secondary);
-}
-@media (max-width: 760px) {
-  .factchips li {
-    line-height: 1.2;
-  }
 }
 .factchips .i {
   width: 16px;

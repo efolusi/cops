@@ -28,11 +28,15 @@ const START_PAGES: Page[] = ["index", "docs", "download"]
 describe("the version", () => {
   it("is called a release candidate, and explained, where a page installs one, and never when it is not one", () => {
     const candidate = COPS_VERSION.includes("-rc.")
+    // the final release this candidate leads to: v1.0.0 for v1.0.0-rc.8, v1.1.0 for v1.1.0-rc.1
+    const final = COPS_VERSION.split("-rc.")[0]
+    const remove = `${COPS_VERSION} is not a release candidate: remove START.rc (lib/site/start.ts) and its uses in index.ts, docs.ts and download.ts, and "(release candidate)" from the first fact in index.ts`
     for (const lang of LANGS) {
+      if (candidate) expect(START[lang].rc.replaceAll(COPS_VERSION, "").match(/v\d+\.\d+\.\d+/g), `${lang}: the final release START.rc names`).toEqual(lang === "en" ? [final] : [final, final])
       for (const page of START_PAGES) {
         const text = textIn(htmlOf(page, lang))
         if (candidate) expect(text, `${page}/${lang}`).toContain(plain(START[lang].rc))
-        else expect(text, `${page}/${lang}`).not.toMatch(/release candidate|kandidat rilis/i)
+        else expect(text, `${page}/${lang}: ${remove}`).not.toMatch(/release candidate|kandidat rilis/i)
       }
       if (candidate) expect(INDEX[lang].hero.facts[0], lang).toMatch(/release candidate|kandidat rilis/)
     }
@@ -75,7 +79,10 @@ describe("the tiers", () => {
     ])
     expect(printed.size).toBeGreaterThanOrEqual(4)
     for (const lang of LANGS) {
-      expect(new Set(DOCS[lang].ref.tiers.map(([tier]) => tier)), lang).toEqual(printed)
+      const explained = DOCS[lang].ref.tiers.map(([tier]) => tier)
+      for (const tier of printed) expect(explained, lang).toContain(tier)
+      // the docs send the reader to `cops schema`, which prints more than the table (test/cli-contract.test.ts)
+      expect(DOCS[lang].ref.lead, lang).toMatch(/every command that works|setiap perintah yang berfungsi/)
       for (const [tier, means] of DOCS[lang].ref.tiers) expect(textIn(htmlOf("docs", lang)), `${tier}/${lang}`).toContain(plain(means))
     }
   })
@@ -83,20 +90,57 @@ describe("the tiers", () => {
 
 describe("a red check of another host", () => {
   // internal/engine/exposure/probe.go of sgnd/cops at COPS_VERSION, in its order.
-  const PORTS = [2375, 2376, 2379, 3000, 3306, 5432, 5672, 6379, 8001, 8080, 9000, 9090, 9092, 9200, 9443, 10250, 15672, 27017]
+  // Each port: the services looked for, then what is sent, as code, or in words (English, Indonesian).
+  const PORTS: [number, string[], string | [string, string]][] = [
+    [2375, ["Docker"], "GET /version"],
+    [2376, ["Docker", "TLS"], "GET /version"],
+    [2379, ["etcd"], "GET /version"],
+    [3000, ["Grafana"], "GET /api/health"],
+    [3306, ["MySQL", "MariaDB"], ["Nothing: the server speaks first", "Tidak ada: server berbicara lebih dulu"]],
+    [5432, ["PostgreSQL"], ["The question whether it speaks TLS", "Pertanyaan apakah server memakai TLS"]],
+    [5672, ["RabbitMQ", "AMQP"], ["The AMQP version Cops speaks", "Versi AMQP yang dipakai Cops"]],
+    [6379, ["Redis", "Valkey"], "PING"],
+    [8001, ["Kong"], "GET /"],
+    [8080, ["Argo CD", "Keycloak"], "GET /realms/master"],
+    [9000, ["Portainer", "SonarQube", "MinIO"], "GET /"],
+    [9090, ["Prometheus"], "GET /api/v1/status/buildinfo"],
+    [9092, ["Kafka"], ["A metadata request that names no topic", "Permintaan metadata tanpa nama topik"]],
+    [9200, ["Elasticsearch", "OpenSearch"], "GET /"],
+    [9443, ["Portainer", "TLS"], "GET /"],
+    [10250, ["kubelet", "TLS"], "GET /healthz/syncloop"],
+    [15672, ["RabbitMQ"], "GET /"],
+    [27017, ["MongoDB"], "hostInfo"],
+  ]
 
-  it("lists every port and what it is sent, the same in both languages", () => {
+  it("lists every port, its services and what it is sent, the same in both languages", () => {
     expect(PORTS).toHaveLength(18)
     for (const lang of LANGS) {
       const { rows } = SECURITY[lang].red.ports
-      expect(rows.map(([port]) => Number(port)), lang).toEqual(PORTS)
+      expect(rows.map(([port]) => Number(port)), lang).toEqual(PORTS.map(([port]) => port))
       const codes = codeTexts(htmlOf("security", lang))
-      rows.forEach(([port, , sent], k) => {
-        const code = /`([^`]+)`/.exec(sent)?.[1]
-        expect(code, `${port}/${lang}`).toBe(/`([^`]+)`/.exec(SECURITY.en.red.ports.rows[k][2])?.[1])
-        if (code) expect(codes, `${port}/${lang}`).toContain(code)
+      PORTS.forEach(([port, services, sends], k) => {
+        const [, service, sent] = rows[k]
+        for (const s of services) expect(service, `${port}/${lang}`).toContain(s)
+        if (typeof sends === "string") {
+          expect(/`([^`]+)`/.exec(sent)?.[1], `${port}/${lang}`).toBe(sends)
+          expect(codes, `${port}/${lang}`).toContain(sends)
+        } else expect(sent, `${port}/${lang}`).toBe(sends[lang === "en" ? 0 : 1])
       })
     }
+  })
+
+  it("says that port 443 is asked too, at the first address only, and that Cops names itself", () => {
+    for (const lang of LANGS) {
+      const { points, ports } = SECURITY[lang].red
+      expect(points[1], lang).toContain("443")
+      expect(INDEX[lang].faq.items[3][1], lang).toContain("443")
+      expect(ports.lead, lang).toMatch(/Port 443 [^.]*(first address only|hanya di alamat pertama)[^.]*`GET \/`/)
+      expect(ports.lead, lang).toMatch(/Kafka [^.]*`cops`/)
+    }
+  })
+
+  it("says that an active check needs a saved permission marked for it", () => {
+    for (const lang of LANGS) expect(SECURITY[lang].red.lead, lang).toMatch(/`--mode active`\) (always needs a saved permission|selalu perlu izin tersimpan)[^.]*`--active`/)
   })
 
   it("names both ways to allow it, and the saved permission wherever NEEDS_PERSON is an agent's answer", () => {

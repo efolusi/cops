@@ -20,7 +20,7 @@ const en = {
   },
   red: {
     title: "A red check needs a person's permission",
-    lead: "Your own machine needs no permission. Any other host needs one, given in one of two ways: a person saves it with `cops red grant add HOST`, and checks of that host then run without asking; or a person types the host name at the terminal, for one check.",
+    lead: "Your own machine needs no permission. Any other host needs one, given in one of two ways: a person saves it with `cops red grant add HOST`, and checks of that host then run without asking; or a person types the host name at the terminal, for one check. An active check (`--mode active`) always needs a saved permission marked `--active`, on your own machine too; typing the host name, or a plain saved permission, does not allow it.",
     points: [
       "One connection to each of 18 ports, and one harmless question",
       "A few connections to port 443, to read the TLS settings and the response headers",
@@ -32,7 +32,7 @@ const en = {
     agent: "Terminal: an agent asks for a red check",
     ports: {
       title: "The 18 ports, and what each one is sent",
-      lead: "This is a red check without further flags, on each address of the host, up to eight. When a port gives no clear answer, Cops may ask the same once more over TLS. Port 443 comes on top: one `GET /`, of which only the headers are read, and a few TLS handshakes.",
+      lead: "This is a red check without further flags, on each address of the host, up to eight. When a port gives no clear answer, Cops may ask the same once more over TLS. Port 443 comes on top, at the first address only: one `GET /`, of which only the headers are read, and a few TLS handshakes. Every GET and the Kafka request name the client as `cops`.",
       head: ["Port", "Looks for", "Is sent"],
       rows: [
         ["2375", "Docker API", "`GET /version`"],
@@ -108,7 +108,7 @@ const id: SecurityCopy = {
   },
   red: {
     title: "Pemeriksaan merah perlu izin dari manusia",
-    lead: "Komputer Anda sendiri tidak perlu izin. Host lain perlu izin, yang diberikan dengan salah satu dari dua cara: seseorang menyimpannya dengan `cops red grant add HOST`, lalu pemeriksaan host itu berjalan tanpa bertanya; atau seseorang mengetik nama host di terminal, untuk satu pemeriksaan.",
+    lead: "Komputer Anda sendiri tidak perlu izin. Host lain perlu izin, yang diberikan dengan salah satu dari dua cara: seseorang menyimpannya dengan `cops red grant add HOST`, lalu pemeriksaan host itu berjalan tanpa bertanya; atau seseorang mengetik nama host di terminal, untuk satu pemeriksaan. Pemeriksaan aktif (`--mode active`) selalu perlu izin tersimpan yang ditandai `--active`, juga di komputer Anda sendiri; mengetik nama host, atau izin tersimpan biasa, tidak membolehkannya.",
     points: [
       "Satu sambungan ke tiap 18 port, dan satu pertanyaan yang aman",
       "Beberapa sambungan ke port 443, untuk membaca pengaturan TLS dan header jawabannya",
@@ -120,7 +120,7 @@ const id: SecurityCopy = {
     agent: "Terminal: agen meminta pemeriksaan merah",
     ports: {
       title: "Ke-18 port, dan yang dikirim ke masing-masing",
-      lead: "Ini pemeriksaan merah tanpa flag tambahan, pada setiap alamat host itu, paling banyak delapan. Bila sebuah port tidak memberi jawaban jelas, Cops bisa menanyakan hal yang sama sekali lagi lewat TLS. Port 443 ditambahkan di luar itu: satu `GET /`, yang hanya dibaca header-nya, dan beberapa handshake TLS.",
+      lead: "Ini pemeriksaan merah tanpa flag tambahan, pada setiap alamat host itu, paling banyak delapan. Bila sebuah port tidak memberi jawaban jelas, Cops bisa menanyakan hal yang sama sekali lagi lewat TLS. Port 443 ditambahkan di luar itu, hanya di alamat pertama: satu `GET /`, yang hanya dibaca header-nya, dan beberapa handshake TLS. Setiap GET dan permintaan Kafka menyebut nama kliennya `cops`.",
       head: ["Port", "Mencari", "Dikirimi"],
       rows: [
         ["2375", "API Docker", "`GET /version`"],

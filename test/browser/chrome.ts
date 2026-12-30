@@ -144,10 +144,24 @@ export class Chrome {
 
   async stop() {
     this.ws.close()
-    this.child.kill()
-    await new Promise((r) => setTimeout(r, 200))
-    rmSync(this.profile, { recursive: true, force: true })
+    await stopAndRemove(this.child, this.profile)
   }
+}
+
+/**
+ * Ends the browser, waits until it is gone, then removes its profile folder. Seen: the folder removed while Chrome
+ * still wrote to it, so the run ended with ENOTEMPTY after every test had passed. Chrome's helper processes may
+ * outlive it for a moment, so the removal is tried again for a few seconds.
+ */
+export async function stopAndRemove(child: ChildProcess, profile: string) {
+  if (child.exitCode === null && child.signalCode === null) {
+    const gone = new Promise((r) => child.once("exit", r))
+    child.kill()
+    const force = setTimeout(() => child.kill("SIGKILL"), 10_000)
+    await gone
+    clearTimeout(force)
+  }
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
 }
 
 /** The page's own reading of colour and contrast (WCAG 2.x), as a script the tests run in the page. */

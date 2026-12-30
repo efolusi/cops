@@ -4,10 +4,9 @@ import { R } from "../rich"
 import { SitePage } from "../site-page"
 import type { Lang } from "@/lib/site/i18n"
 import { DOWNLOAD } from "@/lib/site/copy/download"
+import { AFTER_INSTALL } from "@/lib/site/start"
 import { INSTALL_LINE, RELEASE_URL, releaseFile } from "@/lib/addresses"
 import "./inner.css"
-
-const STEPS = ["cops version", "cops update --data", "cops blue check"]
 
 export function DownloadPage({ lang }: { lang: Lang }) {
   const t = DOWNLOAD[lang]
@@ -122,7 +121,9 @@ export function DownloadPage({ lang }: { lang: Lang }) {
             <h2 className="t-h2" id="h-first">
               {t.first.title}
             </h2>
-            <p className="t-lead">{t.first.lead}</p>
+            <p className="t-lead">
+              <R t={t.first.lead} />
+            </p>
           </div>
           <ol className="steps sec-body">
             {t.first.steps.map((s, k) => (
@@ -131,7 +132,7 @@ export function DownloadPage({ lang }: { lang: Lang }) {
                   {k + 1}
                 </span>
                 <h3 className="t-h4">{s}</h3>
-                <Quiet cmd={STEPS[k]} lang={lang} />
+                <Quiet cmd={AFTER_INSTALL[k]} lang={lang} />
               </li>
             ))}
           </ol>

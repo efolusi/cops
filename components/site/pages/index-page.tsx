@@ -7,6 +7,7 @@ import { Brand, BrandTile, GlyphTile, I, Quiet, Soon, Ticks, type BrandName } fr
 import { AGENT_BLUE, AGENT_RED, BLUE_CHECK, SCHEMA_COMING_SOON } from "@/lib/site/output"
 import { COMMON, pathOf, type Lang } from "@/lib/site/i18n"
 import { INDEX } from "@/lib/site/copy/index"
+import { AFTER_INSTALL } from "@/lib/site/start"
 import { INSTALL_LINE } from "@/lib/addresses"
 import "./index.css"
 
@@ -500,7 +501,9 @@ export function IndexPage({ lang }: { lang: Lang }) {
             <h2 className="t-h2" id="h-start">
               {t.start.title}
             </h2>
-            <p className="t-lead">{t.start.lead}</p>
+            <p className="t-lead">
+              <R t={t.start.lead} />
+            </p>
             <div className="actions">
               <a className="btn btn-primary" href={pathOf(lang, "download")}>
                 <I name="download" />
@@ -521,8 +524,9 @@ export function IndexPage({ lang }: { lang: Lang }) {
             <Scene name="download" lang={lang} className="close-art" words={["cops_linux_amd64", "SHA-256 ok"]} />
             <div className="start-cmds">
               <Quiet cmd={INSTALL_LINE} lang={lang} />
-              <Quiet cmd="cops update --data" lang={lang} />
-              <Quiet cmd="cops blue check" lang={lang} />
+              {AFTER_INSTALL.map((cmd) => (
+                <Quiet cmd={cmd} lang={lang} key={cmd} />
+              ))}
             </div>
           </div>
         </div>

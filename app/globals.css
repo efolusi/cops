@@ -1337,7 +1337,7 @@ html:not([data-theme]) .menu-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  /* 32 px on one line, as approved; a long fact (Indonesian at 320 px) wraps to a second line inside it */
+  /* 32 px on one line, as approved; a long fact on a phone wraps to a second line inside it */
   min-height: 32px;
   padding: 4px 12px;
   border-radius: 999px;
@@ -1346,7 +1346,7 @@ html:not([data-theme]) .menu-btn {
   font: 500 var(--text-md) / 1 var(--font-sans);
   color: var(--text-secondary);
 }
-@media (max-width: 359px) {
+@media (max-width: 760px) {
   .factchips li {
     line-height: 1.2;
   }

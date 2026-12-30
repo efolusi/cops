@@ -2,6 +2,7 @@
  * The home page, in English and Indonesian. Each claim is true of the Cops release COPS_VERSION (lib/site/version.ts);
  * what the command line prints is in lib/site/output.ts, word for word.
  */
+import { START } from "../start"
 import { COPS_VERSION } from "../version"
 
 const en = {
@@ -15,7 +16,7 @@ const en = {
     title: "One security check for what you build and run",
     lead: "Cops looks for the mistakes most break-ins start with: a key in the git history, a package with a known hole, a CI job with too much power, a service anyone can reach. One list of findings and one pass or fail, on your own machine.",
     seeCheck: "See a real check",
-    facts: [`${COPS_VERSION} for macOS, Linux and Windows`, "Free and open source, AGPL-3.0", "No account and no upload"],
+    facts: [`${COPS_VERSION} (release candidate) for macOS, Linux and Windows`, "Free and open source, AGPL-3.0", "No account and no upload"],
     agent: "Your agent runs the same check you do, under the same gate.",
     answerLabel: "The answer of the check",
     counts: ["1 critical", "2 high", "3 medium"],
@@ -31,10 +32,10 @@ const en = {
   },
   check: {
     title: "A real Cops check of a small shop's repository",
-    lead: "A folder with a key in a settings file, a Dockerfile and a GitHub Actions workflow. On the right is what Cops printed, word for word.",
+    lead: "A folder with a key in a settings file, a Dockerfile and a GitHub Actions workflow. The terminal shows what Cops printed, word for word.",
     notes: [
       ["Where, and what to do", "Every finding names the file and line, and the fix. The value of the key is never printed."],
-      ["What it could not check", "The check makes no network call; the package check matches against advisory data you fetch once with `cops update --data`. There is none on this machine, so it was skipped and the gate fails on it."],
+      ["What it could not check", "The check makes no network call; the package check matches against the advisory data that `cops update --data` fetched. There is none on this machine, so it was skipped and the gate fails on it."],
       ["One answer for a script", "Exit code 9 when the gate fails, 0 when it passes: a CI job or a git hook needs nothing else."],
     ],
     terminal: "Terminal: cops blue check",
@@ -77,7 +78,7 @@ const en = {
   agents: {
     title: "Cops for AI agents: every check, never the gate",
     lead: "A program gets one JSON object with stable names and exit codes. It can check and read the fixes; it can never waive a finding, and a red check of another host stops and asks for you.",
-    points: ["JSON on stdout when it is not a terminal, or with `COPS_AGENT=1`", "Exit 6 when a person has to decide", "Names and codes that v1.0.0 keeps until 2.0.0"],
+    points: ["JSON on stdout when it is not a terminal, or with `COPS_AGENT=1`", "Exit 6 when a person has to decide", "Names and codes that stay the same from the final v1.0.0 until 2.0.0"],
     works: "Works with any agent that runs a command",
     blueTerm: "Terminal: an agent runs a blue check",
     redTerm: "Terminal: an agent asks for a red check",
@@ -159,7 +160,7 @@ const en = {
   },
   start: {
     title: "Install Cops and run your first check",
-    lead: "One file for your system, checked against its SHA-256 before it is installed. Fetch the advisory data once, then check any folder.",
+    lead: `One file for your system, checked against its SHA-256 before it is installed. Then three commands: see the version, fetch the advisory data, check a folder. ${START.en.rc}`,
     docs: "Read the docs",
   },
 }
@@ -177,7 +178,7 @@ const id: IndexCopy = {
     title: "Satu pemeriksaan keamanan untuk apa yang Anda bangun dan jalankan",
     lead: "Cops mencari kesalahan yang menjadi awal kebanyakan pembobolan: kunci di riwayat git, paket dengan celah yang sudah diketahui, job CI dengan hak terlalu besar, layanan yang bisa dijangkau siapa saja. Satu daftar temuan dan satu jawaban lolos atau gagal, di komputer Anda sendiri.",
     seeCheck: "Lihat pemeriksaan nyata",
-    facts: [`${COPS_VERSION} untuk macOS, Linux, dan Windows`, "Gratis dan sumber terbuka, AGPL-3.0", "Tanpa akun dan tanpa unggahan"],
+    facts: [`${COPS_VERSION} (kandidat rilis) untuk macOS, Linux, dan Windows`, "Gratis dan sumber terbuka, AGPL-3.0", "Tanpa akun dan tanpa unggahan"],
     agent: "Agen Anda menjalankan pemeriksaan yang sama dengan Anda, di bawah gerbang yang sama.",
     answerLabel: "Jawaban pemeriksaan",
     counts: ["1 critical", "2 high", "3 medium"],
@@ -193,10 +194,10 @@ const id: IndexCopy = {
   },
   check: {
     title: "Pemeriksaan Cops yang nyata pada repositori sebuah toko kecil",
-    lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Di sebelah kanan adalah cetakan Cops, kata demi kata.",
+    lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Terminal menampilkan cetakan Cops, kata demi kata.",
     notes: [
       ["Di mana, dan apa yang perlu dilakukan", "Setiap temuan menyebut file dan barisnya, serta perbaikannya. Nilai kunci tidak pernah dicetak."],
-      ["Yang tidak bisa diperiksa", "Pemeriksaan tidak melakukan panggilan jaringan; pemeriksaan paket mencocokkan dengan data peringatan yang Anda unduh sekali lewat `cops update --data`. Di komputer ini belum ada, jadi pemeriksaan paket dilewati dan gerbang gagal karenanya."],
+      ["Yang tidak bisa diperiksa", "Pemeriksaan tidak melakukan panggilan jaringan; pemeriksaan paket mencocokkan dengan data peringatan yang diunduh `cops update --data`. Di komputer ini belum ada, jadi pemeriksaan paket dilewati dan gerbang gagal karenanya."],
       ["Satu jawaban untuk skrip", "Kode keluar 9 saat gerbang gagal, 0 saat lolos: job CI atau git hook tidak butuh apa pun lagi."],
     ],
     terminal: "Terminal: cops blue check",
@@ -239,7 +240,7 @@ const id: IndexCopy = {
   agents: {
     title: "Cops untuk agen AI: semua pemeriksaan, tidak pernah gerbangnya",
     lead: "Program mendapat satu objek JSON dengan nama dan kode keluar yang tetap. Program bisa memeriksa dan membaca perbaikan; program tidak pernah bisa mengecualikan temuan, dan pemeriksaan merah ke host lain berhenti dan meminta Anda.",
-    points: ["JSON di stdout bila bukan terminal, atau dengan `COPS_AGENT=1`", "Kode keluar 6 saat manusia harus memutuskan", "Nama dan kode yang dijaga v1.0.0 sampai 2.0.0"],
+    points: ["JSON di stdout bila bukan terminal, atau dengan `COPS_AGENT=1`", "Kode keluar 6 saat manusia harus memutuskan", "Nama dan kode yang tetap sama sejak v1.0.0 final sampai 2.0.0"],
     works: "Bisa dipakai agen apa pun yang menjalankan perintah",
     blueTerm: "Terminal: agen menjalankan pemeriksaan biru",
     redTerm: "Terminal: agen meminta pemeriksaan merah",
@@ -321,7 +322,7 @@ const id: IndexCopy = {
   },
   start: {
     title: "Pasang Cops dan jalankan pemeriksaan pertama",
-    lead: "Satu file untuk sistem Anda, dicek dengan SHA-256-nya sebelum dipasang. Unduh data peringatan sekali, lalu periksa folder mana pun.",
+    lead: `Satu file untuk sistem Anda, dicek dengan SHA-256-nya sebelum dipasang. Lalu tiga perintah: lihat versinya, unduh data peringatan, periksa sebuah folder. ${START.id.rc}`,
     docs: "Baca dokumentasi",
   },
 }

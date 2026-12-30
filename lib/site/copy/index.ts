@@ -34,7 +34,7 @@ const en = {
     lead: "A folder with a key in a settings file, a Dockerfile and a GitHub Actions workflow. On the right is what Cops printed, word for word.",
     notes: [
       ["Where, and what to do", "Every finding names the file and line, and the fix. The value of the key is never printed."],
-      ["What it could not check", "No advisory data on this machine, so the package check was skipped, and the gate fails on it. `cops update --data` fetches it once."],
+      ["What it could not check", "The check makes no network call; the package check matches against advisory data you fetch once with `cops update --data`. There is none on this machine, so it was skipped and the gate fails on it."],
       ["One answer for a script", "Exit code 9 when the gate fails, 0 when it passes: a CI job or a git hook needs nothing else."],
     ],
     terminal: "Terminal: cops blue check",
@@ -49,7 +49,7 @@ const en = {
         "Packages of Go, npm, pnpm, Yarn, Maven, pip, Composer and Cargo with known holes, malware first",
         "Dockerfiles, GitHub Actions workflows and GitLab CI files",
       ],
-      touches: "Nothing: it reads files and makes no network call",
+      touches: "Nothing while it scans: it reads files and makes no network call. Fetching advisory data is a separate step.",
       who: "You or your AI agent",
       words: ["git history", "secret", "workflow", "iac", "OSV, CISA, EPSS"],
     },
@@ -58,6 +58,7 @@ const en = {
       points: [
         "One connection to each of 18 ports, and one harmless question",
         "Docker, Redis, Kong, Prometheus, Kafka, Elasticsearch, MongoDB and the kubelet answering without a login",
+        "Passive web and TLS checks, and the subdomains and open ports of a host you may test",
         "No login is tried, no data is read, nothing is changed",
       ],
       touches: "The host you name, so it needs permission for that host",
@@ -132,7 +133,7 @@ const en = {
         items: [
           ["A server from the inside", "Weak settings and secrets on disk, over a login that already works"],
           ["Signs of a break-in", "Programs run from /dev/shm, new jobs, sudo rules and SSH keys"],
-          ["Web and TLS checks", "Nuclei templates, against targets you mark as allowed"],
+          ["SQL injection and stored XSS", "Proven on a target you mark as allowed, without reading data or opening a shell"],
         ],
       },
       {
@@ -195,7 +196,7 @@ const id: IndexCopy = {
     lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Di sebelah kanan adalah cetakan Cops, kata demi kata.",
     notes: [
       ["Di mana, dan apa yang perlu dilakukan", "Setiap temuan menyebut file dan barisnya, serta perbaikannya. Nilai kunci tidak pernah dicetak."],
-      ["Yang tidak bisa diperiksa", "Belum ada data peringatan di komputer ini, jadi pemeriksaan paket dilewati, dan gerbang gagal karenanya. `cops update --data` mengunduhnya sekali."],
+      ["Yang tidak bisa diperiksa", "Pemeriksaan tidak melakukan panggilan jaringan; pemeriksaan paket mencocokkan dengan data peringatan yang Anda unduh sekali lewat `cops update --data`. Di komputer ini belum ada, jadi pemeriksaan paket dilewati dan gerbang gagal karenanya."],
       ["Satu jawaban untuk skrip", "Kode keluar 9 saat gerbang gagal, 0 saat lolos: job CI atau git hook tidak butuh apa pun lagi."],
     ],
     terminal: "Terminal: cops blue check",
@@ -210,7 +211,7 @@ const id: IndexCopy = {
         "Paket Go, npm, pnpm, Yarn, Maven, pip, Composer, dan Cargo dengan celah yang sudah diketahui, malware paling atas",
         "Dockerfile, workflow GitHub Actions, dan file GitLab CI",
       ],
-      touches: "Tidak ada: tim ini membaca file dan tidak melakukan panggilan jaringan",
+      touches: "Tidak ada saat memeriksa: membaca file dan tidak melakukan panggilan jaringan. Mengunduh data peringatan adalah langkah terpisah.",
       who: "Anda atau agen AI Anda",
       words: ["riwayat git", "secret", "workflow", "iac", "OSV, CISA, EPSS"],
     },
@@ -219,6 +220,7 @@ const id: IndexCopy = {
       points: [
         "Satu sambungan ke tiap 18 port, dan satu pertanyaan yang aman",
         "Docker, Redis, Kong, Prometheus, Kafka, Elasticsearch, MongoDB, dan kubelet yang menjawab tanpa login",
+        "Pemeriksaan web dan TLS pasif, serta subdomain dan port terbuka dari host yang boleh Anda uji",
         "Tidak ada login yang dicoba, tidak ada data yang dibaca, tidak ada yang diubah",
       ],
       touches: "Host yang Anda sebut, jadi perlu izin untuk host itu",
@@ -293,7 +295,7 @@ const id: IndexCopy = {
         items: [
           ["Server dari dalam", "Pengaturan lemah dan rahasia di disk, lewat login yang sudah berjalan"],
           ["Tanda pembobolan", "Program yang berjalan dari /dev/shm, job baru, aturan sudo, dan kunci SSH"],
-          ["Pemeriksaan web dan TLS", "Template Nuclei, pada target yang Anda tandai boleh diuji"],
+          ["SQL injection dan stored XSS", "Dibuktikan pada target yang Anda tandai boleh diuji, tanpa membaca data atau membuka shell"],
         ],
       },
       {

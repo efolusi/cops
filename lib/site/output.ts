@@ -60,7 +60,7 @@ export const AGENT_RED: Line[] = [
   [
     ["", '{"ok":false,"command":"red check","error":{"code":"'],
     ["q", "NEEDS_PERSON"],
-    ["", '","message":"looking at another machine needs a person at a terminal who says it is allowed","hint":"stop and tell the user what you want to do and why; no flag lifts this stop for an agent"},"meta":{'],
+    ["", '","message":"looking at another machine needs a person: save a scoped permission with cops red grant add, or run this at a terminal","hint":"stop and tell the user what you want to do and why; no flag lifts this stop for an agent"},"meta":{'],
     ["m", CUT],
     ["", "}}"],
   ],
@@ -76,7 +76,7 @@ export const AGENT_RED_SHORT: Line[] = [
 export const RED_QUESTION: Line[] = [
   [["c", "cops red check staging.example.com"]],
   plain(
-    "The red team will open one connection to each of 18 ports of staging.example.com and ask what answers, and may open a second one, over TLS, to a port that gives no clear answer. It sends no login and changes nothing.",
+    "The red team will open one connection to each of 18 ports of staging.example.com and ask what answers, and may open a second one, over TLS, to a port that gives no clear answer. It also opens a few connections to the HTTPS service to read its TLS settings and response headers. It sends no login and changes nothing.",
   ),
   plain("Go on only when the host is yours, or its owner allowed this test in writing."),
   [["q", "Type the host name to go on: "]],
@@ -89,7 +89,6 @@ export const SCHEMA_COMING_SOON: Line[] = [
   [["", "change     blue image docker check  "], ["m", "(coming soon)"]],
   [["", "change     blue cloud aws check  "], ["m", "(coming soon)"]],
   [["", "change     blue cluster kubernetes check  "], ["m", "(coming soon)"]],
-  [["", "change     red site http check  "], ["m", "(coming soon)"]],
   [["", "person     waiver finding create  "], ["m", "(coming soon)"]],
   [["", "change     report sbom create  "], ["m", "(coming soon)"]],
   [["", "safety     agent mcp start  "], ["m", "(coming soon)"]],

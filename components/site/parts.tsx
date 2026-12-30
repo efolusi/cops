@@ -138,7 +138,7 @@ function breakAtSlash(tok: string): ReactNode {
 /**
  * One command token: a flag ("-x" / "--xxx") is a no-break run so it never splits at its hyphen (flags are short,
  * so a no-break run never overflows the box); an "ENV=value" assignment may break after the "=" and keeps its value
- * (e.g. a version "v1.0.0-rc.7") whole; a token with a "/" (a URL) breaks only after each "/", and may break inside
+ * (e.g. a version "v1.0.0-rc.8") whole; a token with a "/" (a URL) breaks only after each "/", and may break inside
  * a part as a last resort (`.quiet code` is overflow-wrap: anywhere) so a long host wraps instead of overflowing at
  * a narrow width. Everything else wraps normally.
  */

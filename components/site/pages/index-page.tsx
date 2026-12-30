@@ -259,7 +259,7 @@ export function IndexPage({ lang }: { lang: Lang }) {
                   </span>
                   <h3 className="t-h3">{t.teams.red.title}</h3>
                 </div>
-                <Ticks small items={t.teams.red.points.map((p, k) => [["network", "server", "lock"][k], <R key={k} t={p} />])} />
+                <Ticks small items={t.teams.red.points.map((p, k) => [["network", "server", "globe", "lock"][k], <R key={k} t={p} />])} />
                 <dl>
                   <dt>{t.teams.touchesLabel}</dt>
                   <dd>{t.teams.red.touches}</dd>

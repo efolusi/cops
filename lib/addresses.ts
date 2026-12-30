@@ -24,8 +24,9 @@ export const RELEASE_URL = `${RELEASES_URL}/tag/${COPS_VERSION}`
 export const releaseFile = (file: string) => `${RELEASES_URL}/download/${COPS_VERSION}/${file}`
 export const PLAN_URL = `${REPO_URL}/blob/main/docs/plan.md`
 export const COMMERCIAL_LICENSE_URL = `${REPO_URL}/blob/main/COMMERCIAL_LICENSE.md`
-/** A part of the README, by the anchor GitHub gives its heading. */
-export const readme = (anchor = "readme") => `${REPO_URL}#${anchor}`
+/** The README at the release the pages install (COPS_VERSION), whole or at one heading by the anchor GitHub gives it,
+ *  so the docs describe the version the install line installs, not a newer main. */
+export const readme = (anchor?: string) => `${REPO_URL}/blob/${COPS_VERSION}/README.md${anchor ? `#${anchor}` : ""}`
 /** The install line of the README ("Install"), for Linux and macOS, with the release the pages describe: install.sh
  *  installs the newest full release unless COPS_VERSION names one, and a prerelease needs it named. */
 export const INSTALL_LINE = `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/cops/main/install.sh | COPS_VERSION=${COPS_VERSION} sh`

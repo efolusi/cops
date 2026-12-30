@@ -89,7 +89,6 @@ export const SCHEMA_COMING_SOON: Line[] = [
   [["", "change     blue image docker check  "], ["m", "(coming soon)"]],
   [["", "change     blue cloud aws check  "], ["m", "(coming soon)"]],
   [["", "change     blue cluster kubernetes check  "], ["m", "(coming soon)"]],
-  [["", "change     red site http check  "], ["m", "(coming soon)"]],
   [["", "person     waiver finding create  "], ["m", "(coming soon)"]],
   [["", "change     report sbom create  "], ["m", "(coming soon)"]],
   [["", "safety     agent mcp start  "], ["m", "(coming soon)"]],

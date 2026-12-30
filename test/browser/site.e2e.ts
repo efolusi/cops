@@ -772,7 +772,7 @@ describe("the install command never breaks inside a flag", () => {
           expect(m.codes, `${lang} ${width}: the hero and closing install lines`).toBeGreaterThanOrEqual(2)
           expect(m.spans, `${lang} ${width}: no-break runs found`).toBeGreaterThan(0)
           expect(m.tls, `${lang} ${width}: "--tlsv1.2" spans ${m.tls} lines`).toBe(1)
-          expect(m.ver, `${lang} ${width}: the version "v1.0.0-rc.7" spans ${m.ver} lines`).toBe(1)
+          expect(m.ver, `${lang} ${width}: the version "v1.0.0-rc.8" spans ${m.ver} lines`).toBe(1)
           expect(m.worst, `${lang} ${width}: a no-break run split: ${m.worst}`).toBe("")
           // a nowrap run must not be wider than the box (that would cut the line instead of breaking it)
           expect(m.over, `${lang} ${width}: the command box scrolls ${m.over}px sideways (a run is too wide)`).toBeLessThanOrEqual(1)

@@ -1,3 +1,10 @@
+# Pin dev-only tooling that pulls through other packages up to current, un-flagged
+# versions. These never ship in the built site; they run the build, lint and tests.
+overrides:
+  cross-spawn: 7.1.1
+  glob@>=13: 14.0.6
+  minimatch@>=10: 11.0.10
+  terser: 5.51.4
 allowBuilds:
   esbuild: true
   sharp: true

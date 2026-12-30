@@ -6,12 +6,17 @@
  * The command line is made and published by the Person who holds it (the holder rule, search-json-ld-note.md).
  */
 import { SITE_HOST, REPO_URL, LICENSE_URL, SECURITY_URL, RELEASES_URL } from "@/lib/addresses"
+import { LEGAL_ENTITY, MAKER } from "@/lib/legal"
 import { COPS_VERSION, pathOf } from "@/lib/site/i18n"
 import { INDEX } from "@/lib/site/copy/index"
 import { DOCS } from "@/lib/site/copy/docs"
+import { PRICING } from "@/lib/site/copy/pricing"
 
 const SITE = `https://${SITE_HOST}`
-const MADE_BY = "Made and published by Sugeng Agung Suganda."
+/** The same makers the footer of every page names: the command line is a person's, the paid parts a company's. */
+const MADE_BY = `Made and published by ${MAKER}. That is the command line; the paid parts and this site are by the company ${LEGAL_ENTITY} (Efolusi).`
+/** The free plan's price as the pricing page shows it, and in the currency of the structured data. */
+const PRICE_LINE = `- Price: the command line is free, ${PRICING.en.plans.free.price} (IDR 0), with every check; the paid plans, ${PRICING.en.plans.pro.name} and ${PRICING.en.plans.team.name}, are coming soon`
 export const LLMS_VERSION_LINE = `- Version: ${COPS_VERSION}`
 
 const link = (title: string, page: Parameters<typeof pathOf>[1], note: string) => `- [${title}](${SITE}${pathOf("en", page)}): ${note}`
@@ -29,7 +34,7 @@ export function buildLlms(): string {
     "- Licence: AGPL-3.0 (a commercial licence is available)",
     "- Systems: macOS, Linux, Windows",
     LLMS_VERSION_LINE,
-    "- Price: free (IDR 0)",
+    PRICE_LINE,
     "",
     "## Pages",
     link("Product", "index", "what Cops does and a real check"),

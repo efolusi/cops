@@ -1,5 +1,6 @@
 import { I, Mark } from "./parts"
-import { COMMERCIAL_LICENSE_URL, PLAN_URL, RELEASES_URL, REPO_URL, SECURITY_URL, SIBLINGS } from "@/lib/addresses"
+import { COMMERCIAL_LICENSE_URL, HELP_MAIL, NEW_ISSUE_URL, PLAN_URL, RELEASES_URL, REPO_URL, SECURITY_URL, SIBLINGS } from "@/lib/addresses"
+import { LOGO } from "@/lib/site/copy/logo"
 import { COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
 
 /** The footer of every page: the name and what Cops is, four columns of links (the last ends with this page in the other language), the legal line. */
@@ -41,12 +42,15 @@ export function SiteFooter({ lang, page }: { lang: Lang; page: Page | null }) {
             <a href={pathOf(lang, "docs")}>{f.start}</a>
             <a href={pathOf(lang, "docs", "contract")}>{f.agents}</a>
             <a href={PLAN_URL}>{f.roadmap}</a>
+            <a href={NEW_ISSUE_URL}>{f.issue}</a>
+            <a href={`mailto:${HELP_MAIL}`}>{f.mail}</a>
           </div>
           <div className="foot-col">
             <b>{f.project}</b>
             <a href={REPO_URL}>{t.source}</a>
             <a href={RELEASES_URL}>{f.releases}</a>
             <a href={COMMERCIAL_LICENSE_URL}>{f.licence}</a>
+            <a href={pathOf(lang, "logo")}>{LOGO[lang].meta.title}</a>
             <a href={pathOf(other, page ?? "index")} hrefLang={other} lang={other}>
               {t.otherLang.tip}
             </a>

@@ -3,8 +3,18 @@ import { I, Mark, Soon, Ticks } from "../parts"
 import { R } from "../rich"
 import { SitePage } from "../site-page"
 import type { Lang } from "@/lib/site/i18n"
-import { COMPARE } from "@/lib/site/copy/compare"
+import { sourceAt } from "@/lib/addresses"
+import { COMPARE, PROOFS, type Proof } from "@/lib/site/copy/compare"
 import "./inner.css"
+
+/** The test of sgnd/cops that shows a claim, at the release the page describes. */
+function ProofLink({ proof, label }: { proof: Proof; label: string }) {
+  return (
+    <a className="proof" href={sourceAt(proof.file, proof.line)}>
+      {label} {proof.test}
+    </a>
+  )
+}
 
 export function ComparePage({ lang }: { lang: Lang }) {
   const t = COMPARE[lang]
@@ -38,7 +48,14 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 </span>
                 <h3 className="t-h3">{t.two.with.title}</h3>
               </div>
-              <Ticks items={t.two.with.points.map((p) => ["check", p])} />
+              <Ticks
+                items={t.two.with.points.map((p, k) => [
+                  "check",
+                  <>
+                    {p}. <ProofLink proof={PROOFS.with[k]} label={t.test} />
+                  </>,
+                ])}
+              />
             </article>
           </div>
         </div>
@@ -64,12 +81,12 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 </tr>
               </thead>
               <tbody>
-                {t.jobs.rows.map(([job, apart, cops]) => (
+                {t.jobs.rows.map(([job, apart, cops], k) => (
                   <tr key={job}>
                     <th scope="row">{job}</th>
                     <td data-h={t.jobs.head[1]}>{apart}</td>
                     <td data-h={t.jobs.head[2]}>
-                      <R t={cops} />
+                      <R t={cops} />. <ProofLink proof={PROOFS.jobs[k]} label={t.test} />
                     </td>
                   </tr>
                 ))}
@@ -93,7 +110,9 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 <I name="package" size={24} />
               </span>
               <h3 className="t-h3">{t.lines.next.title}</h3>
-              <p className="t-body">{t.lines.next.body}</p>
+              <p className="t-body">
+                {t.lines.next.body} <ProofLink proof={PROOFS.next} label={t.test} />
+              </p>
               <div className="chips">
                 {t.lines.next.kinds.map((k) => (
                   <span key={k}>{k}</span>
@@ -107,6 +126,11 @@ export function ComparePage({ lang }: { lang: Lang }) {
               </span>
               <h3 className="t-h3">{t.lines.not.title}</h3>
               <Ticks small no items={t.lines.not.items.map((p) => ["x", p])} />
+              <p className="t-small">
+                <a className="proof" href={`${sourceAt("docs/plan.md")}#what-cops-will-not-do`}>
+                  {t.lines.not.link}
+                </a>
+              </p>
             </article>
           </div>
         </div>

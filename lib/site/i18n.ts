@@ -9,6 +9,9 @@
  * Backticks in a string render as inline code and **double stars** as strong (components/site/rich.tsx).
  */
 
+import { HELP_MAIL } from "../addresses"
+import { LEGAL_ENTITY, MAKER } from "../legal"
+
 export type Lang = "en" | "id"
 export const LANGS: readonly Lang[] = ["en", "id"]
 
@@ -72,11 +75,13 @@ const EN = {
       start: "Get started",
       agents: "For programs and agents",
       roadmap: "Coming soon",
+      issue: "Open an issue on GitHub",
+      mail: `Email ${HELP_MAIL}`,
       project: "Project",
       releases: "Releases",
       licence: "Commercial licence",
       rights:
-        "© 2026 PT Efolusi Dunia Teknologi. The Cops command line © Sugeng Agung Suganda, free software under AGPL-3.0. Logos of other products belong to their owners.",
+        `© 2026 ${LEGAL_ENTITY} (Efolusi), the company that runs this site and the paid parts of Cops. The Cops command line © ${MAKER}, who makes it, free software under AGPL-3.0. Logos of other products belong to their owners.`,
       star: "Star on GitHub",
     },
 }
@@ -113,11 +118,13 @@ const ID: typeof EN = {
       start: "Mulai",
       agents: "Untuk program dan agen",
       roadmap: "Segera hadir",
+      issue: "Buka isu di GitHub",
+      mail: `Kirim email ke ${HELP_MAIL}`,
       project: "Proyek",
       releases: "Rilis",
       licence: "Lisensi komersial",
       rights:
-        "© 2026 PT Efolusi Dunia Teknologi. Command line Cops © Sugeng Agung Suganda, perangkat lunak bebas di bawah AGPL-3.0. Logo produk lain milik pemiliknya.",
+        `© 2026 ${LEGAL_ENTITY} (Efolusi), perusahaan yang menjalankan situs ini dan bagian berbayar Cops. Command line Cops © ${MAKER}, pembuatnya, perangkat lunak bebas di bawah AGPL-3.0. Logo produk lain milik pemiliknya.`,
       star: "Beri bintang di GitHub",
     },
 }

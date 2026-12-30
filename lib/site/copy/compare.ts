@@ -1,12 +1,17 @@
-/** The compare page, in English and Indonesian. The commands are Cops's own (README "What works today"). */
+/**
+ * The compare page, in English and Indonesian. The commands are Cops's own (README "What works today"). What the page
+ * says Cops does is shown by a test of sgnd/cops, linked beside it (PROOFS); what it says of separate tools names the
+ * job and claims no result, because nothing here measured them.
+ */
 const en = {
   meta: {
     title: "Compare: Cops next to separate scanners",
     description: "The same security work done with one tool per kind of check, and with the one Cops command, job by job.",
   },
+  test: "Test:",
   hero: {
     title: "Cops next to a set of separate scanners",
-    lead: "Many teams run one tool per kind of check and read each answer apart. Here is the same work, job by job, with the commands of Cops.",
+    lead: "You can check a repository with one tool per kind of check and read each answer apart. Here is the same work, job by job, with the commands of Cops and the test that shows each one.",
     words: ["secrets", "history", "packages", "Dockerfile", "CI files", "ports", "one gate"],
   },
   two: {
@@ -16,27 +21,32 @@ const en = {
       points: [
         "A tool for secrets, one for packages, one for Dockerfiles, one for CI files, one for open ports",
         "Each with its own install, output and exit codes",
-        "A tool that crashed or skipped a file can look the same as a clean result",
-        "An agent with a shell can scan any host it can reach",
+        "How each one reports a scan that failed or a file it skipped is yours to check",
+        "What an agent may scan is yours to set, tool by tool",
       ],
     },
     with: {
       title: "With Cops, one command",
-      points: ["One scanner, written from scratch, for both teams", "One list of findings, one gate and one set of exit codes", "A check that failed or left something out fails the gate", "A red check of another host waits for a person"],
+      points: [
+        "A scanner that failed is reported as failed, never as clean",
+        "One list of findings and one gate in the answer of a check",
+        "One set of exit codes for every command",
+        "A red check of another host sends nothing until a person allows it",
+      ],
     },
   },
   jobs: {
     title: "Job by job",
-    lead: "The right column is the Cops command from its README.",
+    lead: "The right column is the Cops command and the test in its repository that shows what it does. The tests show how Cops behaves; they measure no other tool.",
     head: ["Job", "With separate tools", "With Cops"],
     rows: [
       ["Keys left in files", "A secret scanner over the folder", "`cops blue check --only secret`"],
       ["Keys in the git history", "The same scanner again, in its history mode", "`cops blue check --history`; the answer names the first commit that held the key"],
-      ["Packages with known holes", "A dependency scanner per ecosystem, online", "`cops blue check --only dependency`, offline, against advisory data on your machine"],
+      ["Packages with known holes", "A dependency scanner for the lockfiles you have", "`cops blue check --only dependency`, offline, against advisory data on your machine"],
       ["Packages that are malware", "A tool that reads a feed of reported malware", "The same check; malware is critical and stands at the top"],
       ["Dockerfiles and CI files", "A linter for each format", "`cops blue check --only iac,workflow`"],
       ["Services anyone can reach", "A port scanner and a script per service", "`cops red check HOST`; one harmless question per port, no login"],
-      ["One pass or fail in CI", "A script that joins the exit codes", "Exit 0 or 9 from the one command"],
+      ["One pass or fail in CI", "A script that joins the exit codes", "One command: exit 0 when the gate passes, 9 when it fails"],
       ["Let an AI agent help", "Give the agent each tool and its flags", "`COPS_AGENT=1`: one JSON answer; a red check of another host answers `NEEDS_PERSON`"],
     ],
   },
@@ -51,6 +61,7 @@ const en = {
     not: {
       title: "What Cops will not do",
       items: ["Guess passwords, or move from one machine to the next", "Plant a web shell, or read data out of a database", "Run an attack no person started, or try to take a service down", "Test a system without permission"],
+      link: "Read this list in the plan of Cops",
     },
   },
 }
@@ -62,9 +73,10 @@ const id: CompareCopy = {
     title: "Perbandingan: Cops di samping pemindai terpisah",
     description: "Pekerjaan keamanan yang sama, dengan satu alat untuk tiap jenis pemeriksaan dan dengan satu perintah Cops, tugas demi tugas.",
   },
+  test: "Tes:",
   hero: {
     title: "Cops di samping sekumpulan pemindai terpisah",
-    lead: "Banyak tim menjalankan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah Cops.",
+    lead: "Anda bisa memeriksa repositori dengan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah Cops dan tes yang menunjukkan masing-masing.",
     words: ["rahasia", "riwayat", "paket", "Dockerfile", "file CI", "port", "satu gerbang"],
   },
   two: {
@@ -74,27 +86,32 @@ const id: CompareCopy = {
       points: [
         "Satu alat untuk rahasia, satu untuk paket, satu untuk Dockerfile, satu untuk file CI, satu untuk port terbuka",
         "Masing-masing dengan cara pasang, keluaran, dan kode keluarnya sendiri",
-        "Alat yang macet atau melewatkan file bisa terlihat sama dengan hasil bersih",
-        "Agen yang punya shell bisa memindai host mana pun yang bisa dijangkaunya",
+        "Cara masing-masing melaporkan pemindaian yang gagal atau file yang dilewati perlu Anda periksa sendiri",
+        "Apa yang boleh dipindai agen perlu Anda atur sendiri, alat demi alat",
       ],
     },
     with: {
       title: "Dengan Cops, satu perintah",
-      points: ["Satu pemindai, ditulis dari nol, untuk kedua tim", "Satu daftar temuan, satu gerbang, dan satu set kode keluar", "Pemeriksaan yang gagal atau melewatkan sesuatu membuat gerbang gagal", "Pemeriksaan merah ke host lain menunggu manusia"],
+      points: [
+        "Pemindai yang gagal dilaporkan gagal, tidak pernah disebut bersih",
+        "Satu daftar temuan dan satu gerbang dalam jawaban sebuah pemeriksaan",
+        "Satu set kode keluar untuk setiap perintah",
+        "Pemeriksaan merah ke host lain tidak mengirim apa pun sampai manusia mengizinkannya",
+      ],
     },
   },
   jobs: {
     title: "Tugas demi tugas",
-    lead: "Kolom kanan adalah perintah Cops dari README-nya.",
+    lead: "Kolom kanan adalah perintah Cops dan tes di repositorinya yang menunjukkan apa yang dilakukannya. Tes itu menunjukkan cara kerja Cops; tidak ada alat lain yang diukur.",
     head: ["Tugas", "Dengan alat terpisah", "Dengan Cops"],
     rows: [
       ["Kunci yang tertinggal di file", "Pemindai rahasia di atas folder", "`cops blue check --only secret`"],
       ["Kunci di riwayat git", "Pemindai yang sama lagi, dalam mode riwayatnya", "`cops blue check --history`; jawabannya menyebut commit pertama yang memuat kunci itu"],
-      ["Paket dengan celah yang sudah diketahui", "Pemindai dependensi per ekosistem, daring", "`cops blue check --only dependency`, offline, dengan data peringatan di komputer Anda"],
+      ["Paket dengan celah yang sudah diketahui", "Pemindai dependensi untuk lockfile yang Anda punya", "`cops blue check --only dependency`, offline, dengan data peringatan di komputer Anda"],
       ["Paket yang berupa malware", "Alat yang membaca umpan malware yang dilaporkan", "Pemeriksaan yang sama; malware bertingkat critical dan ada di paling atas"],
       ["Dockerfile dan file CI", "Linter untuk tiap format", "`cops blue check --only iac,workflow`"],
       ["Layanan yang bisa dijangkau siapa saja", "Pemindai port dan skrip per layanan", "`cops red check HOST`; satu pertanyaan aman per port, tanpa login"],
-      ["Satu jawaban lolos atau gagal di CI", "Skrip yang menggabungkan kode keluar", "Exit 0 atau 9 dari satu perintah"],
+      ["Satu jawaban lolos atau gagal di CI", "Skrip yang menggabungkan kode keluar", "Satu perintah: kode keluar 0 saat gerbang lolos, 9 saat gagal"],
       ["Dibantu agen AI", "Beri agen setiap alat beserta flag-nya", "`COPS_AGENT=1`: satu jawaban JSON; pemeriksaan merah ke host lain menjawab `NEEDS_PERSON`"],
     ],
   },
@@ -109,8 +126,33 @@ const id: CompareCopy = {
     not: {
       title: "Yang tidak akan dilakukan Cops",
       items: ["Menebak kata sandi, atau berpindah dari satu mesin ke mesin berikutnya", "Menanam web shell, atau membaca data dari database", "Menjalankan serangan yang tidak dimulai manusia, atau mencoba menjatuhkan layanan", "Menguji sistem tanpa izin"],
+      link: "Baca daftar ini di rencana Cops",
     },
   },
 }
 
 export const COMPARE: Record<"en" | "id", CompareCopy> = { en, id }
+
+/** A test of sgnd/cops at COPS_VERSION: its file, the line of its `func`, its name. test/compare-proofs.test.ts reads each. */
+export type Proof = { file: string; line: number; test: string }
+
+/** The test behind each claim about Cops, in the order of the copy above. */
+export const PROOFS: { with: Proof[]; jobs: Proof[]; next: Proof } = {
+  with: [
+    { file: "internal/engine/engine_test.go", line: 142, test: "TestFailures" },
+    { file: "internal/cli/contract_test.go", line: 115, test: "TestBlueCheckAnswerKeepsItsFields" },
+    { file: "internal/out/out_test.go", line: 13, test: "TestExitCodesAreTheContract" },
+    { file: "internal/cli/check_test.go", line: 221, test: "TestRedCheckSendsNothingWithoutTheYes" },
+  ],
+  jobs: [
+    { file: "internal/cli/check_test.go", line: 111, test: "TestBlueCheckFailsOnASecretAndNeverPrintsIt" },
+    { file: "internal/engine/secret/history_test.go", line: 72, test: "TestHistory" },
+    { file: "internal/engine/dependency/imports_test.go", line: 15, test: "TestEngineImportsNoNetworkOrProcess" },
+    { file: "internal/engine/dependency/pack_test.go", line: 98, test: "TestMalwareIsCritical" },
+    { file: "internal/engine/config/scan_test.go", line: 23, test: "TestScanReadsTheFiles" },
+    { file: "internal/engine/exposure/exposure_test.go", line: 117, test: "TestProbes" },
+    { file: "internal/cli/check_test.go", line: 367, test: "TestASkippedKindFailsTheGate" },
+    { file: "internal/cli/check_test.go", line: 204, test: "TestAnAgentCannotLookAtAnotherMachine" },
+  ],
+  next: { file: "internal/cli/check_test.go", line: 136, test: "TestBlueCheckFailsWhenItLeftSomethingOut" },
+}

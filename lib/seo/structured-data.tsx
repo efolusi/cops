@@ -14,6 +14,7 @@
  */
 import { CONTENT_MODIFIED } from "./content-dates"
 import { EFOLUSI_ORIGIN, HOLDER_ID, LICENSE_URL, ORG_ID, REPO_URL, SITE_ORIGIN } from "@/lib/addresses"
+import { LEGAL_ENTITY, MAKER } from "@/lib/legal"
 import { COPS_VERSION, COMMON, pathOf, type Lang, type Page } from "@/lib/site/i18n"
 import { INDEX } from "@/lib/site/copy/index"
 import { DOCS } from "@/lib/site/copy/docs"
@@ -22,14 +23,13 @@ import { LOGO } from "@/lib/site/copy/logo"
 const SITE = SITE_ORIGIN
 const WEBSITE_ID = `${SITE}/#website`
 const SOFTWARE_ID = `${SITE}/#software`
-const HOLDER_NAME = "Sugeng Agung Suganda"
 
 /** The short Organization reference every page points back to; the full record lives on efolusi.com. */
 const orgRef = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "Efolusi",
-  legalName: "PT Efolusi Dunia Teknologi",
+  legalName: LEGAL_ENTITY,
   url: EFOLUSI_ORIGIN,
 }
 
@@ -91,7 +91,7 @@ function homeGraph(lang: Lang) {
       copyrightHolder: { "@id": HOLDER_ID },
       publisher: { "@id": HOLDER_ID },
     },
-    { "@type": "Person", "@id": HOLDER_ID, name: HOLDER_NAME },
+    { "@type": "Person", "@id": HOLDER_ID, name: MAKER },
     {
       "@type": "FAQPage",
       mainEntity: t.faq.items.map(([q, a]) => ({

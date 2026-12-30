@@ -4,6 +4,7 @@ import { SitePage } from "../site-page"
 import { Term } from "../terminal"
 import { WordHighlight } from "../word-highlight"
 import { Brand, BrandTile, GlyphTile, I, Quiet, Soon, Ticks, type BrandName } from "../parts"
+import { paidParts } from "@/lib/site/copy/pricing"
 import { AGENT_BLUE, AGENT_RED, BLUE_CHECK, SCHEMA_COMING_SOON } from "@/lib/site/output"
 import { COMMON, pathOf, type Lang } from "@/lib/site/i18n"
 import { INDEX } from "@/lib/site/copy/index"
@@ -21,7 +22,8 @@ const RED_GLYPHS: [string, string][] = [
 ]
 const NOTE_ICONS = ["file-text", "ban", "shield-check"]
 const RULE_ICONS = ["key-round", "triangle-alert", "circle-alert", "zap", "x", "eye-off", "skip-forward"]
-const PART_ICONS = ["layout-dashboard", "cloud", "users", "smartphone"]
+/** One icon per paid part, in the order of paidParts (lib/site/copy/pricing.ts). */
+const PART_ICONS = ["clock", "trending-up", "bot", "globe", "users", "user", "smartphone", "file-text"]
 const LANE_ICONS = [
   ["key", "globe", "git-branch"],
   ["server", "activity", "globe"],
@@ -405,7 +407,7 @@ export function IndexPage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="parts">
-            {t.product.parts.map(([h, p], k) => (
+            {paidParts(lang).map(([h, p], k) => (
               <article className="card part" key={h}>
                 <div className="top">
                   <span className="disc">

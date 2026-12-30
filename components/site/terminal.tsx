@@ -1,11 +1,19 @@
 import { Fragment, type ReactNode } from "react"
 import { CopyButton } from "./copy-button"
 import type { Lang } from "@/lib/site/i18n"
-import type { Line } from "@/lib/site/output"
+import { textOf, type Line } from "@/lib/site/output"
+
+/**
+ * True when the command line set out these lines in columns: an indent, or two spaces or more between words. A
+ * sentence or a JSON answer has none.
+ */
+export const hasColumns = (lines: Line[]) => lines.some((line) => /^ +\S|\S {2,}\S/.test(textOf(line)))
 
 /**
  * A block of what the command line printed, on the dark code surface (lib/site/output.ts). `label` names it
  * for a screen reader; the bar shows who ran it, a tag such as the exit code, and a copy button for the command.
+ * Lines in columns keep them at every width: the block scrolls sideways in its own box, and takes focus so the
+ * arrow keys scroll it. Lines without columns wrap, so nobody scrolls to read a sentence.
  */
 export function Term({
   label,
@@ -26,14 +34,15 @@ export function Term({
   caret?: boolean
   className?: string
 }) {
+  const columns = hasColumns(lines)
   return (
-    <div className={["term", className].filter(Boolean).join(" ")} role="group" aria-label={label}>
+    <div className={["term", className].filter(Boolean).join(" ")}>
       <div className="bar">
         <span className="who">{who}</span>
         {tag ? <span className="tag">{tag}</span> : null}
         {copy ? <CopyButton text={copy} lang={lang} /> : null}
       </div>
-      <pre>
+      <pre role="group" aria-label={label} className={columns ? "columns" : undefined} tabIndex={columns ? 0 : undefined}>
         {lines.map((line, n) => (
           <Fragment key={n}>
             {n > 0 ? "\n" : null}

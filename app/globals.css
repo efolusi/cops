@@ -485,6 +485,20 @@ summary:focus-visible,
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* output in columns keeps them: it scrolls sideways in its own box, by touch, wheel or the arrow keys
+   (components/site/terminal.tsx gives it focus); the page never does */
+.term pre.columns {
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  scrollbar-color: var(--code-muted) transparent;
+  cursor: auto;
+}
+/* inside the edge: the block's rounded corners clip whatever stands outside it */
+.term pre.columns:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
 .term .c {
   color: var(--code-ink-bright);
   font-weight: 600;

@@ -2,6 +2,8 @@
  * The pricing page, in English and Indonesian. The parts of each plan are docs/plan.md "Paid plan" of sgnd/cops;
  * the paid plans are not built, so each shows "Coming soon" in place of a price, with no number.
  */
+import { LEGAL_ENTITY, MAKER } from "../../legal"
+
 const en = {
   meta: {
     title: "Cops pricing: the command line is free",
@@ -46,14 +48,16 @@ const en = {
     rows: {
       checks: ["Blue check of files and git history", "Red check of a host you may test", "Gate, exit codes and JSON for agents", "AI with your own key"],
       hosted: ["Checks on a schedule, with alerts", "History and many repositories on one screen", "Fixes by AI, opened as a pull request", "Attack surface watched after you prove the domain"],
-      team: ["Assign findings, issue tracker, roles", "A second person approves a waiver", "Waivers approved from the iPhone or iPad"],
+      team: ["Assign findings, issue tracker, roles", "A second person approves a waiver", "Waivers approved from the iPhone or iPad", "Reports for an auditor or a customer"],
     },
+    inBoth: "In Pro and Team",
+    inTeam: "In Team",
   },
   licence: {
     title: "A commercial licence for closed products",
     lead: "Cops is AGPL-3.0: use it for anything, at home or at work. If you change it and give it to others, you share your source. To build Cops into a closed-source product, or where your company does not allow AGPL software, a commercial licence is available.",
     card: "Commercial licence",
-    from: "From PT Efolusi Dunia Teknologi, which holds a licence from the author of Cops.",
+    from: `From ${LEGAL_ENTITY}, which holds a licence from ${MAKER}, who makes the command line.`,
     read: "Read the licence terms",
   },
   qa: {
@@ -113,14 +117,16 @@ const id: PricingCopy = {
     rows: {
       checks: ["Pemeriksaan biru atas file dan riwayat git", "Pemeriksaan merah atas host yang boleh Anda uji", "Gerbang, kode keluar, dan JSON untuk agen", "AI dengan kunci Anda sendiri"],
       hosted: ["Pemeriksaan terjadwal, dengan peringatan", "Riwayat dan banyak repositori dalam satu layar", "Perbaikan oleh AI, dibuka sebagai pull request", "Permukaan serangan dipantau setelah domain terbukti milik Anda"],
-      team: ["Tugaskan temuan, pelacak isu, peran", "Orang kedua menyetujui pengecualian", "Pengecualian disetujui dari iPhone atau iPad"],
+      team: ["Tugaskan temuan, pelacak isu, peran", "Orang kedua menyetujui pengecualian", "Pengecualian disetujui dari iPhone atau iPad", "Laporan untuk auditor atau pelanggan"],
     },
+    inBoth: "Di Pro dan Team",
+    inTeam: "Di Team",
   },
   licence: {
     title: "Lisensi komersial untuk produk tertutup",
     lead: "Cops berlisensi AGPL-3.0: pakai untuk apa saja, di rumah atau di kantor. Jika Anda mengubahnya dan memberikannya kepada orang lain, Anda membagikan kode sumbernya. Untuk memasukkan Cops ke produk sumber tertutup, atau bila perusahaan Anda tidak mengizinkan perangkat lunak AGPL, tersedia lisensi komersial.",
     card: "Lisensi komersial",
-    from: "Dari PT Efolusi Dunia Teknologi, yang memegang lisensi dari pembuat Cops.",
+    from: `Dari ${LEGAL_ENTITY}, yang memegang lisensi dari ${MAKER}, pembuat command line-nya. Ketentuannya berbahasa Inggris.`,
     read: "Baca ketentuan lisensinya",
   },
   qa: {
@@ -135,3 +141,9 @@ const id: PricingCopy = {
 }
 
 export const PRICING: Record<"en" | "id", PricingCopy> = { en, id }
+
+/** The paid parts, in the order of the pricing table: [part, the plans that hold it]. The home page shows this list. */
+export function paidParts(lang: "en" | "id"): [string, string][] {
+  const { rows, inBoth, inTeam } = PRICING[lang].table
+  return [...rows.hosted.map((part): [string, string] => [part, inBoth]), ...rows.team.map((part): [string, string] => [part, inTeam])]
+}

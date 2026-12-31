@@ -35,7 +35,7 @@ const en = {
     lead: "A folder with a key in a settings file, a Dockerfile and a GitHub Actions workflow. The terminal shows what Cops printed, word for word.",
     notes: [
       ["Where, and what to do", "Every finding names the file and line, and the fix. The value of the key is never printed."],
-      ["What it could not check", "The check makes no network call; the package check matches against the advisory data that `cops update --data` fetched. There is none on this machine, so it was skipped and the gate fails on it."],
+      ["What it could not check", "The check makes no network call; the dependency check matches your packages against the advisory data that `cops update --data` fetched. There is none on this machine, so it was skipped and the gate fails on it. The `package` check, coming soon, is another one: it looks for packages that behave like malware before anyone reports them."],
       ["One answer for a script", "Exit code 9 when the gate fails, 0 when it passes: a CI job or a git hook needs nothing else."],
     ],
     terminal: "Terminal: cops blue check",
@@ -93,7 +93,7 @@ const en = {
       ["known-exploited", "On the CISA list of exploited holes"],
       ["kind-failed", "A check that failed"],
       ["kind-incomplete", "A file it could not read, a host that did not answer"],
-      ["kind-skipped", "A check the run asked for and skipped, such as packages without advisory data"],
+      ["kind-skipped", "A check the run asked for and skipped, such as the dependency check without advisory data"],
     ],
     exits: [
       ["0", "passed"],
@@ -109,12 +109,6 @@ const en = {
       title: "Command line",
       points: ["Both teams, every check, the gate", "The JSON answer for programs and agents", "macOS, Linux and Windows"],
     },
-    parts: [
-      ["Web app", "Trends, time to fix and many repositories on one screen."],
-      ["Hosted service", "Checks of repositories, images and cloud accounts on a schedule, with alerts."],
-      ["Team", "Assign findings, send them to an issue tracker, and a second person approves a waiver."],
-      ["iPhone and iPad", "An alert on a new critical finding; approve or refuse a waiver from the phone."],
-    ],
   },
   next: {
     title: "Coming soon: more checks in one command",
@@ -197,7 +191,7 @@ const id: IndexCopy = {
     lead: "Sebuah folder berisi kunci di file pengaturan, sebuah Dockerfile, dan workflow GitHub Actions. Terminal menampilkan cetakan Cops, kata demi kata.",
     notes: [
       ["Di mana, dan apa yang perlu dilakukan", "Setiap temuan menyebut file dan barisnya, serta perbaikannya. Nilai kunci tidak pernah dicetak."],
-      ["Yang tidak bisa diperiksa", "Pemeriksaan tidak melakukan panggilan jaringan; pemeriksaan paket mencocokkan dengan data peringatan yang diunduh `cops update --data`. Di komputer ini belum ada, jadi pemeriksaan paket dilewati dan gerbang gagal karenanya."],
+      ["Yang tidak bisa diperiksa", "Pemeriksaan tidak melakukan panggilan jaringan; pemeriksaan dependensi mencocokkan paket Anda dengan data peringatan yang diunduh `cops update --data`. Di komputer ini belum ada, jadi pemeriksaan dependensi dilewati dan gerbang gagal karenanya. Pemeriksaan `package`, segera hadir, adalah pemeriksaan lain: mencari paket yang berperilaku seperti malware sebelum ada yang melaporkannya."],
       ["Satu jawaban untuk skrip", "Kode keluar 9 saat gerbang gagal, 0 saat lolos: job CI atau git hook tidak butuh apa pun lagi."],
     ],
     terminal: "Terminal: cops blue check",
@@ -255,7 +249,7 @@ const id: IndexCopy = {
       ["known-exploited", "Ada di daftar CISA tentang celah yang dieksploitasi"],
       ["kind-failed", "Pemeriksaan yang gagal"],
       ["kind-incomplete", "File yang tidak bisa dibaca, host yang tidak menjawab"],
-      ["kind-skipped", "Pemeriksaan yang diminta tetapi dilewati, misalnya paket tanpa data peringatan"],
+      ["kind-skipped", "Pemeriksaan yang diminta tetapi dilewati, misalnya pemeriksaan dependensi tanpa data peringatan"],
     ],
     exits: [
       ["0", "lolos"],
@@ -271,12 +265,6 @@ const id: IndexCopy = {
       title: "Command line",
       points: ["Kedua tim, setiap pemeriksaan, gerbangnya", "Jawaban JSON untuk program dan agen", "macOS, Linux, dan Windows"],
     },
-    parts: [
-      ["Aplikasi web", "Tren, waktu perbaikan, dan banyak repositori dalam satu layar."],
-      ["Layanan terkelola", "Pemeriksaan repositori, image, dan akun cloud secara terjadwal, dengan peringatan."],
-      ["Tim", "Tugaskan temuan, kirim ke pelacak isu, dan orang kedua menyetujui pengecualian."],
-      ["iPhone dan iPad", "Peringatan untuk temuan critical yang baru; setujui atau tolak pengecualian dari ponsel."],
-    ],
   },
   next: {
     title: "Segera hadir: lebih banyak pemeriksaan dalam satu perintah",

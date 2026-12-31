@@ -32,8 +32,8 @@ export function renderPage(page: Page, lang: Lang): string {
   return renderToStaticMarkup(wrap(createElement(BODIES[page], { lang })))
 }
 
-export function renderNotFound(): string {
-  return renderToStaticMarkup(wrap(createElement(NotFoundPage)))
+export function renderNotFound(lang: Lang = "en"): string {
+  return renderToStaticMarkup(wrap(createElement(NotFoundPage, { lang })))
 }
 
 /** Every page in every language: [page, lang, markup]. */

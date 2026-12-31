@@ -1,10 +1,25 @@
+import { Fragment } from "react"
 import { PageHero } from "../page-hero"
 import { I, Mark, Soon, Ticks } from "../parts"
 import { R } from "../rich"
 import { SitePage } from "../site-page"
 import type { Lang } from "@/lib/site/i18n"
-import { COMPARE } from "@/lib/site/copy/compare"
+import { sourceAt } from "@/lib/addresses"
+import { COMPARE, PROOFS, type Proof } from "@/lib/site/copy/compare"
 import "./inner.css"
+
+/** Links to what shows a claim, in sgnd/cops at the release the page describes: its tests, or its code. */
+function Proofs({ of, lang }: { of: Proof[]; lang: Lang }) {
+  const t = COMPARE[lang]
+  return of.map((p, k) => (
+    <Fragment key={p.file + p.line}>
+      {k > 0 ? " " : null}
+      <a className="proof" href={sourceAt(p.file, p.line)}>
+        {"test" in p ? `${t.test} ${p.test}` : `${t.code} ${p.file}`}
+      </a>
+    </Fragment>
+  ))
+}
 
 export function ComparePage({ lang }: { lang: Lang }) {
   const t = COMPARE[lang]
@@ -38,7 +53,14 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 </span>
                 <h3 className="t-h3">{t.two.with.title}</h3>
               </div>
-              <Ticks items={t.two.with.points.map((p) => ["check", p])} />
+              <Ticks
+                items={t.two.with.points.map((p, k) => [
+                  "check",
+                  <>
+                    {p}. <Proofs of={PROOFS.with[k]} lang={lang} />
+                  </>,
+                ])}
+              />
             </article>
           </div>
         </div>
@@ -64,12 +86,12 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 </tr>
               </thead>
               <tbody>
-                {t.jobs.rows.map(([job, apart, cops]) => (
+                {t.jobs.rows.map(([job, apart, cops], k) => (
                   <tr key={job}>
                     <th scope="row">{job}</th>
                     <td data-h={t.jobs.head[1]}>{apart}</td>
                     <td data-h={t.jobs.head[2]}>
-                      <R t={cops} />
+                      <R t={cops} />. <Proofs of={PROOFS.jobs[k]} lang={lang} />
                     </td>
                   </tr>
                 ))}
@@ -93,7 +115,9 @@ export function ComparePage({ lang }: { lang: Lang }) {
                 <I name="package" size={24} />
               </span>
               <h3 className="t-h3">{t.lines.next.title}</h3>
-              <p className="t-body">{t.lines.next.body}</p>
+              <p className="t-body">
+                {t.lines.next.body} <Proofs of={PROOFS.next} lang={lang} />
+              </p>
               <div className="chips">
                 {t.lines.next.kinds.map((k) => (
                   <span key={k}>{k}</span>
@@ -107,6 +131,11 @@ export function ComparePage({ lang }: { lang: Lang }) {
               </span>
               <h3 className="t-h3">{t.lines.not.title}</h3>
               <Ticks small no items={t.lines.not.items.map((p) => ["x", p])} />
+              <p className="t-small">
+                <a className="proof" href={`${sourceAt("docs/plan.md")}#what-cops-will-not-do`}>
+                  {t.lines.not.link}
+                </a>
+              </p>
             </article>
           </div>
         </div>

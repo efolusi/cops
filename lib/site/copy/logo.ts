@@ -11,7 +11,7 @@ const en = {
   sheet: {
     title: "Mark, lockup and sizes",
     clear: "Clear space: a quarter of the mark's width on every side",
-    lockup: "The lockup: the mark, a gap of 10 of 64, the word in Bricolage Grotesque at weight 650, lower case.",
+    lockup: "The lockup: the mark, a gap of 10 of 64, the word in Bricolage Grotesque at weight 650, with a capital C.",
     grounds: ["On the light page", "On the dark page", "On the brand ink", "On the scan blue"],
   },
 }
@@ -30,7 +30,7 @@ const id: LogoCopy = {
   sheet: {
     title: "Logo, gabungan logo dan nama, serta ukurannya",
     clear: "Ruang kosong: seperempat lebar logo di setiap sisi",
-    lockup: "Gabungan logo dan nama: logonya, jarak 10 dari 64, lalu kata dalam Bricolage Grotesque berbobot 650, huruf kecil.",
+    lockup: "Gabungan logo dan nama: logonya, jarak 10 dari 64, lalu kata dalam Bricolage Grotesque berbobot 650, dengan huruf C kapital.",
     grounds: ["Di halaman terang", "Di halaman gelap", "Di tinta merek", "Di biru pindaian"],
   },
 }

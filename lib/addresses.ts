@@ -27,9 +27,15 @@ export const COMMERCIAL_LICENSE_URL = `${REPO_URL}/blob/main/COMMERCIAL_LICENSE.
 /** The README at the release the pages install (COPS_VERSION), whole or at one heading by the anchor GitHub gives it,
  *  so the docs describe the version the install line installs, not a newer main. */
 export const readme = (anchor?: string) => `${REPO_URL}/blob/${COPS_VERSION}/README.md${anchor ? `#${anchor}` : ""}`
+/** A file of the source at the release the pages describe, at one line: a tag does not move, so the line stays. */
+export const sourceAt = (path: string, line?: number) => `${REPO_URL}/blob/${COPS_VERSION}/${path}${line ? `#L${line}` : ""}`
 /** The install line of the README ("Install"), for Linux and macOS, with the release the pages describe: install.sh
  *  installs the newest full release unless COPS_VERSION names one, and a prerelease needs it named. */
 export const INSTALL_LINE = `curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/sgnd/cops/main/install.sh | COPS_VERSION=${COPS_VERSION} sh`
+
+/** Where a visitor asks for help, linked from the footer of every page. */
+export const HELP_MAIL = "hi@efolusi.com"
+export const NEW_ISSUE_URL = `${REPO_URL}/issues/new`
 
 /** The other Efolusi products for security and servers, named in the footer. */
 export const SIBLINGS = {

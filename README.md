@@ -7,6 +7,8 @@ Every page is in English and Indonesian: `/`, `/security`, `/compare`, `/pricing
 the same under `/id`. `/states` (and `/id/states`) is the board of every control's states and every movement, for the
 people who build the site; it is not indexed. Each language has its own root layout, `app/(en)` and `app/(id)`, so
 `<html lang>` is right on both and every page is prerendered at build time. The one route that is not is `/healthz`.
+An address that has no page gets the 404 in its own language: the Worker answers one under `/id` with `/id/missing`
+(`lib/not-found-language.ts`).
 
 - `lib/site/version.ts`: the release of the command line the pages describe and install, `COPS_VERSION`. The one
   place it is written.
@@ -47,6 +49,9 @@ COPS_BIN=$HOME/.local/bin/cops pnpm test
 ```
 
 When Cops is released again: move `COPS_VERSION`, run the test, and change what it says is no longer true.
+
+`test/compare-proofs.test.ts` reads, in CI, the tests of Cops the compare page links, at that release: when a test moved,
+change its line in `PROOFS` (`lib/site/copy/compare.ts`).
 
 `test/browser/` reads what headless Chrome computed on the built pages, every page in both languages and both themes:
 no shadow on the primary button, every icon at 3:1 or more against its tile, the design's focus ring at every Tab

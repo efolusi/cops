@@ -8,14 +8,15 @@ import { pathOf, type Lang } from "@/lib/site/i18n"
 import "./states.css"
 
 /**
- * The 404 (app/global-not-found.tsx). A path that matches no route has no language to take from the request,
- * so the page says it in both: English first (the document's own language), Indonesian second, marked lang="id".
+ * The 404, in the language of the address first and in the other one under it: app/global-not-found.tsx for an
+ * English address, app/(id)/id/missing for one under /id (lib/not-found-language.ts says how that one is chosen).
  */
-export function NotFoundPage() {
-  const en = STATES.en.notFound
-  const id = STATES.id.notFound
+export function NotFoundPage({ lang }: { lang: Lang }) {
+  const other: Lang = lang === "en" ? "id" : "en"
+  const t = STATES[lang].notFound
+  const o = STATES[other].notFound
   return (
-    <SitePage lang="en" page={null} className="pg-state">
+    <SitePage lang={lang} page={null} className="pg-state">
       <section className="page-hero" aria-labelledby="h1">
         <div className="wrap">
           <div className="state">
@@ -23,27 +24,27 @@ export function NotFoundPage() {
               <I name="search" size={24} />
             </span>
             <h1 className="t-display" id="h1">
-              {en.title}
+              {t.title}
             </h1>
-            <p className="t-lead">{en.lead}</p>
+            <p className="t-lead">{t.lead}</p>
             <div className="actions">
-              <a className="btn btn-primary" href={pathOf("en", "index")}>
+              <a className="btn btn-primary" href={pathOf(lang, "index")}>
                 <I name="house" />
-                {en.home}
+                {t.home}
               </a>
-              <a className="btn btn-secondary" href={pathOf("en", "docs")}>
+              <a className="btn btn-secondary" href={pathOf(lang, "docs")}>
                 <I name="book-open" />
-                {en.docs}
+                {t.docs}
               </a>
             </div>
           </div>
-          <div className="state" lang="id">
-            <h2 className="t-h2">{id.title}</h2>
-            <p className="t-lead">{id.lead}</p>
+          <div className="state" lang={other}>
+            <h2 className="t-h2">{o.title}</h2>
+            <p className="t-lead">{o.lead}</p>
             <div className="actions">
-              <a className="btn btn-secondary" href={pathOf("id", "index")} hrefLang="id">
+              <a className="btn btn-secondary" href={pathOf(other, "index")} hrefLang={other}>
                 <I name="house" />
-                {id.home}
+                {o.home}
               </a>
             </div>
           </div>

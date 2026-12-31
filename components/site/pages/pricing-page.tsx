@@ -12,7 +12,7 @@ type Cell = "yes" | "no" | "soon"
 const HOLDS: { group: 0 | 1 | 2; key: "checks" | "hosted" | "team"; cells: Cell[][] }[] = [
   { group: 0, key: "checks", cells: [["yes", "yes", "yes"], ["yes", "yes", "yes"], ["yes", "yes", "yes"], ["soon", "soon", "soon"]] },
   { group: 1, key: "hosted", cells: [["no", "soon", "soon"], ["no", "soon", "soon"], ["no", "soon", "soon"], ["no", "soon", "soon"]] },
-  { group: 2, key: "team", cells: [["no", "no", "soon"], ["no", "no", "soon"], ["no", "no", "soon"]] },
+  { group: 2, key: "team", cells: [["no", "no", "soon"], ["no", "no", "soon"], ["no", "no", "soon"], ["no", "no", "soon"]] },
 ]
 const PRO_ICONS = ["clock", "bell", "trending-up", "globe"]
 const TEAM_ICONS = ["users", "user", "shield-check", "file-text"]

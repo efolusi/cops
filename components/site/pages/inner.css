@@ -308,7 +308,11 @@
 .pg-download .files .table td:last-child {
   white-space: nowrap;
 }
-/* each archive name is the link to that file of the release */
+/* each archive name is the link to that file of the release; on the compare page, each claim links its test */
+.pg-compare a.proof {
+  overflow-wrap: anywhere;
+}
+.pg-compare a.proof,
 .pg-download .files a.file {
   color: var(--text-primary);
   text-decoration: underline;
@@ -317,6 +321,7 @@
   text-decoration-thickness: from-font;
 }
 @media (hover: hover) {
+  .pg-compare a.proof:hover,
   .pg-download .files a.file:hover {
     text-decoration-color: currentColor;
   }

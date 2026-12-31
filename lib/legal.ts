@@ -5,3 +5,6 @@
  * linked from the footer (lib/addresses.ts).
  */
 export const LEGAL_ENTITY = "PT Efolusi Dunia Teknologi"
+
+/** The person who makes the command line and holds its copyright (COMMERCIAL_LICENSE.md of sgnd/cops). */
+export const MAKER = "Sugeng Agung Suganda"

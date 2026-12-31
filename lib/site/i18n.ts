@@ -125,7 +125,7 @@ const ID: typeof EN = {
       licence: "Lisensi komersial (bahasa Inggris)",
       rights:
         `© 2026 ${LEGAL_ENTITY} (Efolusi), perusahaan yang menjalankan situs ini dan akan menyediakan bagian berbayar Cops, segera hadir. Command line Cops © ${MAKER}, pembuatnya, perangkat lunak bebas di bawah AGPL-3.0. Logo produk lain milik pemiliknya.`,
-      star: "Beri bintang di GitHub",
+      star: "Beri bintang di GitHub (bahasa Inggris)",
     },
 }
 

@@ -12,7 +12,7 @@ const en = {
   code: "Code:",
   hero: {
     title: "Cops next to a set of separate scanners",
-    lead: "You can check a repository with one tool per kind of check and read each answer apart. Here is the same work, job by job, with the commands of Cops and the test that shows each one.",
+    lead: "You can check a repository with one tool per kind of check and read each answer apart. Here is the same work, job by job, with the commands of Cops and the test, or the code, that shows each one.",
     words: ["secrets", "history", "packages", "Dockerfile", "CI files", "ports", "one gate"],
   },
   two: {
@@ -80,7 +80,7 @@ const id: CompareCopy = {
   code: "Kode:",
   hero: {
     title: "Cops di samping sekumpulan pemindai terpisah",
-    lead: "Anda bisa memeriksa repositori dengan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah Cops dan tes yang menunjukkan masing-masing. Tesnya berbahasa Inggris.",
+    lead: "Anda bisa memeriksa repositori dengan satu alat untuk tiap jenis pemeriksaan dan membaca setiap jawabannya sendiri-sendiri. Inilah pekerjaan yang sama, tugas demi tugas, dengan perintah Cops dan tes, atau kodenya, yang menunjukkan masing-masing. Tes dan kodenya berbahasa Inggris.",
     words: ["rahasia", "riwayat", "paket", "Dockerfile", "file CI", "port", "satu gerbang"],
   },
   two: {
@@ -145,7 +145,7 @@ export const COMPARE: Record<"en" | "id", CompareCopy> = { en, id }
  */
 export type Proof = { file: string; line: number } & ({ test: string } | { words: string })
 
-const SAVED_PERMISSION: Proof = { file: "internal/cli/red.go", line: 71, words: "a saved, scoped grant a person set once" }
+const SAVED_PERMISSION: Proof = { file: "internal/cli/red.go", line: 128, words: "grantFor(host)" }
 
 /** What shows each claim about Cops, in the order of the copy above. */
 export const PROOFS: { with: Proof[][]; jobs: Proof[][]; next: Proof[] } = {

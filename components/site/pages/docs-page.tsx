@@ -6,8 +6,11 @@ import { Term } from "../terminal"
 import { BLUE_HELP } from "@/lib/site/output"
 import { COMMON, pathOf, type Lang } from "@/lib/site/i18n"
 import { DOCS } from "@/lib/site/copy/docs"
-import { PLAN_URL, readme } from "@/lib/addresses"
+import { AFTER_INSTALL } from "@/lib/site/start"
+import { INSTALL_LINE, PLAN_URL, readme } from "@/lib/addresses"
 import "./inner.css"
+
+const START_ICONS = ["terminal", "database", "badge-check"]
 
 const GUIDE_ICONS = ["rocket", "scan", "database", "file-text", "shield-check"]
 
@@ -28,6 +31,23 @@ export function DocsPage({ lang }: { lang: Lang }) {
           </a>
         </div>
       </PageHero>
+
+      <section className="sec sunken" id="start" aria-labelledby="h-start">
+        <div className="wrap duo">
+          <div className="copy">
+            <h2 className="t-h2" id="h-start">
+              {t.start.title}
+            </h2>
+            <p className="t-lead">{t.start.lead}</p>
+            <Ticks small items={t.start.notes.map((p, k) => [START_ICONS[k], <R key={k} t={p} />])} />
+          </div>
+          <div className="side">
+            {[INSTALL_LINE, ...AFTER_INSTALL].map((cmd) => (
+              <Quiet cmd={cmd} lang={lang} key={cmd} />
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="sec" aria-labelledby="h-guides">
         <div className="wrap">
@@ -99,6 +119,21 @@ export function DocsPage({ lang }: { lang: Lang }) {
                         <span className={`tier ${tier}`}>{tier}</span>
                       </td>
                       <td data-h={t.ref.head[2]}>{does}</td>
+                    </tr>
+                  ))}
+                  <tr className="grp">
+                    <th colSpan={3} scope="colgroup">
+                      {t.ref.tiersTitle}
+                    </th>
+                  </tr>
+                  {t.ref.tiers.map(([tier, means]) => (
+                    <tr key={tier}>
+                      <th scope="row">
+                        <span className={`tier ${tier}`}>{tier}</span>
+                      </th>
+                      <td colSpan={2}>
+                        <R t={means} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>

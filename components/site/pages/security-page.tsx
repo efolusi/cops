@@ -45,9 +45,13 @@ export function SecurityPage({ lang }: { lang: Lang }) {
             <h2 className="t-h2" id="h-red">
               {t.red.title}
             </h2>
-            <p className="t-lead">{t.red.lead}</p>
-            <Ticks items={t.red.points.map((p, k) => [["network", "lock", "bot"][k], <R key={k} t={p} />])} />
-            <p className="t-small">{t.red.note}</p>
+            <p className="t-lead">
+              <R t={t.red.lead} />
+            </p>
+            <Ticks items={t.red.points.map((p, k) => [["network", "globe", "lock", "bot"][k], <R key={k} t={p} />])} />
+            <p className="t-small">
+              <R t={t.red.note} />
+            </p>
           </div>
           <div className="side">
             <Term
@@ -74,6 +78,38 @@ export function SecurityPage({ lang }: { lang: Lang }) {
               lines={AGENT_RED_SHORT}
               lang={lang}
             />
+          </div>
+        </div>
+        <div className="wrap" id="ports">
+          <div className="sec-head sec-body">
+            <h3 className="t-h3">{t.red.ports.title}</h3>
+            <p className="t-lead">
+              <R t={t.red.ports.lead} />
+            </p>
+          </div>
+          <div className="tablewrap sec-body">
+            <table className="table">
+              <thead>
+                <tr>
+                  {t.red.ports.head.map((h) => (
+                    <th scope="col" key={h}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.red.ports.rows.map(([port, service, sent]) => (
+                  <tr key={port}>
+                    <th scope="row">{port}</th>
+                    <td data-h={t.red.ports.head[1]}>{service}</td>
+                    <td data-h={t.red.ports.head[2]}>
+                      <R t={sent} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

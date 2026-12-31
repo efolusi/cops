@@ -14,6 +14,7 @@ An address that has no page gets the 404 in its own language: the Worker answers
   place it is written.
 - `lib/site/i18n.ts`: the languages, the pages and their addresses, the words every page shares.
 - `lib/site/copy/<page>.ts`: the text of each page, in both languages.
+- `lib/site/start.ts`: the commands after the install, and the sentences the home, docs and download pages share.
 - `lib/site/output.ts`: what the command line prints, as the pages show it, word for word.
 - `lib/site/art.ts`: the isometric pictures, drawn at build time from Meridian's tokens, with one sentence each for a
   screen reader.

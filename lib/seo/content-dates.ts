@@ -8,10 +8,10 @@ import type { Page } from "@/lib/site/i18n"
  */
 export const CONTENT_MODIFIED: Record<Exclude<Page, "states">, string> = {
   index: "2026-12-30",
-  security: "2026-12-23",
+  security: "2026-12-30",
   compare: "2026-12-30",
   pricing: "2026-12-30",
-  docs: "2026-12-23",
-  download: "2026-12-23",
+  docs: "2026-12-30",
+  download: "2026-12-30",
   logo: "2026-12-30",
 }

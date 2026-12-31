@@ -1,6 +1,6 @@
 import { PageHero } from "../page-hero"
 import { I, Quiet, Ticks } from "../parts"
-import { R } from "../rich"
+import { R, wholeFlags } from "../rich"
 import { SitePage } from "../site-page"
 import { Term } from "../terminal"
 import { BLUE_HELP } from "@/lib/site/output"
@@ -113,7 +113,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
                   {t.ref.rows.map(([cmd, tier, does]) => (
                     <tr key={cmd}>
                       <th scope="row">
-                        <code>{cmd}</code>
+                        <code>{wholeFlags(cmd)}</code>
                       </th>
                       <td data-h={t.ref.head[1]}>
                         <span className={`tier ${tier}`}>{tier}</span>

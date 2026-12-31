@@ -81,7 +81,7 @@ export class Chrome {
     if (!path) throw new Error(`no Chrome for ${process.platform}: set CHROME_PATH`)
     const profile = mkdtempSync(join(tmpdir(), "cops-site-browser-"))
     // --hide-scrollbars: the headless overlay scrollbar otherwise shows as a grey strip in screenshots and flakes
-    // width checks (Meridian MD391). --use-mock-keychain / --password-store=basic keep headless Chrome from a
+    // width checks (Meridian design system). --use-mock-keychain / --password-store=basic keep headless Chrome from a
     // keychain prompt. One launch helper, used by every run.
     const child = spawn(path, ["--headless=new", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio", "--hide-scrollbars", "--use-mock-keychain", "--password-store=basic", "about:blank"], { stdio: "ignore" })
     let port = 0

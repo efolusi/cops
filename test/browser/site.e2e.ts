@@ -273,7 +273,7 @@ describe("the page at phone width", () => {
   // Seen on other sites: one wide element (a table, a code block, a picture, a long unbroken word) pushes the page
   // past the screen, so the reader has to scroll sideways. At 320, 390 and 430 px nothing is wider than the viewport,
   // on any page, in either language and theme, with the phone menu closed and open (the headless scrollbar is hidden
-  // at launch, Meridian MD391, so it does not add width here). The widest offending element is named so the fix is
+  // at launch, per the Meridian design system, so it does not add width here). The widest offending element is named so the fix is
   // quick.
   const OVER = `(() => {
     const doc = document.documentElement;
@@ -354,7 +354,7 @@ describe("a terminal with columns", () => {
 
 describe("the header fold (cops keeps 860)", () => {
   // cops's Indonesian bar fits at 860 (measured live: Download ends ~16px inside, 46.7px nav-to-tools gap), so the
-  // fold stays at 860 (the standard's floor; the fold is per site, Meridian MD394/header note). At 860 the full bar
+  // fold stays at 860 (the standard's floor; the fold is per site, Meridian header note). At 860 the full bar
   // shows with no sideways scroll; one pixel below, the menu button shows and the nav and bar tools are gone.
   for (const lang of LANGS) {
     it(`shows the full bar at 860 and the menu at 859 (${lang})`, async () => {
@@ -741,7 +741,7 @@ describe("the one header standard (form A)", () => {
 })
 
 describe("the hero card clear of the terminal", () => {
-  // Seen (OP131): the floating "Claude Code" card overlapped the isometric terminal. The Indonesian card is taller
+  // Seen in a prior fix: the floating "Claude Code" card overlapped the isometric terminal. The Indonesian card is taller
   // than the English one, so at top:24 it grew down over the terminal and clipped "$ cops blue check". Form B keeps
   // both cards at top:24 and instead pushes the scene (and grows the stage) down 43px, so a top:24 card of either
   // language ends above the terminal: the card box never meets the terminal box, at 1440 and 1080, light and dark.

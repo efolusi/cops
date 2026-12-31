@@ -792,6 +792,33 @@ describe("a control below running text (meridian#579)", () => {
   })
 })
 
+describe("code in a text or a table never breaks inside a flag", () => {
+  // Seen: "cops update -" and "-data" on two lines in the docs table, and "marked --" before "active".
+  it("keeps every flag on one line, on every page", async () => {
+    let flags = 0
+    await onEach([1440, 1024, 390, 320], async (tab, at) => {
+      const split = await tab.ev<{ seen: number; bad: string[] }>(`(() => {
+        let seen = 0; const bad = [];
+        for (const code of document.querySelectorAll('code')) {
+          const walk = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            for (const m of n.data.matchAll(/(?<![^ ])--?[A-Za-z][\\w-]*/g)) {
+              const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+              const tops = new Set([...r.getClientRects()].map((b) => Math.round(b.top)));
+              if (tops.size) seen++;
+              if (tops.size > 1) bad.push(code.textContent);
+            }
+          }
+        }
+        return { seen, bad };
+      })()`)
+      flags += split.seen
+      expect(split.bad, at).toEqual([])
+    })
+    expect(flags).toBeGreaterThan(0)
+  })
+})
+
 describe("the install command never breaks inside a flag", () => {
   // A hyphen is a break opportunity for the browser, so "--tlsv1.2" was splitting across two lines (chief,
   // 2026-12-27). The command may break only at a space (between tokens) or after a "/" (in the URL), never inside

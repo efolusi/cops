@@ -648,8 +648,8 @@ summary:focus-visible,
   word-break: normal;
 }
 /* A flag is a no-break run so "--tlsv1.2" never splits at its hyphen (a browser break opportunity); flags are short,
-   so a no-break run never overflows the box (Quiet, parts.tsx). */
-.quiet code .nb {
+   so a no-break run never overflows the box (Quiet in parts.tsx; wholeFlags in rich.tsx, for code in a text). */
+code .nb {
   white-space: nowrap;
 }
 .quiet .p {

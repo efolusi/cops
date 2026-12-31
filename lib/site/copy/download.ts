@@ -1,5 +1,7 @@
 /** The download page, in English and Indonesian. Every fact is README "Install" and install.sh of sgnd/cops. */
+import { START } from "../start"
 import { COPS_VERSION } from "../version"
+
 const en = {
   meta: {
     title: "Download Cops for macOS, Linux and Windows",
@@ -11,8 +13,8 @@ const en = {
     words: ["cops_linux_amd64", "SHA-256 ok", "macOS", "Linux", "Windows"],
   },
   ways: {
-    title: "Three ways to install cops",
-    unix: { title: "macOS and Linux", body: `The line above installs ${COPS_VERSION}, the archive for your system, arm64 or amd64. \`COPS_VERSION\` names the release, \`COPS_INSTALL_DIR\` another folder. To read the script first, download it, read it, then run it:` },
+    title: "Three ways to install Cops",
+    unix: { title: "macOS and Linux", body: `The line above installs ${COPS_VERSION}, the archive for your system, arm64 or amd64. ${START.en.rc} \`COPS_VERSION\` names the release, \`COPS_INSTALL_DIR\` another folder. To read the script first, download it, read it, then run it:` },
     windows: { title: "Windows", body: "Download `cops_windows_amd64.zip` from the release and put `cops.exe` in a folder on your `PATH`.", open: "Open the release" },
     source: { title: "From source", body: "With the Go version that `go.mod` names. The program is `bin/cops`; `cops version` says it is a development build." },
     packages: "Packages",
@@ -32,7 +34,7 @@ const en = {
   },
   first: {
     title: "After the install: three commands",
-    lead: "The first check on a new machine has no advisory data yet, and the gate fails until you fetch it once (about 300 MB).",
+    lead: `${START.en.path} ${START.en.data}`,
     steps: ["See the version", "Fetch the advisory data", "Check a folder"],
   },
 }
@@ -51,8 +53,8 @@ const id: DownloadCopy = {
   },
   ways: {
     title: "Tiga cara memasang Cops",
-    unix: { title: "macOS dan Linux", body: `Baris di atas memasang ${COPS_VERSION}, arsip untuk sistem Anda, arm64 atau amd64. \`COPS_VERSION\` menyebut rilisnya, \`COPS_INSTALL_DIR\` folder lain. Untuk membaca skripnya dulu, unduh, baca, lalu jalankan:` },
-    windows: { title: "Windows", body: "Unduh `cops_windows_amd64.zip` dari rilisnya dan taruh `cops.exe` di folder yang ada di `PATH` Anda.", open: "Buka halaman rilis" },
+    unix: { title: "macOS dan Linux", body: `Baris di atas memasang ${COPS_VERSION}, arsip untuk sistem Anda, arm64 atau amd64. ${START.id.rc} \`COPS_VERSION\` menyebut rilisnya, \`COPS_INSTALL_DIR\` folder lain. Untuk membaca skripnya dulu, unduh, baca, lalu jalankan:` },
+    windows: { title: "Windows", body: "Unduh `cops_windows_amd64.zip` dari rilisnya dan taruh `cops.exe` di folder yang ada di `PATH` Anda. Halaman rilisnya berbahasa Inggris.", open: "Buka halaman rilis" },
     source: { title: "Dari kode sumber", body: "Dengan versi Go yang disebut `go.mod`. Programnya `bin/cops`; `cops version` menyebut bahwa itu build pengembangan." },
     packages: "Paket",
     managers: ["Homebrew", "apt dan rpm", "winget"],
@@ -71,7 +73,7 @@ const id: DownloadCopy = {
   },
   first: {
     title: "Setelah terpasang: tiga perintah",
-    lead: "Pemeriksaan pertama di komputer baru belum punya data peringatan, dan gerbang gagal sampai Anda mengunduhnya sekali (sekitar 300 MB).",
+    lead: `${START.id.path} ${START.id.data}`,
     steps: ["Lihat versinya", "Unduh data peringatan", "Periksa sebuah folder"],
   },
 }

@@ -7,11 +7,11 @@ import type { Page } from "@/lib/site/i18n"
  * page's copy changes, move its date here in the same change; test/seo.test.ts checks each is a real past day.
  */
 export const CONTENT_MODIFIED: Record<Exclude<Page, "states">, string> = {
-  index: "2026-12-23",
-  security: "2026-12-23",
+  index: "2026-12-30",
+  security: "2026-12-30",
   compare: "2026-12-23",
   pricing: "2026-12-23",
-  docs: "2026-12-23",
-  download: "2026-12-23",
+  docs: "2026-12-30",
+  download: "2026-12-30",
   logo: "2026-12-23",
 }

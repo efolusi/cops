@@ -75,7 +75,7 @@ describe("a link from an Indonesian page to English text", () => {
       for (const name of links) expect(name, where).toContain("(bahasa Inggris)")
     }
     expect(PRICING.id.licence.from).toContain("berbahasa Inggris")
-    expect(text(renderPage("compare", "id"))).toContain("Tesnya berbahasa Inggris")
+    expect(text(renderPage("compare", "id"))).toContain("Tes dan kodenya berbahasa Inggris")
   })
 })
 

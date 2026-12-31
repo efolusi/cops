@@ -56,6 +56,15 @@ jobs:
           pnpm test:browser
         env:
           SITE_URL: http://127.0.0.1:3000
+          PICTURES_DIR: ${{ runner.temp }}/pictures
+      # Every page on a phone and a desktop, for the person who reviews the look.
+      - name: Keep the pictures of the pages
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          retention-days: 7
       # The deploy runs the OpenNext Worker build, not `next build`; a change can
       # pass next build and break it (a dependency bump moved the page cache files
       # on a sister site). Run it here so the pull request catches it.

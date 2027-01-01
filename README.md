@@ -59,8 +59,9 @@ change its line in `PROOFS` (`lib/site/copy/compare.ts`).
 
 `test/browser/` reads what headless Chrome computed on the built pages, every page in both languages and both themes:
 no shadow on the primary button, every icon at 3:1 or more against its tile, the design's focus ring at every Tab
-stop, no control drawn by the browser, and the look of a control only on a control. It needs the production build
-running; CI starts it after the build. Chrome is found at its usual place, or at `CHROME_PATH`:
+stop, no control drawn by the browser, and the look of a control only on a control. `accessibility.e2e.ts` runs axe-core
+on every page, light and dark, at 390 and 1280 px, and fails on a serious or critical finding of WCAG A or AA. They need
+the production build running; CI starts it after the build. Chrome is found at its usual place, or at `CHROME_PATH`:
 
 ```bash
 pnpm run build && pnpm exec next start -p 3000 &

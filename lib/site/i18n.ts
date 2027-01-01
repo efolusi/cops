@@ -59,7 +59,8 @@ const EN = {
     menuClose: "Close menu",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
-    otherLang: { name: "Bahasa Indonesia (ID)", tip: "Bahasa Indonesia", code: "ID" },
+    // The name starts with the code the button shows, so a person who says what they see reaches it (WCAG 2.5.3).
+    otherLang: { name: "ID, Bahasa Indonesia", tip: "Bahasa Indonesia", code: "ID" },
     copy: "Copy the command",
     copied: "Copied",
     copiedStatus: "Copied to the clipboard",
@@ -102,7 +103,7 @@ const ID: typeof EN = {
     menuClose: "Tutup menu",
     toDark: "Ganti ke tema gelap",
     toLight: "Ganti ke tema terang",
-    otherLang: { name: "English (EN)", tip: "English", code: "EN" },
+    otherLang: { name: "EN, English", tip: "English", code: "EN" },
     copy: "Salin perintah",
     copied: "Tersalin",
     copiedStatus: "Tersalin ke papan klip",

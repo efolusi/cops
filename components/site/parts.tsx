@@ -6,7 +6,7 @@ import { COMMON, type Lang } from "@/lib/site/i18n"
 
 /**
  * The small parts every page is built from: an icon, the mark, a brand logo, a command line to copy, a badge.
- * Icons are Meridian's (2.20.1, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
+ * Icons are Meridian's (2.22.3, 24 px grid, drawn here with a 2 px stroke). Their box is sized by the page's
  * own sheet through the class `i`; the size given to Meridian is always on its scale, so it never sets a
  * size through the CSSOM.
  */
@@ -23,7 +23,7 @@ export function I({ name, size = 16 }: { name: string; size?: 8 | 12 | 16 | 20 |
 }
 
 /**
- * Glyphs the design uses that Meridian 2.20.1 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
+ * Glyphs the design uses that Meridian 2.22.3 does not have, drawn on its 24 px grid with its 2 px stroke (Lucide's
  * shapes, as Meridian's own). A Meridian gap: they move into Meridian, and out of here, in its next release.
  */
 const EXTRA: Record<string, string> = {
@@ -32,7 +32,6 @@ const EXTRA: Record<string, string> = {
     '<path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/>',
   "file-json":
     '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/>',
-  ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
 }
 
 /** The cops mark: decorative, the word or the label next to it names it. Its own blue (.cops-mark), theme-aware. */

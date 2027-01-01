@@ -22,7 +22,7 @@ An address that has no page gets the 404 in its own language: the Worker answers
 - `lib/addresses.ts`: every address the site shows. No other file spells a host out.
 - `app/`: the routes, the social cards (`app/og/<lang>.png`), `robots.txt`, the sitemap and `/healthz`.
 
-The look is Meridian 2.20.1 (`@efolusi/meridian`, pinned exactly): its tokens, its icons and its fonts. Where the
+The look is Meridian 2.22.3 (`@efolusi/meridian`, pinned exactly): its tokens, its icons and its fonts. Where the
 approved design differs from a Meridian default, the design wins, and the reason is a comment beside the rule.
 
 ## Develop

@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:browser": "vitest run --config vitest.browser.config.ts"
+    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "test:worker": "vitest run --config vitest.worker.config.ts"
   },
   "dependencies": {
     "@efolusi/meridian": "2.22.3",

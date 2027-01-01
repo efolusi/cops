@@ -63,9 +63,9 @@ export const siteViewport: Viewport = {
 }
 
 /**
- * Metadata of one page. Both languages list each other as alternates, so a search engine shows the page in
- * the visitor's language. An openGraph or twitter object replaces the layout's, it does not merge: the card is
- * named again here.
+ * Metadata of one page. Both languages list each other as alternates, and the language picker at `/` as the one
+ * for everybody else, so a search engine shows the page in the visitor's language. An openGraph or
+ * twitter object replaces the layout's, it does not merge: the card is named again here.
  */
 export function pageMetadata(lang: Lang, page: Page, meta: PageMeta): Metadata {
   const url = pathOf(lang, page)
@@ -74,7 +74,7 @@ export function pageMetadata(lang: Lang, page: Page, meta: PageMeta): Metadata {
     description: meta.description,
     alternates: {
       canonical: url,
-      languages: { en: pathOf("en", page), id: pathOf("id", page), "x-default": pathOf("en", page) },
+      languages: { en: pathOf("en", page), id: pathOf("id", page), "x-default": "/" },
     },
     openGraph: { type: "website", locale: OG_LOCALE[lang], url, siteName: "Cops", title: meta.title, description: meta.description, images: [card(lang)] },
     twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [OG_PATHS[lang]] },

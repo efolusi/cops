@@ -21,7 +21,7 @@
   font-size: var(--text-4xl);
 }
 
-/* the board of states and motion (/states): every control shown in each state, side by side */
+/* the board of states and motion (/en/states, /id/states): every control shown in each state, side by side */
 .pg-board .board {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

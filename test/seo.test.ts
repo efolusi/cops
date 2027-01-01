@@ -26,7 +26,7 @@ describe("the metadata of every page", () => {
         expect(meta.title).toEqual({ absolute: m.title })
         expect(meta.description).toBe(m.description)
         expect(meta.alternates?.canonical).toBe(pathOf(lang, page))
-        expect(meta.alternates?.languages).toEqual({ en: pathOf("en", page), id: pathOf("id", page), "x-default": pathOf("en", page) })
+        expect(meta.alternates?.languages).toEqual({ en: pathOf("en", page), id: pathOf("id", page), "x-default": "/" })
         expect(meta.openGraph).toMatchObject({ type: "website", locale: lang === "en" ? "en_US" : "id_ID", url: pathOf(lang, page), siteName: "Cops", title: m.title })
         expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: m.title })
       }
@@ -86,9 +86,9 @@ describe("robots.txt and the sitemap", () => {
     const sitemap = (await import("../app/sitemap")).default()
     expect(sitemap).toHaveLength(PAGES.length * 2)
     expect(sitemap.map((e) => e.url)).toContain("https://cops.efolusi.com/id/security")
-    expect(sitemap.map((e) => e.url)).not.toContain("https://cops.efolusi.com/states")
-    const home = sitemap.find((e) => e.url === "https://cops.efolusi.com/")!
-    expect(home.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/", id: "https://cops.efolusi.com/id" })
+    expect(sitemap.map((e) => e.url)).not.toContain("https://cops.efolusi.com/en/states")
+    const home = sitemap.find((e) => e.url === "https://cops.efolusi.com/en")!
+    expect(home.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/en", id: "https://cops.efolusi.com/id", "x-default": "https://cops.efolusi.com/" })
     // every entry carries a lastmod from the content's date, not the build day
     expect(home.lastModified).toBe(CONTENT_MODIFIED.index)
     for (const e of sitemap) expect(e.lastModified, e.url).toMatch(/^\d{4}-\d{2}-\d{2}$/)

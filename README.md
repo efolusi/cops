@@ -3,10 +3,14 @@
 The website of Cops, the open-source command line (https://github.com/sgnd/cops). It is a Next.js site built with
 OpenNext and served by the Cloudflare Worker `cops` (`wrangler.jsonc`) on `cops.efolusi.com`.
 
-Every page is in English and Indonesian: `/`, `/security`, `/compare`, `/pricing`, `/docs`, `/download`, `/logo`, and
-the same under `/id`. `/states` (and `/id/states`) is the board of every control's states and every movement, for the
-people who build the site; it is not indexed. Each language has its own root layout, `app/(en)` and `app/(id)`, so
-`<html lang>` is right on both and every page is prerendered at build time. The one route that is not is `/healthz`.
+Every page is in English and Indonesian: `/en`, `/en/security`, `/en/compare`, `/en/pricing`, `/en/docs`,
+`/en/download`, `/en/logo`, and the same under `/id`. `/` is only the language picker: a 307 to the language the reader
+opened last, or the one of the browser, or of the country, or English. A page remembers its language with its own script
+(the cookie `lang`), so no answer sets a cookie. The addresses from before `/en` (`/pricing` and the others) answer a 308
+to the page under `/en` (`lib/language-redirect.ts`). `/en/states` and `/id/states` are the board of every control's
+states and every movement, for the people who build the site; it is not indexed. Each language has its own root layout,
+`app/(en)` and `app/(id)`, so `<html lang>` is right on both and every page is prerendered at build time. The one route
+that is not is `/healthz`.
 An address that has no page gets the 404 in its own language: the Worker answers one under `/id` with `/id/missing`
 (`lib/not-found-language.ts`).
 
@@ -31,7 +35,7 @@ Node 26.13.1 and pnpm 11.24.0 (`npm install -g pnpm@11.24.0`).
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:3000
+pnpm dev        # http://localhost:3000/en (the picker at / is in the Worker: pnpm preview)
 pnpm test
 pnpm lint
 pnpm typecheck
@@ -61,6 +65,14 @@ running; CI starts it after the build. Chrome is found at its usual place, or at
 ```bash
 pnpm run build && pnpm exec next start -p 3000 &
 SITE_URL=http://127.0.0.1:3000 pnpm test:browser
+```
+
+`test/worker/` asks the built Worker over HTTP: the picker, the redirects, the headers and the 404s, which `next start`
+does not have. CI runs it after the Worker build:
+
+```bash
+pnpm preview &
+WORKER_URL=http://localhost:8787 pnpm test:worker
 ```
 
 The folder `cops-cli/` (the download) is ignored by git, the tests, the linter and the type check. So is `.scratch/`.

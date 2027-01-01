@@ -67,9 +67,9 @@ describe("the check after a deploy", () => {
   })
 
   it("passes when the build before answers only in the first rounds, and logs each of those answers", async () => {
-    const { result, lines } = await run((round, path) => (round <= 3 && path === "/" ? { release: OLD } : {}))
+    const { result, lines } = await run((round, path) => (round <= 3 && path === "/en" ? { release: OLD } : {}))
     await expect(result).resolves.toBeUndefined()
-    expect(lines.filter((l) => l.includes(`/ is the page of build ${OLD}`))).toHaveLength(3)
+    expect(lines.filter((l) => l.includes(`/en is the page of build ${OLD}`))).toHaveLength(3)
   })
 
   it("fails when the build before still answers a plain read at the end", async () => {
@@ -83,14 +83,14 @@ describe("the check after a deploy", () => {
   })
 
   it("fails when a page at the end carries no release marker", async () => {
-    const { result } = await run((round, path) => (round === 6 && path === "/pricing" ? { noMeta: true } : {}))
-    await expect(result).rejects.toThrow("round 6: /pricing carries no release marker")
+    const { result } = await run((round, path) => (round === 6 && path === "/en/pricing" ? { noMeta: true } : {}))
+    await expect(result).rejects.toThrow("round 6: /en/pricing carries no release marker")
   })
 
   it("takes a failed request or an error answer in the first rounds, and fails on one at the end", async () => {
-    const early = await run((round, path) => (round === 1 ? (path === "/" ? { fail: true } : { status: 404 }) : {}))
+    const early = await run((round, path) => (round === 1 ? (path === "/en" ? { fail: true } : { status: 404 }) : {}))
     await expect(early.result).resolves.toBeUndefined()
-    expect(early.lines.some((l) => l.includes("/ failed: fetch failed (ECONNRESET)"))).toBe(true)
+    expect(early.lines.some((l) => l.includes("/en failed: fetch failed (ECONNRESET)"))).toBe(true)
     const late = await run((round, path) => (round === 6 && path === "/id" ? { status: 503 } : {}))
     await expect(late.result).rejects.toThrow("round 6: /id answered 503")
   })

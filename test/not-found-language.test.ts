@@ -69,7 +69,7 @@ describe("the 404 in the language of the address", () => {
   it("is applied by the Worker to every request", () => {
     const code = readFileSync("worker.ts", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s+/g, " ")
     expect(code).toContain('import { answerInLanguage } from "./lib/not-found-language"')
-    expect(code).toMatch(/async fetch\(incoming: Request, [^)]*\): Promise<Response> \{ const redirect = languageRedirect\(incoming\) if \(redirect\) return redirect return answerInLanguage\(incoming, async \(request\) => \{ return withPageCache\(await handler\.fetch\(request, env, ctx\)\) \}\) \}/)
+    expect(code).toMatch(/async fetch\(incoming: Request, [^)]*\): Promise<Response> \{ const redirect = languageRedirect\(incoming\) if \(redirect\) return redirect return answerForAgents\( incoming, \(file\) => env\.ASSETS\.fetch\(file\), \(\) => answerInLanguage\(incoming, async \(request\) => \{ return withPageCache\(await handler\.fetch\(request, env, ctx\)\) \}\), \) \}/)
   })
 
   it("is a whole Indonesian document: its language, its heading first, the English one marked under it", () => {

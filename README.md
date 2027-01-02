@@ -14,6 +14,12 @@ that is not is `/healthz`.
 An address that has no page gets the 404 in its own language: the Worker answers one under `/id` with `/id/missing`
 (`lib/not-found-language.ts`).
 
+An AI agent gets the same pages as Markdown: a page answers its copy to `Accept: text/markdown`, and at its address with
+`.md` (`/en/pricing.md`). The Worker build makes the copies from the prerendered pages (`scripts/markdown.mjs`), and the
+Worker chooses the answer and adds the `Link` header (`lib/agent-answer.ts`). `robots.txt` is the one of every Efolusi
+site. `/.well-known/agent-skills/index.json` names the agent skill of the command line, served from
+`public/.well-known/agent-skills/cops/SKILL.md`.
+
 - `lib/site/version.ts`: the release of the command line the pages describe and install, `COPS_VERSION`. The one
   place it is written.
 - `lib/site/i18n.ts`: the languages, the pages and their addresses, the words every page shares.
@@ -52,7 +58,8 @@ skipped:
 COPS_BIN=$HOME/.local/bin/cops pnpm test
 ```
 
-When Cops is released again: move `COPS_VERSION`, run the test, and change what it says is no longer true.
+When Cops is released again: move `COPS_VERSION`, copy `skills/cops/SKILL.md` of that release over the one in
+`public/.well-known/agent-skills/cops/`, run the test, and change what it says is no longer true.
 
 `test/compare-proofs.test.ts` reads, in CI, the tests of Cops the compare page links, at that release: when a test moved,
 change its line in `PROOFS` (`lib/site/copy/compare.ts`).
@@ -68,7 +75,8 @@ pnpm run build && pnpm exec next start -p 3000 &
 SITE_URL=http://127.0.0.1:3000 pnpm test:browser
 ```
 
-`test/worker/` asks the built Worker over HTTP: the picker, the redirects, the headers and the 404s, which `next start`
+`test/worker/` asks the built Worker over HTTP: the picker, the redirects, the headers, the 404s and what an AI agent
+gets, which `next start`
 does not have. CI runs it after the Worker build:
 
 ```bash

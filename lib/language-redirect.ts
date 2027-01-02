@@ -1,3 +1,4 @@
+import { linkHeader } from "@efolusi/meridian/agent"
 import { chooseLanguage, guessRedirectHeaders } from "@efolusi/meridian/lang"
 import { OLD_ENGLISH_PATHS } from "./site/i18n"
 
@@ -7,7 +8,7 @@ import { OLD_ENGLISH_PATHS } from "./site/i18n"
  *
  * - `/` is no page, only the picker: a 307 to /en or /id by the remembered language (the cookie `lang`), then the
  *   browser's Accept-Language, then the country, then English. It is the only place that reads the cookie, and its
- *   answer is kept out of every cache.
+ *   answer is kept out of every cache. Its Link header is the one of the page it leads to, for an agent that asks `/`.
  * - The English addresses from before /en (/pricing and the others) answer a permanent 308 to the same page under
  *   /en, because links from outside point there. Only those exact addresses move, each to a path written here, so a
  *   redirect never leaves the site; a file such as /robots.txt or /og/en.png is not one of them.
@@ -19,8 +20,8 @@ import { OLD_ENGLISH_PATHS } from "./site/i18n"
 export function languageRedirect(request: Request): Response | null {
   const { pathname, search } = new URL(request.url)
   if (pathname === "/") {
-    const location = `/${chooseLanguage(request).lang}${search}`
-    return new Response(null, { status: 307, headers: { Location: location, ...guessRedirectHeaders() } })
+    const home = `/${chooseLanguage(request).lang}`
+    return new Response(null, { status: 307, headers: { Location: home + search, Link: linkHeader(home, { skills: true }), ...guessRedirectHeaders() } })
   }
   const old = OLD_ENGLISH_PATHS.find((path) => pathname === path || pathname === `${path}/`)
   if (old) return new Response(null, { status: 308, headers: { Location: `/en${old}${search}` } })

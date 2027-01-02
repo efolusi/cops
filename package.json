@@ -15,15 +15,17 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:browser": "vitest run --config vitest.browser.config.ts"
+    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "test:worker": "vitest run --config vitest.worker.config.ts"
   },
   "dependencies": {
-    "@efolusi/meridian": "2.20.1",
+    "@efolusi/meridian": "2.22.3",
     "next": "16.4.6",
     "react": "19.2.1",
     "react-dom": "19.2.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@next/eslint-plugin-next": "16.0.10",
     "@opennextjs/cloudflare": "1.20.17",
     "@types/node": "22.0.0",

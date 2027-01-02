@@ -13,7 +13,7 @@ describe("llms.txt", () => {
     expect(text).toContain("macOS, Linux, Windows")
     expect(text).toContain("IDR 0")
     expect(text).toContain("https://github.com/sgnd/cops")
-    expect(text).toContain("https://cops.efolusi.com/docs")
+    expect(text).toContain("https://cops.efolusi.com/en/docs.md")
     expect(text).toContain("Made and published by Sugeng Agung Suganda.")
   })
 

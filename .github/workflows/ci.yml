@@ -52,7 +52,7 @@ jobs:
       - name: Test the rendered pages
         run: |
           pnpm exec next start -p 3000 &
-          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:3000/ && break; sleep 1; done
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:3000/en && break; sleep 1; done
           pnpm test:browser
         env:
           SITE_URL: http://127.0.0.1:3000
@@ -75,3 +75,13 @@ jobs:
             find .open-next/cache -maxdepth 4 2>/dev/null || true
             exit 1
           }
+      # The built Worker in workerd, asked over HTTP (test/worker/): `next start` has neither its redirects nor its
+      # headers.
+      - name: Test the Worker
+        timeout-minutes: 10
+        run: |
+          pnpm exec opennextjs-cloudflare preview &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8787/healthz && break; sleep 1; done
+          pnpm test:worker
+        env:
+          WORKER_URL: http://localhost:8787

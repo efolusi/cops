@@ -13,6 +13,12 @@ logs
 # The release of the command line, downloaded by CI for test/cli-contract.test.ts
 cops-cli/
 
+# The Markdown copies of the pages, written by the Worker build (scripts/markdown.mjs)
+/public/en.md
+/public/en/
+/public/id.md
+/public/id/
+
 # Scratch for real CLI runs and screenshots (never committed)
 .scratch/
 

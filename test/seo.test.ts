@@ -26,7 +26,7 @@ describe("the metadata of every page", () => {
         expect(meta.title).toEqual({ absolute: m.title })
         expect(meta.description).toBe(m.description)
         expect(meta.alternates?.canonical).toBe(pathOf(lang, page))
-        expect(meta.alternates?.languages).toEqual({ en: pathOf("en", page), id: pathOf("id", page), "x-default": pathOf("en", page) })
+        expect(meta.alternates?.languages).toEqual({ en: pathOf("en", page), id: pathOf("id", page), "x-default": "/" })
         expect(meta.openGraph).toMatchObject({ type: "website", locale: lang === "en" ? "en_US" : "id_ID", url: pathOf(lang, page), siteName: "Cops", title: m.title })
         expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: m.title })
       }
@@ -80,15 +80,15 @@ describe("robots.txt and the sitemap", () => {
   it("allow the production host, list every page in both languages with their alternates, and keep /healthz out", async () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "")
     vi.resetModules()
-    const robots = (await import("../app/robots")).default()
-    expect(robots.rules).toEqual({ userAgent: "*", allow: "/", disallow: ["/healthz"] })
-    expect(robots.sitemap).toBe("https://cops.efolusi.com/sitemap.xml")
+    const robots = await (await import("../app/robots.txt/route")).GET().text()
+    expect(robots).toMatch(/^User-agent: \*\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: \/\nDisallow: \/healthz\n/)
+    expect(robots).toContain("\nSitemap: https://cops.efolusi.com/sitemap.xml\n")
     const sitemap = (await import("../app/sitemap")).default()
     expect(sitemap).toHaveLength(PAGES.length * 2)
     expect(sitemap.map((e) => e.url)).toContain("https://cops.efolusi.com/id/security")
-    expect(sitemap.map((e) => e.url)).not.toContain("https://cops.efolusi.com/states")
-    const home = sitemap.find((e) => e.url === "https://cops.efolusi.com/")!
-    expect(home.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/", id: "https://cops.efolusi.com/id" })
+    expect(sitemap.map((e) => e.url)).not.toContain("https://cops.efolusi.com/en/states")
+    const home = sitemap.find((e) => e.url === "https://cops.efolusi.com/en")!
+    expect(home.alternates?.languages).toEqual({ en: "https://cops.efolusi.com/en", id: "https://cops.efolusi.com/id", "x-default": "https://cops.efolusi.com/" })
     // every entry carries a lastmod from the content's date, not the build day
     expect(home.lastModified).toBe(CONTENT_MODIFIED.index)
     for (const e of sitemap) expect(e.lastModified, e.url).toMatch(/^\d{4}-\d{2}-\d{2}$/)
@@ -107,9 +107,8 @@ describe("robots.txt and the sitemap", () => {
   it("close every other host to crawlers, and advertise no page there", async () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://preview.example.test")
     vi.resetModules()
-    const robots = (await import("../app/robots")).default()
-    expect(robots.rules).toEqual({ userAgent: "*", disallow: "/" })
-    expect(robots.sitemap).toBeUndefined()
+    const robots = await (await import("../app/robots.txt/route")).GET().text()
+    expect(robots).toBe("User-agent: *\nDisallow: /\n")
     expect((await import("../app/sitemap")).default()).toEqual([])
   })
 })

@@ -17,7 +17,7 @@
 // lib/page-cache.ts.
 import { pathToFileURL } from "node:url"
 
-export const PAGES = ["/", "/id", "/pricing", "/id/pricing"]
+export const PAGES = ["/en", "/id", "/en/pricing", "/id/pricing"]
 export const PAGE_CACHE_RULE = /^public, max-age=0, must-revalidate$/i
 /** Cf-Cache-Status values that mean a Cloudflare cache answered instead of the Worker. */
 export const CACHED = ["HIT", "STALE", "UPDATING", "REVALIDATED"]

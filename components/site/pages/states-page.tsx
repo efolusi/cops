@@ -6,7 +6,7 @@ import "./inner.css"
 import "./states.css"
 
 /**
- * The board of every control's states and every movement of the site (/states), drawn from the same classes the
+ * The board of every control's states and every movement of the site (/en/states, /id/states), drawn from the same classes the
  * pages use. The specimens are pictures of states, not controls: the board marks them inert, so Tab passes them
  * and nothing on it pretends to do something. The real controls are on the pages.
  */

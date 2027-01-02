@@ -18,7 +18,7 @@ export const LANGS: readonly Lang[] = ["en", "id"]
 export { COPS_VERSION } from "./version"
 
 export type Page = "index" | "security" | "compare" | "pricing" | "docs" | "download" | "logo" | "states"
-/** The pages a visitor reads, in the sitemap. The board of states (/states) is for the people who build the site. */
+/** The pages a visitor reads, in the sitemap. The board of states (/en/states, /id/states) is for the people who build the site. */
 export const PAGES: readonly Page[] = ["index", "security", "compare", "pricing", "docs", "download", "logo"]
 
 const SLUG: Record<Page, string> = {
@@ -32,13 +32,17 @@ const SLUG: Record<Page, string> = {
   states: "states",
 }
 
-/** The address of a page in a language: "/" and "/id" for the home page, "/security" and "/id/security" for the others. */
+/** The address of a page in a language: "/en" and "/id" for the home page, "/en/security" and "/id/security" for the others. */
 export function pathOf(lang: Lang, page: Page, hash = ""): string {
-  const base = lang === "en" ? "" : "/id"
   const slug = SLUG[page]
-  const path = slug ? `${base}/${slug}` : base || "/"
+  const path = slug ? `/${lang}/${slug}` : `/${lang}`
   return hash ? `${path}#${hash}` : path
 }
+
+/** The addresses the English pages had before they moved under /en; each answers a 308 (lib/language-redirect.ts). */
+export const OLD_ENGLISH_PATHS: readonly string[] = Object.values(SLUG)
+  .filter((slug) => slug !== "")
+  .map((slug) => `/${slug}`)
 
 /** The language a social card or a share uses. */
 export const OG_LOCALE: Record<Lang, string> = { en: "en_US", id: "id_ID" }
@@ -55,7 +59,8 @@ const EN = {
     menuClose: "Close menu",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
-    otherLang: { name: "Bahasa Indonesia (ID)", tip: "Bahasa Indonesia", code: "ID" },
+    // The name starts with the code the button shows, so a person who says what they see reaches it (WCAG 2.5.3).
+    otherLang: { name: "ID, Bahasa Indonesia", tip: "Bahasa Indonesia", code: "ID" },
     copy: "Copy the command",
     copied: "Copied",
     copiedStatus: "Copied to the clipboard",
@@ -98,7 +103,7 @@ const ID: typeof EN = {
     menuClose: "Tutup menu",
     toDark: "Ganti ke tema gelap",
     toLight: "Ganti ke tema terang",
-    otherLang: { name: "English (EN)", tip: "English", code: "EN" },
+    otherLang: { name: "EN, English", tip: "English", code: "EN" },
     copy: "Salin perintah",
     copied: "Tersalin",
     copiedStatus: "Tersalin ke papan klip",

@@ -5,6 +5,7 @@
  *
  * The command line is made and published by the Person who holds it (the holder rule, search-json-ld-note.md).
  */
+import { markdownPath } from "@efolusi/meridian/agent"
 import { SITE_HOST, REPO_URL, LICENSE_URL, SECURITY_URL, RELEASES_URL } from "@/lib/addresses"
 import { LEGAL_ENTITY, MAKER } from "@/lib/legal"
 import { COPS_VERSION, pathOf } from "@/lib/site/i18n"
@@ -19,7 +20,8 @@ const MADE_BY = `Made and published by ${MAKER}. That is the command line; the c
 const PRICE_LINE = `- Price: the command line is free, ${PRICING.en.plans.free.price} (IDR 0), with every check; the paid plans, ${PRICING.en.plans.pro.name} and ${PRICING.en.plans.team.name}, are coming soon`
 export const LLMS_VERSION_LINE = `- Version: ${COPS_VERSION}`
 
-const link = (title: string, page: Parameters<typeof pathOf>[1], note: string) => `- [${title}](${SITE}${pathOf("en", page)}): ${note}`
+/** A link to the Markdown copy of an English page (scripts/markdown.mjs). */
+const link = (title: string, page: Parameters<typeof pathOf>[1], note: string) => `- [${title}](${SITE}${markdownPath(pathOf("en", page))}): ${note}`
 
 export function buildLlms(): string {
   const t = INDEX.en

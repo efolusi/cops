@@ -4,8 +4,8 @@ import { PRODUCTION_HOST, isProductionHost } from "@/lib/seo/hosts"
 import { CONTENT_MODIFIED } from "@/lib/seo/content-dates"
 
 /**
- * Every page a visitor can read, in both languages. Each entry names both languages as alternates, as the page
- * does with `hreflang`. The 404 and /healthz are not pages to index.
+ * Every page a visitor can read, in both languages. Each entry names both languages and the picker at `/` as
+ * alternates, as the page does with `hreflang`. The 404 and /healthz are not pages to index.
  */
 export const PUBLIC_PATHS = PAGES.flatMap((page) => LANGS.map((lang) => pathOf(lang, page)))
 
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CONTENT_MODIFIED[page as Exclude<typeof page, "states">],
       changeFrequency: "weekly" as const,
       priority: page === "index" ? 1 : 0.8,
-      alternates: { languages: { en: url(pathOf("en", page)), id: url(pathOf("id", page)) } },
+      alternates: { languages: { en: url(pathOf("en", page)), id: url(pathOf("id", page)), "x-default": url("/") } },
     })),
   )
 }

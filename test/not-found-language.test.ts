@@ -36,13 +36,14 @@ describe("the 404 in the language of the address", () => {
     expect(asked[1].headers.get("if-none-match")).toBeNull()
   })
 
-  it("leaves an English address, a page that exists and a file alone", async () => {
+  it("leaves an English address, one without a language, a page that exists and a file alone", async () => {
     const { ask, asked } = site({ "/id/x.json": () => Response.json({}, { status: 404 }) })
     expect(await (await ask("/nothing")).text()).toBe("english 404")
+    expect(await (await ask("/en/nothing")).text()).toBe("english 404")
     expect(await (await ask("/idea")).text()).toBe("english 404")
     expect((await ask("/id")).status).toBe(200)
     expect((await ask("/id/x.json")).headers.get("content-type")).toContain("json")
-    expect(asked).toHaveLength(4)
+    expect(asked).toHaveLength(5)
   })
 
   it("answers 404 at the page's own address, and keeps the English 404 when the Indonesian one fails", async () => {
@@ -68,7 +69,7 @@ describe("the 404 in the language of the address", () => {
   it("is applied by the Worker to every request", () => {
     const code = readFileSync("worker.ts", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s+/g, " ")
     expect(code).toContain('import { answerInLanguage } from "./lib/not-found-language"')
-    expect(code).toMatch(/async fetch\(incoming: Request, [^)]*\): Promise<Response> \{ return answerInLanguage\(incoming, async \(request\) => \{ return withPageCache\(await handler\.fetch\(request, env, ctx\)\) \}\) \}/)
+    expect(code).toMatch(/async fetch\(incoming: Request, [^)]*\): Promise<Response> \{ const redirect = languageRedirect\(incoming\) if \(redirect\) return redirect return answerForAgents\( incoming, \(file\) => env\.ASSETS\.fetch\(file\), \(\) => answerInLanguage\(incoming, async \(request\) => \{ return withPageCache\(await handler\.fetch\(request, env, ctx\)\) \}\), \) \}/)
   })
 
   it("is a whole Indonesian document: its language, its heading first, the English one marked under it", () => {

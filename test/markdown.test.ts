@@ -55,7 +55,8 @@ describe("the Markdown copy of a page", () => {
     const text = md(main)
     const prose = text.replace(/```[\s\S]*?```/g, "")
     expect(text).toMatch(/^# \S/)
-    expect(prose.match(/^#{1,6} \S/gm)).toHaveLength(main.match(/<h[1-6]\b/g)!.length)
+    // the steps of the download page are a numbered list whose items start with a heading
+    expect(prose.match(/^(?:\d+\. )?#{1,6} \S/gm)).toHaveLength(main.match(/<h[1-6]\b/g)!.length)
     expect(text.match(/^```$/gm) ?? []).toHaveLength(2 * (main.match(/<pre\b/g) ?? []).length)
     expect(prose).not.toMatch(/<\/?(a|b|code|div|li|p|span|svg|ul)\b/)
     expect(prose).not.toMatch(/\]\((?!https:\/\/)/)
